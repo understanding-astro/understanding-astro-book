@@ -1,16 +1,16 @@
-## Table of contents
+## Indice dei contenuti
 
-# 🚀 Understanding Astro
+# 🚀 Comprendere Astro
 
-By [Ohans Emmanuel](https://www.ohansemmanuel.com/)
+Di [Ohans Emmanuel](https://www.ohansemmanuel.com/)
 
 <br />
 
-## Chapter 1: Build your first Astro Application
+## Capitolo 1: Costruisci la tua prima applicazione Astro
 
-> Long is the road to learning by precepts, but short and successful by examples - Seneca the Younger.
+> Lunga è la strada dell'apprendimento attraverso i precetti, ma breve e di successo attraverso gli esempi - Seneca il Giovane.
 
-Get started with the basics of Astro by building a practical application: a personal site.
+Inizia con le basi di Astro costruendo un'applicazione pratica: un sito personale.
 
 <br /> 
 <br /> 
@@ -32,170 +32,170 @@ Get started with the basics of Astro by building a practical application: a pers
 <br /> 
 <br />
 
-## What you’ll learn
+## Cosa imparerai
 
-- Build a personal website with Astro.
-- Set up a local development environment for Astro.
-- Familiarity with Astro components, layouts and pages.
-- A working knowledge of styles and scripts in Astro.
-- Theming Astro sites via CSS variables.
-- Leveraging markdown pages for ease.
-- Deployment of a static Astro application.
+- Costruire un sito web personale con Astro.
+- Configurare un ambiente di sviluppo locale per Astro.
+- Familiarità con componenti, layout e pagine di Astro.
+- Conoscenza pratica di stili e script in Astro.
+- Tematizzazione dei siti Astro tramite variabili CSS.
+- Sfruttare le pagine markdown per facilità.
+- Distribuzione di un'applicazione Astro statica.
 
-## Project Overview
+## Panoramica del progetto
 
-I remember my first commercial web development project. In retrospect, it was a disaster. One built by a passionate self-taught engineer, but a disaster still.
+Ricordo il mio primo progetto di sviluppo web commerciale. A posteriori, è stato un disastro. Uno costruito da un ingegnere autodidatta appassionato, ma comunque un disastro.
 
-Let’s make your first Astro project one we’ll remember for good.
+Facciamo in modo che il tuo primo progetto Astro sia uno che ricorderemo per sempre.
 
-## Getting started
+## Iniziare
 
-**Astro is a web framework designed for speed**. Before we get to the good stuff, let’s ensure we’re both on the same page.
+**Astro è un framework web progettato per la velocità**. Prima di arrivare alle cose interessanti, assicuriamoci di essere entrambi sulla stessa pagina.
 
-### Install Node.js
+### Installare Node.js
 
-Firstly, make sure you have nodejs installed.
+Innanzitutto, assicurati di avere nodejs installato.
 
-If unsure, run `node --version` in your terminal. You will get back a node version if you have nodejs installed.
+Se non sei sicuro, esegui `node --version` nel tuo terminale. Otterrai una versione di node se hai nodejs installato.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-04-29%20at%2011.11.18@2x.png" width="70%" alt="Get NodeJS version from the CLI." align="center">
-    <figcaption><em>Get NodeJS version from the CLI.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-04-29%20at%2011.11.18@2x.png" width="70%" alt="Ottieni la versione di NodeJS dal CLI." align="center">
+    <figcaption><em>Ottieni la versione di NodeJS dal CLI.</em></figcaption>
     <br><br><br>
 </figure>
 
-Don’t have nodejs installed? Then, visit the official [download](https://nodejs.org/en/download) page and install the necessary package for your operating system. It’s as easy as installing any other computer program. Click, click, click!
+Non hai nodejs installato? Allora, visita la pagina ufficiale di [download](https://nodejs.org/en/download) e installa il pacchetto necessario per il tuo sistema operativo. È facile come installare qualsiasi altro programma per computer. Clic, clic, clic!
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-04-28%20at%2010.44.30@2x.png" width="70%" alt="The NodeJS download page." align="center">
-    <figcaption><em>The NodeJS download page.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-04-28%20at%2010.44.30@2x.png" width="70%" alt="La pagina di download di NodeJS." align="center">
+    <figcaption><em>La pagina di download di NodeJS.</em></figcaption>
     <br><br><br>
 </figure>
 
-### Setting up your code editor
+### Configurare il tuo editor di codice
 
-I’ll avoid any heated debate(s) on what code editor you should be writing software with. The truth is I do not care. Quite frankly.
+Eviterò qualsiasi dibattito acceso su quale editor di codice dovresti usare per scrivere software. La verità è che non mi interessa. Francamente.
 
-However, I use Visual Studio Code (VSCode).
+Tuttavia, io uso Visual Studio Code (VSCode).
 
-You can develop Astro applications with any code editor, but VSCode is also the officially recommended editor for Astro.
+Puoi sviluppare applicazioni Astro con qualsiasi editor di codice, ma VSCode è anche l'editor ufficialmente raccomandato per Astro.
 
-If you’re building with VSCode[^1], install the official [Astro extension](https://marketplace.visualstudio.com/items?itemName=astro-build.astro-vscode). This helps with syntax and semantic highlighting, diagnostic messages, IntelliSense, and more.
+Se stai costruendo con VSCode[^1], installa l'estensione ufficiale di [Astro](https://marketplace.visualstudio.com/items?itemName=astro-build.astro-vscode). Questo aiuta con l'evidenziazione della sintassi e semantica, messaggi diagnostici, IntelliSense e altro.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-04-28%20at%2011.03.36@2x.png" width="70%" alt="The official Astro VSCode extension." align="center">
-    <figcaption><em>The official Astro VSCode extension.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-04-28%20at%2011.03.36@2x.png" width="70%" alt="L'estensione ufficiale di Astro per VSCode." align="center">
+    <figcaption><em>L'estensione ufficiale di Astro per VSCode.</em></figcaption>
     <br><br><br>
 </figure>
 
-Let’s now get started setting up our first Astro project. To do this, we must install Astro, and the fastest way to do this is to use the Astro automatic CLI.
+Iniziamo ora a configurare il nostro primo progetto Astro. Per fare questo, dobbiamo installare Astro, e il modo più veloce per farlo è usare il CLI automatico di Astro.
 
-To start the install wizard, run the following command:
+Per avviare il wizard di installazione, esegui il seguente comando:
 
 ```bash
 npm create astro@latest
 ```
 
-If on `pnpm` or `yarn`, the command looks as follows:
+Se usi `pnpm` o `yarn`, il comando è il seguente:
 
 ```bash
-# using pnpm
+# usando pnpm
 pnpm create astro@latest
 
 
-# using yarn
+# usando yarn
 yarn create astro
 ```
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-04-28%20at%2011.15.44@2x.png" width="70%" alt="Starting a new project with the Astro CLI wizard extension." align="center">
-    <figcaption><em>Starting a new project with the Astro CLI wizard extension.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-04-28%20at%2011.15.44@2x.png" width="70%" alt="Avviare un nuovo progetto con il wizard del CLI di Astro." align="center">
+    <figcaption><em>Avviare un nuovo progetto con il wizard del CLI di Astro.</em></figcaption>
     <br><br><br>
 </figure>
 
-This will start the wizard, which will guide us through helpful prompts. It’s important to mention that we can run this from anywhere on our machine and later choose where exactly we want the project created.
+Questo avvierà il wizard, che ci guiderà attraverso prompt utili. È importante menzionare che possiamo eseguire questo comando da qualsiasi parte del nostro computer e successivamente scegliere dove esattamente vogliamo che il progetto venga creato.
 
-When asked, “Where should we create your new project?” go ahead and pass a file path. In my case, this is `documents/dev/books/understanding-astro/astro-beginner-project`.
+Quando viene chiesto, "Dove dovremmo creare il tuo nuovo progetto?" vai avanti e passa un percorso di file. Nel mio caso, questo è `documents/dev/books/understanding-astro/astro-beginner-project`.
 
-Alternatively, we could have run the `npm create astro@latest` command in our desired directory and just entered a shorter file path, e.g., `./astro-beginner-project`.
+In alternativa, avremmo potuto eseguire il comando `npm create astro@latest` nella nostra directory desiderata e inserire un percorso di file più breve, ad esempio, `./astro-beginner-project`.
 
-When asked, “How would you like to start your new project?” go ahead and choose “Empty”.
+Quando viene chiesto, "Come vorresti iniziare il tuo nuovo progetto?" vai avanti e scegli "Vuoto".
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-04-28%20at%2011.20.54@2x.png" width="70%" alt="Answering the template CLI prompt." align="center">
-    <figcaption><em>Answering the template CLI prompt.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-04-28%20at%2011.20.54@2x.png" width="70%" alt="Rispondere al prompt del template del CLI." align="center">
+    <figcaption><em>Rispondere al prompt del template del CLI.</em></figcaption>
     <br><br><br>
 </figure>
 
-We want a fresh start to explore Astro from the ground up.
+Vogliamo un nuovo inizio per esplorare Astro dalle basi.
 
-Now, we will be asked whether to install dependencies or not. Select yes and hit enter to continue the installation.
+Ora, ci verrà chiesto se installare le dipendenze o meno. Seleziona sì e premi invio per continuare l'installazione.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-04-28%20at%2011.22.21@2x.png" width="70%" alt="Installing dependencies in the CLI prompt." align="center">
-    <figcaption><em>Installing dependencies in the CLI prompt.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-04-28%20at%2011.22.21@2x.png" width="70%" alt="Installare le dipendenze nel prompt del CLI." align="center">
+    <figcaption><em>Installare le dipendenze nel prompt del CLI.</em></figcaption>
     <br><br><br>
 </figure>
 
-Once the dependencies are installed, answer the “Do you plan to write TypeScript?” prompt with a yes and choose the “strictest” option.
+Una volta installate le dipendenze, rispondi al prompt "Hai intenzione di scrivere in TypeScript?" con un sì e scegli l'opzione "più rigorosa".
 
-We want strong type safety.
+Vogliamo una forte sicurezza dei tipi.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-04-28%20at%2011.24.22@2x.png" width="70%" alt="Choosing Typescript in the CLI prompt." align="center">
-    <figcaption><em>Choosing Typescript in the CLI prompt.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-04-28%20at%2011.24.22@2x.png" width="70%" alt="Scegliere TypeScript nel prompt del CLI." align="center">
+    <figcaption><em>Scegliere TypeScript nel prompt del CLI.</em></figcaption>
     <br><br><br>
 </figure>
 
-Afterwards, answer the “Initialise a new git repository?” question with whatever works for you. I’ll go with a yes here and hit enter.
+Successivamente, rispondi alla domanda "Inizializzare un nuovo repository git?" con quello che funziona per te. Io sceglierò sì e premerò invio.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-04-28%20at%2011.25.33@2x.png" width="70%" alt="Initialising git in the CLI prompt." align="center">
-    <figcaption><em>Initialising git in the CLI prompt.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-04-28%20at%2011.25.33@2x.png" width="70%" alt="Inizializzare git nel prompt del CLI." align="center">
+    <figcaption><em>Inizializzare git nel prompt del CLI.</em></figcaption>
     <br><br><br>
 </figure>
 
-And voila! Believe it or not, our new project is created and ready to go!
+E voilà! Che ci crediate o no, il nostro nuovo progetto è creato e pronto per partire!
 
-Change into the directory where you set up the project. In my case, this looks like the following:
+Passa alla directory in cui hai configurato il progetto. Nel mio caso, questo sembra il seguente:
 
 ```html
 cd ./documents/dev/books/understanding-astro/astro-beginner-project
 ```
 
-And then run the application via the following:
+E poi esegui l'applicazione tramite il seguente comando:
 
 ```html
 npm run start
 ```
 
-This will start the live application on an available local port 🚀
+Questo avvierà l'applicazione live su una porta locale disponibile 🚀
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-04-28%20at%2011.29.57@2x.png" width="70%" alt="The basic Astro project running on localhost:3000." align="center">
-    <figcaption><em>The basic Astro project running on localhost:3000.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-04-28%20at%2011.29.57@2x.png" width="70%" alt="Il progetto base di Astro in esecuzione su localhost:3000." align="center">
+    <figcaption><em>Il progetto base di Astro in esecuzione su localhost:3000.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Project structure
+## Struttura del progetto
 
-Open the newly created project in your code editor, and you’ll notice that the `create astro` CLI wizard has included some files and folders.
+Apri il progetto appena creato nel tuo editor di codice e noterai che il wizard del CLI `create astro` ha incluso alcuni file e cartelle.
 
-Astro has an opinionated folder structure. We can see some of this in our new project. By design, every Astro project will include the following in the root directory:
+Astro ha una struttura di cartelle opinata. Possiamo vedere parte di questa nel nostro nuovo progetto. Per design, ogni progetto Astro includerà quanto segue nella directory principale:
 
-| File / Directory |                                                                                                                                                        |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| astro.config.mjs | The Astro configuration file. This is where we provide configuration options for our Astro project.                                                    |
-| tsconfig.json    | A Typescript configuration file. This specifies the root files and Typescript compiler options.                                                        |
-| package.json     | A JSON file that holds the project metadata. This is typically found at the root of most Node.js projects.                                             |
-| public/\*        | This directory holds files and assets that will be copied into the Astro build directory untouched, e.g., fonts, images and files such as `robots.txt` |
-| src/\*           | The source code of our project resides here.                                                                                                           |
+| File / Directory |                                                                                                                                                                      |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| astro.config.mjs | Il file di configurazione di Astro. Qui forniamo le opzioni di configurazione per il nostro progetto Astro.                                                          |
+| tsconfig.json    | Un file di configurazione di Typescript. Questo specifica i file principali e le opzioni del compilatore Typescript.                                                 |
+| package.json     | Un file JSON che contiene i metadati del progetto. Questo è tipicamente trovato nella radice della maggior parte dei progetti Node.js.                               |
+| public/\*        | Questa directory contiene file e risorse che verranno copiati nella directory di build di Astro senza modifiche, ad esempio, font, immagini e file come `robots.txt` |
+| src/\*           | Il codice sorgente del nostro progetto risiede qui.                                                                                                                  |
 
-Let’s now look at the files in our newly generated project.
+Ora diamo un'occhiata ai file nel nostro progetto appena generato.
 
 ### tsconfig.json
 
-The content of our `tsconfig.json` file is the following:
+Il contenuto del nostro file `tsconfig.json` è il seguente:
 
 ```js
 {
@@ -203,44 +203,44 @@ The content of our `tsconfig.json` file is the following:
 }
 ```
 
-The `extends` property points to the base configuration file path to inherit from, i.e., inherit the typescript configuration from the file in `astro/tsconfigs/strictest`.
+La proprietà `extends` punta al percorso del file di configurazione di base da ereditare, cioè ereditare la configurazione di typescript dal file in `astro/tsconfigs/strictest`.
 
-Using your editor, we may navigate to the referenced path, e.g., in `vscode` by clicking on the link while holding `CMD`. This will navigate us to `node_modules/astro/tsconfigs/strictest.json`, where we’ll find a well-annotated file:
+Usando il tuo editor, possiamo navigare al percorso di riferimento, ad esempio, in `vscode` cliccando sul link mentre si tiene premuto `CMD`. Questo ci porterà a `node_modules/astro/tsconfigs/strictest.json`, dove troveremo un file ben annotato:
 
 ```js
 {
   ...
   "compilerOptions": {
-    // Report errors for fallthrough cases in switch statements
+    // Segnala errori per i casi di fallthrough nelle dichiarazioni switch
     "noFallthroughCasesInSwitch": true,
 
-    // Force functions designed to override their parent class to be specified as `override`.
+    // Forza le funzioni progettate per sovrascrivere la loro classe genitore a essere specificate come `override`.
     "noImplicitOverride": true,
 
-    // Force functions to specify that they can return `undefined` if a possible code path does not return a value.
+    // Forza le funzioni a specificare che possono restituire `undefined` se un possibile percorso di codice non restituisce un valore.
     "noImplicitReturns": true,
 	 ...
   }
 }
 ```
 
-This is very well annotated, so we won’t spend time on this. However, the `compilerOptions` for Typescript are set in this file. The point to make here is Astro keeps a list of typescript configurations (`base`, `strict` and `strictest`) that our project leverage when we initialise via the CLI wizard.
+Questo è molto ben annotato, quindi non spenderemo tempo su questo. Tuttavia, le `compilerOptions` per Typescript sono impostate in questo file. Il punto da sottolineare qui è che Astro mantiene un elenco di configurazioni typescript (`base`, `strict` e `strictest`) che il nostro progetto sfrutta quando inizializziamo tramite il wizard del CLI.
 
-In this example, we’ll leave the `tsconfig.json` file as is. Typescript (and consequently the `tsconfig.json` file is optional in Astro projects. However, I strongly recommend you leverage Typescript. We’ll do so all through the book.
+In questo esempio, lasceremo il file `tsconfig.json` così com'è. Typescript (e di conseguenza il file `tsconfig.json`) è opzionale nei progetti Astro. Tuttavia, consiglio vivamente di sfruttare Typescript. Lo faremo per tutto il libro.
 
 ### package.json
 
-The `package.json` file is easy to reason about. It holds metadata about our project and includes scripts for managing our Astro project, e.g., `npm start`, `npm run build`, and `npm preview`.
+Il file `package.json` è facile da capire. Contiene i metadati del nostro progetto e include script per gestire il nostro progetto Astro, ad esempio, `npm start`, `npm run build` e `npm preview`.
 
 ### package-lock.json
 
-The `package-lock.json` file is an autogenerated file that holds information on the dependencies/packages for our project. We won’t be touching this file manually. Instead, it is automatically generated (and updated) by npm.
+Il file `package-lock.json` è un file autogenerato che contiene informazioni sulle dipendenze/pacchetti per il nostro progetto. Non toccheremo manualmente questo file. Invece, viene generato (e aggiornato) automaticamente da npm.
 
-> A project’s lock file may differ depending on the package manager, e.g., yarn or pnpm.
+> Il file di lock di un progetto può differire a seconda del gestore di pacchetti, ad esempio yarn o pnpm.
 
 ### astro.config.mjs
 
-Most frameworks define a way for us to specify our project-specific configurations. For example, Astro achieves this via the `astro.config` file.
+La maggior parte dei framework definisce un modo per specificare le configurazioni specifiche del progetto. Ad esempio, Astro lo fa tramite il file `astro.config`.
 
 ```js
 import { defineConfig } from "astro/config";
@@ -248,23 +248,23 @@ import { defineConfig } from "astro/config";
 export default defineConfig({});
 ```
 
-At the moment, it defines an empty configuration. So we’ll leave it as is. However, this is the right place to specify different build and server options, for example.
+Al momento, definisce una configurazione vuota. Quindi lo lasceremo così com'è. Tuttavia, questo è il posto giusto per specificare diverse opzioni di build e server, ad esempio.
 
 ### src/env.d.ts
 
-`d.ts` files are called type declaration files[^2]. Yes, that’s for Typescript alone, and they exist for one purpose: to describe the shape of some existing module. The information in this file is used for type checking by Typescript.
+I file `d.ts` sono chiamati file di dichiarazione dei tipi[^2]. Sì, questo è solo per Typescript, e esistono per un solo scopo: descrivere la forma di un modulo esistente. Le informazioni in questo file vengono utilizzate per il controllo dei tipi da parte di Typescript.
 
 ```js
 /// <reference types="astro/client" />
 ```
 
-The content of the file points to `astro/client`. This is essentially a reference to another declaration file at `astro/client.d.ts`
+Il contenuto del file punta a `astro/client`. Questo è essenzialmente un riferimento a un altro file di dichiarazione in `astro/client.d.ts`
 
 ### src/pages/index.astro
 
-As mentioned earlier, the `src` folder is where the source code for our project resides. But what’s the `pages` directory, and why’s there an `index.astro` file?
+Come accennato in precedenza, la cartella `src` è dove risiede il codice sorgente del nostro progetto. Ma cos'è la directory `pages` e perché c'è un file `index.astro`?
 
-First, consider the contents of the `index.astro` file:
+Innanzitutto, considera il contenuto del file `index.astro`:
 
 ```js
 ---
@@ -284,41 +284,41 @@ First, consider the contents of the `index.astro` file:
 </html>
 ```
 
-You’d notice that it looks remarkably similar to standard HTML, with some exceptions.
+Noterai che sembra notevolmente simile all'HTML standard, con alcune eccezioni.
 
-Also, notice what’s written within the `<body>` tag. An `<h1>` element with the text `Astro`.
+Inoltre, nota cosa è scritto all'interno del tag `<body>`. Un elemento `<h1>` con il testo `Astro`.
 
-If we visit the running application in the browser, we have the `<h1>` rendered.
+Se visitiamo l'applicazione in esecuzione nel browser, abbiamo l'`<h1>` renderizzato.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-11%20at%2014.18.20@2x.png" width="70%" alt="The rendered page heading." align="center">
-    <figcaption><em>The rendered page heading.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-11%20at%2014.18.20@2x.png" width="70%" alt="L'intestazione della pagina renderizzata." align="center">
+    <figcaption><em>L'intestazione della pagina renderizzata.</em></figcaption>
     <br><br><br>
 </figure>
 
-Now change the text to read `<h1>Hello world</h1>` and notice how the page is updated in the browser!
+Ora cambia il testo per leggere `<h1>Hello world</h1>` e nota come la pagina viene aggiornata nel browser!
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-11%20at%2014.19.41@2x.png" width="70%" alt="The updated page heading." align="center">
-    <figcaption><em>The updated page heading.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-11%20at%2014.19.41@2x.png" width="70%" alt="L'intestazione della pagina aggiornata." align="center">
+    <figcaption><em>L'intestazione della pagina aggiornata.</em></figcaption>
     <br><br><br>
 </figure>
 
-This leads us nicely to discuss pages in Astro — what I consider the entry point to our application.
+Questo ci porta a discutere delle pagine in Astro, che considero il punto di ingresso della nostra applicazione.
 
-## Introduction to Astro pages
+## Introduzione alle pagine Astro
 
-Astro leverages a file-based routing system and achieves this by using the files in the `src/pages` directory.
+Astro sfrutta un sistema di routing basato su file e lo fa utilizzando i file nella directory `src/pages`.
 
-For example, the `src/pages/index.astro` file corresponds to the `index` page served in the browser.
+Ad esempio, il file `src/pages/index.astro` corrisponde alla pagina `index` servita nel browser.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-04-29%20at%2009.49.26@2x.png" width="70%" alt="The project’s index page." align="center">
-    <figcaption><em>The project’s index page.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-04-29%20at%2009.49.26@2x.png" width="70%" alt="La pagina index del progetto." align="center">
+    <figcaption><em>La pagina index del progetto.</em></figcaption>
     <br><br><br>
 </figure>
 
-Let’s go ahead and create an `src/pages/about.astro` page with similar content to `index.astro` as shown below:
+Andiamo avanti e creiamo una pagina `src/pages/about.astro` con un contenuto simile a `index.astro` come mostrato di seguito:
 
 ```js
 // 📂 src/pages/about.astro
@@ -339,56 +339,56 @@ Let’s go ahead and create an `src/pages/about.astro` page with similar content
 </html>
 ```
 
-- Copy and paste the exact content of `index.astro` in `about.astro`.
-- Change the `<h1>` to have the text `About us`.
+- Copia e incolla il contenuto esatto di `index.astro` in `about.astro`.
+- Cambia l'`<h1>` per avere il testo `About us`.
 
-Now, if we navigate to `/about` in the browser, we should have the new page rendered.
+Ora, se navighiamo a `/about` nel browser, dovremmo avere la nuova pagina renderizzata.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-04-29%20at%2009.50.13@2x.png" width="70%" alt="The “About us” page." align="center">
-    <figcaption><em>The “About us” page.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-04-29%20at%2009.50.13@2x.png" width="70%" alt="La pagina “About us”." align="center">
+    <figcaption><em>La pagina “About us”.</em></figcaption>
     <br><br><br>
 </figure>
 
-### What makes a valid Astro page?
+### Cosa rende valida una pagina Astro?
 
-We’ve defined Astro pages as files in the `src/pages/`directory. Unfortunately, this is only partly correct.
+Abbiamo definito le pagine Astro come file nella directory `src/pages/`. Sfortunatamente, questo è solo parzialmente corretto.
 
-For example, if we duplicate the `favicon.svg` file in `public/favicon.svg` into the `pages` directory, does this represent a `favicon` page?
+Ad esempio, se duplicassimo il file `favicon.svg` in `public/favicon.svg` nella directory `pages`, questo rappresenterebbe una pagina `favicon`?
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-04-29%20at%2009.55.21.png" width="40%" alt="Duplicating the favicon in the pages directory." align="center">
-    <figcaption><em>Duplicating the favicon in the pages directory.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-04-29%20at%2009.55.21.png" width="40%" alt="Duplicare la favicon nella directory delle pagine." align="center">
+    <figcaption><em>Duplicare la favicon nella directory delle pagine.</em></figcaption>
     <br><br><br>
 </figure>
 
-Even though `index.astro` and `about.astro` correspond to our website’s index and about pages, `/favicon` will return a `404: Not found` error.
+Anche se `index.astro` e `about.astro` corrispondono alle pagine index e about del nostro sito web, `/favicon` restituirà un errore `404: Not found`.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-04-29%20at%2009.56.51@2x.png" width="70%" alt="The /favicon route." align="center">
-    <figcaption><em>The /favicon route.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-04-29%20at%2009.56.51@2x.png" width="70%" alt="Il percorso /favicon." align="center">
+    <figcaption><em>Il percorso /favicon.</em></figcaption>
     <br><br><br>
 </figure>
 
-This is because only specific files make a valid astro page. For example, if we consider the `index` and `about` files in the `pages` directory, you perhaps notice something: they both have the `.astro` file ending!
+Questo perché solo file specifici rendono valida una pagina astro. Ad esempio, se consideriamo i file `index` e `about` nella directory `pages`, forse noti qualcosa: entrambi hanno l'estensione `.astro`!
 
-In layperson’s terms, these are Astro files, but a more technical terminology for these is Astro components.
+In termini semplici, questi sono file Astro, ma una terminologia più tecnica per questi è componenti Astro.
 
-So, quick quiz: what is an Astro component?
+Quindi, quiz rapido: cos'è un componente Astro?
 
-That’s easy—a file with the `.astro` ending.
+È facile: un file con l'estensione `.astro`.
 
-10 points to you! Well done.
+10 punti per te! Ben fatto.
 
 ---
 
-## Anatomy of an Astro component
+## Anatomia di un componente Astro
 
-We’ve established that `index.astro` and `about.astro` represent Astro components and are valid Astro pages.
+Abbiamo stabilito che `index.astro` e `about.astro` rappresentano componenti Astro e sono pagine Astro valide.
 
-Now, let’s dig into the content of these files.
+Ora, approfondiamo il contenuto di questi file.
 
-Consider the contents of the `index.astro` page:
+Considera il contenuto della pagina `index.astro`:
 
 ```js
 // 📂 src/pages/index.astro
@@ -396,43 +396,43 @@ Consider the contents of the `index.astro` page:
 ---
 
 <html lang="en">
-  <!-- removed for brevity -->
+  <!-- rimosso per brevità -->
 
 </html>
 ```
 
-Notice the distinction between the two parts of this file’s content.
+Nota la distinzione tra le due parti del contenuto di questo file.
 
-The section at the bottom contains the page’s markup:
+La sezione in basso contiene il markup della pagina:
 
 ```js
 // 📂 src/pages/index.astro
 // ...
 <html lang="en">
-  <!-- removed for brevity -->
+  <!-- rimosso per brevità -->
 </html>
 ```
 
-This part is called the **component template** section.
+Questa parte è chiamata sezione **template del componente**.
 
-While the top section contains a rather strange divider-looking syntax:
+Mentre la sezione superiore contiene una sintassi piuttosto strana che sembra un divisore:
 
 ```js
 ---
 ---
 ```
 
-This part is called the **component script** section, and the `---` is called fence.
+Questa parte è chiamata sezione **script del componente**, e il `---` è chiamato fence.
 
-Together, these make up an Astro component.
+Insieme, questi costituiscono un componente Astro.
 
-Let’s take the component script section for a spin.
+Prendiamo la sezione dello script del componente per un giro.
 
-The section’s name hints at what this section of the component does. Within the component script code fence, we may declare variables, import packages and fully take advantage of Javascript or Typescript.
+Il nome della sezione suggerisce cosa fa questa sezione del componente. All'interno del fence del codice dello script del componente, possiamo dichiarare variabili, importare pacchetti e sfruttare appieno Javascript o Typescript.
 
-Oh yes, Typescript!
+Oh sì, Typescript!
 
-Let’s start by creating a variable to hold our user’s profile picture, as shown below:
+Iniziamo creando una variabile per contenere la foto del profilo del nostro utente, come mostrato di seguito:
 
 ```js
 // 📂 src/pages/index.astro
@@ -441,7 +441,7 @@ const profilePicture = "https://i.imgur.com/JPGFE75.jpg";
 ---
 ```
 
-We may then take advantage of the component template section to reference this image as shown below:
+Possiamo quindi sfruttare la sezione del template del componente per fare riferimento a questa immagine come mostrato di seguito:
 
 ```js
 // 📂 src/pages/index.astro
@@ -458,7 +458,7 @@ const profilePicture = "https://i.imgur.com/JPGFE75.jpg";
     <title>Astro</title>
   </head>
   <body>
-    <!-- 👀 Look here  -->
+    <!-- 👀 Guarda qui  -->
     <img
       src={profilePicture}
       alt="Frau Katerina's headshot."
@@ -470,25 +470,25 @@ const profilePicture = "https://i.imgur.com/JPGFE75.jpg";
 
 ```
 
-Note that the `profilePicture` variable is referenced using curly braces `{ }`. This is how to reference variables from the component script in the component markup.
+Nota che la variabile `profilePicture` è referenziata utilizzando le parentesi graffe `{ }`. Questo è il modo per fare riferimento alle variabili dallo script del componente nel markup del componente.
 
-Now we should have the image rendered on the home page:
+Ora dovremmo avere l'immagine renderizzata sulla home page:
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-04-29%20at%2010.30.54@2x.png" width="70%" alt="Rendering the user profile photo." align="center">
-    <figcaption><em>Rendering the user profile photo.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-04-29%20at%2010.30.54@2x.png" width="70%" alt="Rendering della foto del profilo dell'utente." align="center">
+    <figcaption><em>Rendering della foto del profilo dell'utente.</em></figcaption>
     <br><br><br>
 </figure>
 
-It’s not much, but it’s honest work, eh?
+Non è molto, ma è un lavoro onesto, eh?
 
-Let’s go ahead and flesh out the page to have the user’s profile markup:
+Andiamo avanti e completiamo la pagina per avere il markup del profilo dell'utente:
 
 ```js
 // 📂 src/pages/index.astro
 // ...
   <body>
-    <!-- Look here 👀 -->
+    <!-- Guarda qui 👀 -->
     <div>
       <img
         src={profilePicture}
@@ -500,8 +500,7 @@ Let’s go ahead and flesh out the page to have the user’s profile markup:
         <h1>Frau Katerina</h1>
         <h2>VP of Engineering at Goooogle</h2>
         <p>
-          Helping developers be excellent and succeed at building scalable
-          products
+          Aiutare gli sviluppatori a essere eccellenti e a riuscire a costruire prodotti scalabili
         </p>
       </div>
     </div>
@@ -509,17 +508,17 @@ Let’s go ahead and flesh out the page to have the user’s profile markup:
 // ...
 ```
 
-As you might have noticed, we’re writing `HTML` looking syntax in the component markup section!
+Come avrai notato, stiamo scrivendo una sintassi simile all'`HTML` nella sezione del markup del componente!
 
-Now we should have the user photo and their bio rendered in the browser as follows:
+Ora dovremmo avere la foto dell'utente e la loro biografia renderizzata nel browser come segue:
 
-![The user profile photo and bio.](images/ch1/CleanShot%202023-05-10%20at%2014.07.31@2x.png)
+![La foto del profilo dell'utente e la biografia.](images/ch1/CleanShot%202023-05-10%20at%2014.07.31@2x.png)
 
-## Component styles
+## Stili del componente
 
-Styling in Astro is relatively easy to reason about. Add a `<style>` tag to a component, and Astro will automatically handle its styling.
+Lo stile in Astro è relativamente facile da capire. Aggiungi un tag `<style>` a un componente e Astro gestirà automaticamente il suo stile.
 
-While it’s possible to select elements directly, let’s go ahead and add classes to the component markup for ease:
+Sebbene sia possibile selezionare direttamente gli elementi, andiamo avanti e aggiungiamo classi al markup del componente per facilità:
 
 ```js
 // 📂 src/pages/index.astro
@@ -538,7 +537,7 @@ While it’s possible to select elements directly, let’s go ahead and add clas
 // ...
 ```
 
-Add a `<style>` tag, and write CSS as usual!
+Aggiungi un tag `<style>` e scrivi CSS come al solito!
 
 ```js
 // ...
@@ -566,17 +565,17 @@ Add a `<style>` tag, and write CSS as usual!
 
 ```
 
-The user details should now be styled as expected.
+I dettagli dell'utente dovrebbero ora essere stilizzati come previsto.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-01%20at%2008.42.27@2x.png" width="70%" alt="Applying styles to the index.astro page component." align="center">
-    <figcaption><em>Applying styles to the index.astro page component.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-01%20at%2008.42.27@2x.png" width="70%" alt="Applicare stili alla pagina del componente index.astro." align="center">
+    <figcaption><em>Applicare stili alla pagina del componente index.astro.</em></figcaption>
     <br><br><br>
 </figure>
 
-If we inspect the eventual styles applied to our UI elements via the browser developer tools, we’ll notice that the style selectors look different.
+Se ispezioniamo gli stili finali applicati ai nostri elementi UI tramite gli strumenti di sviluppo del browser, noteremo che i selettori di stile sembrano diversi.
 
-For example, to style the user name, we’ve written the following CSS:
+Ad esempio, per stilizzare l'elemento `h1`, abbiamo scritto il seguente CSS:
 
 ```js
 .profile__details > h1 {
@@ -584,7 +583,7 @@ For example, to style the user name, we’ve written the following CSS:
 }
 ```
 
-However, what’s applied in the browser looks something like this:
+Tuttavia, ciò che viene applicato nel browser sembra qualcosa del genere:
 
 ```js
 .profile__details:where(.astro-J7PV25F6) > h1:where(.astro-J7PV25F6) {
@@ -592,13 +591,13 @@ However, what’s applied in the browser looks something like this:
 }
 ```
 
-Why is this?
+Perché è così?
 
-The actual style declarations for the `h1` element remain unchanged. The only difference here is the selector.
+Le dichiarazioni di stile effettive per l'elemento `h1` rimangono invariate. L'unica differenza qui è il selettore.
 
-The `h1` element now has auto-generated class names, and the selector is now scoped via the `:where` CSS selector.
+L'elemento `h1` ha ora nomi di classi auto-generati e il selettore è ora ambito tramite il selettore CSS `:where`.
 
-This is done internally by Astro. This makes sure the styles we write don’t leak beyond our component; for example, if we styled every `h1` in our component as follows:
+Questo viene fatto internamente da Astro. Questo assicura che gli stili che scriviamo non si diffondano oltre il nostro componente; ad esempio, se stilizzassimo ogni `h1` nel nostro componente come segue:
 
 ```css
 h1 {
@@ -606,7 +605,7 @@ h1 {
 }
 ```
 
-The eventual style applied in the browser will be similar to the following:
+Lo stile finale applicato nel browser sarà simile al seguente:
 
 ```css
 h1:where(.astro-some-unique-id) {
@@ -614,31 +613,31 @@ h1:where(.astro-some-unique-id) {
 }
 ```
 
-This will ensure all other `h1` in our project remains the same, and this style only applies to our specific component `h1`.
+Questo assicurerà che tutti gli altri `h1` nel nostro progetto rimangano gli stessi e che questo stile si applichi solo al nostro specifico componente `h1`.
 
-## Page layouts
+## Layout delle pagine
 
-Please look at the pages of our completed application, and realise how they all have identical forms.
+Dai un'occhiata alle pagine della nostra applicazione completata e realizza come tutte abbiano forme identiche.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-01%20at%2009.10.55.png" width="70%" alt="A breakdown of the application page structure." align="center">
-    <figcaption><em>A breakdown of the application page structure.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-01%20at%2009.10.55.png" width="70%" alt="Una suddivisione della struttura della pagina dell'applicazione." align="center">
+    <figcaption><em>Una suddivisione della struttura della pagina dell'applicazione.</em></figcaption>
     <br><br><br>
 </figure>
 
-There’s a navigation bar, a footer, and some container that holds the page’s main content.
+C'è una barra di navigazione, un footer e un contenitore che contiene il contenuto principale della pagina.
 
-Should we repeat these similar UI structures across all pages?
+Dovremmo ripetere queste strutture UI simili su tutte le pagine?
 
-Most people will answer “No”. So, is there a way to share reusable UI structures across pages?
+La maggior parte delle persone risponderà "No". Quindi, c'è un modo per condividere strutture UI riutilizzabili tra le pagine?
 
-Yes, yes, yes! This is where layouts come in.
+Sì, sì, sì! Qui entrano in gioco i layout.
 
-Layouts are Astro components with a twist. They are used to provide reusable UI structures across pages, e.g., navigation bars and footers.
+I layout sono componenti Astro con una svolta. Vengono utilizzati per fornire strutture UI riutilizzabili tra le pagine, ad esempio, barre di navigazione e footer.
 
-Conventionally, layouts are placed in the `src/layouts` directory. This is not compulsory but a widespread pattern.
+Convenzionalmente, i layout sono posizionati nella directory `src/layouts`. Questo non è obbligatorio ma un modello diffuso.
 
-Let’s go ahead and create our first layout in `src/layouts/Main`. We’ll do this by moving away all the reusable UI structures currently in `index.astro` as follows:
+Andiamo avanti e creiamo il nostro primo layout in `src/layouts/Main`. Lo faremo spostando tutte le strutture UI riutilizzabili attualmente in `index.astro` come segue:
 
 ```js
 // 📂 src/layouts/Main.astro
@@ -651,46 +650,46 @@ Let’s go ahead and create our first layout in `src/layouts/Main`. We’ll do t
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    {/* Add a new meta description tag */}
-    <meta name="description" content="Frau Katarina's website" />
-    {/* Title is hardcoded as Astro, for now. */}
+    {/* Aggiungi un nuovo tag meta description */}
+    <meta name="description" content="Il sito web di Frau Katarina" />
+    {/* Il titolo è hardcoded come Astro, per ora. */}
     <title>Astro</title>
   </head>
   <body>
     <main>
-      {/* We want the content of each page to go here */}
+      {/* Vogliamo che il contenuto di ogni pagina vada qui */}
     </main>
   </body>
 </html>
 ```
 
-- We’ve moved the `<html>`, `<head>` and `<body>` elements to the `Main.astro` layout.
-- We’ve also introduced a new `<meta name=description />` tag for SEO.
-- We’ve equally introduced a `<main>` element where we want the rest of our page to go in.
-- Note that the file name of the layout is capitalised, i.e., `Main.astro`, not `main.astro`.
+- Abbiamo spostato gli elementi `<html>`, `<head>` e `<body>` nel layout `Main.astro`.
+- Abbiamo anche introdotto un nuovo tag `<meta name=description />` per la SEO.
+- Abbiamo ugualmente introdotto un elemento `<main>` dove vogliamo che il resto della nostra pagina vada.
+- Nota che il nome del file del layout è maiuscolo, cioè `Main.astro`, non `main.astro`.
 
-On the one hand, layouts are unique because they mostly do one thing - provide reusable structures. But, on the other hand, they aren’t unique. They are like other Astro components and can do everything a component can!
+Da un lato, i layout sono unici perché fanno principalmente una cosa: fornire strutture riutilizzabili. Dall'altro lato, non sono unici. Sono come altri componenti Astro e possono fare tutto ciò che può fare un componente!
 
-## Rendering components and slots
+## Rendering dei componenti e slot
 
-Rendering an Astro component is similar to how you’d attempt to render an HTML element, e.g., we’d render a div by writing the following:
+Il rendering di un componente Astro è simile a come tenteresti di renderizzare un elemento HTML, ad esempio, renderizzeremmo un div scrivendo il seguente:
 
 ```js
 <div>render something within the div</div>
 ```
 
-The same goes for Astro components.
+Lo stesso vale per i componenti Astro.
 
-To render the `Main.astro` component, we’d do similar:
+Per renderizzare il componente `Main.astro`, faremmo lo stesso:
 
 ```js
 <Main>render something within the Main component</Main>
 ```
 
-Let’s put this into practice. We may now use the `Main` layout in the `index.astro` page. To do this, we will do the following:
+Mettiamo questo in pratica. Possiamo ora utilizzare il layout `Main` nella pagina `index.astro`. Per fare questo, faremo quanto segue:
 
-- Import the `Main` layout from `"../layouts/Main.astro"`
-- Substitute the `<html>`, `<head>` and `<body>` elements for the `<Main>` layout in `index.astro`.
+- Importa il layout `Main` da `"../layouts/Main.astro"`
+- Sostituisci gli elementi `<html>`, `<head>` e `<body>` con il layout `<Main>` in `index.astro`.
 
 ```js
 ---
@@ -712,91 +711,90 @@ const profilePicture = "https://i.imgur.com/JPGFE75.jpg";
       <h1>Frau Katerina</h1>
       <h2>VP of Engineering at Goooogle</h2>
       <p>
-        Helping developers be excellent and succeed at building scalable
-        products
+        Aiutare gli sviluppatori a essere eccellenti e a riuscire a costruire prodotti scalabili
       </p>
     </div>
   </div>
 </Main>
 ```
 
-If we checked our app, we’d have a blank `index` page.
+Se controllassimo la nostra app, avremmo una pagina `index` vuota.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-10%20at%2017.18.07.png" width="70%" alt="Blank application page." align="center">
-    <figcaption><em>Blank application page.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-10%20at%2017.18.07.png" width="70%" alt="Pagina dell'applicazione vuota." align="center">
+    <figcaption><em>Pagina dell'applicazione vuota.</em></figcaption>
     <br><br><br>
 </figure>
 
-Why’s that?
+Perché è così?
 
-Unlike HTML elements, the child elements in the `<Main>` tag aren’t automatically rendered.
+A differenza degli elementi HTML, gli elementi figlio nel tag `<Main>` non vengono renderizzati automaticamente.
 
 ```js
-{/** Child div will not be automatically rendered */}
+{/** L'elemento figlio div non verrà renderizzato automaticamente */}
 <Main>
   <div>Hello from child</div>
 <Main>
 ```
 
-The `<Main>` layout component is rendered, and nothing else. The child components aren’t. Hence, the empty page.
+Il componente layout `<Main>` viene renderizzato e nient'altro. Gli elementi figlio no. Quindi, la pagina vuota.
 
-To render the child elements of an Astro component, we must specify where to render these using a `<slot />` element.
+Per renderizzare gli elementi figlio di un componente Astro, dobbiamo specificare dove renderizzarli utilizzando un elemento `<slot />`.
 
 <figure>
-    <img src="images/ch1/a.png" width="70%" alt="Injecting child elements into a slot." align="center">
-    <figcaption><em>Injecting child elements into a slot.</em></figcaption>
+    <img src="images/ch1/a.png" width="70%" alt="Iniettare elementi figlio in uno slot." align="center">
+    <figcaption><em>Iniettare elementi figlio in uno slot.</em></figcaption>
     <br><br><br>
 </figure>
 
-Let’s add a `<slot>` within `Main.astro` :
+Aggiungiamo uno `<slot>` all'interno di `Main.astro`:
 
 ```js
 //...
 <body>
   <main>
-    {/* We want the content of each page to go here */}
+    {/* Vogliamo che il contenuto di ogni pagina vada qui */}
     <slot />
   </main>
 </body>
 ```
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-10%20at%2017.19.59.png" width="70%" alt="Page refactored to use a reusable layout component." align="center">
-    <figcaption><em>Page refactored to use a reusable layout component.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-10%20at%2017.19.59.png" width="70%" alt="Pagina rifattorizzata per utilizzare un componente layout riutilizzabile." align="center">
+    <figcaption><em>Pagina rifattorizzata per utilizzare un componente layout riutilizzabile.</em></figcaption>
     <br><br><br>
 </figure>
 
-We should now have our page rendered with the reusable layout in place.
+Dovremmo ora avere la nostra pagina renderizzata con il layout riutilizzabile in atto.
 
-## Capitalising component names
+## Capitalizzare i nomi dei componenti
 
-We’ve capitalised the file name of the `Main.astro` layout component but is this important?
+Abbiamo capitalizzato il nome del file del componente layout `Main.astro`, ma è importante?
 
-Theoretically, the answer to that is no.
+Teoricamente, la risposta è no.
 
-We could create a file with a lower cased name, e.g., `mainLayout.astro` and import the component as follows:
+Potremmo creare un file con un nome minuscolo, ad esempio, `mainLayout.astro` e importare il componente come segue:
 
 ```js
 import Main from "../layouts/mainLayout.astro";
 ```
 
-This is perfectly correct.
+Questo è perfettamente corretto.
 
-However, where we encounter issues is if we name the imported component with a lowercase:
+Tuttavia, dove incontriamo problemi è se nominiamo il componente importato con una minuscola:
 
 ```js
-// main NOT Main
+// main NON Main
 import main from "../layouts/mainLayout.astro";
 ```
 
-In this case, we’ll encounter issues when we attempt to render the component as the name collides with the standard HTML `main` element.
+In questo caso, incontreremo problemi quando tenteremo di renderizzare il componente poiché il nome collide con l'elemento HTML standard `main`.
 
-For this reason, it’s common practice to capitalise both component file names and the imported variable name.
+Per questo motivo, è prassi comune capitalizzare sia i nomi dei file dei componenti che il nome della variabile importata.
 
-## The global style directive
+## La direttiva di stile globale
 
-The `Main` layout is in place but doesn’t add much to our page. Let’s start by adding some styles for the headers and also centre the page’s content:
+Il layout `Main` è in atto ma non aggiunge molto alla nostra pagina. Iniziamo aggiungendo alcuni stili per le intestazioni e centrando il contenuto della pagina:
 
 ```html
 <!-- 📂 src/layouts/Main.astro -->
@@ -820,29 +818,29 @@ The `Main` layout is in place but doesn’t add much to our page. Let’s start 
 </style>
 ```
 
-With this, we’ll have the `main` element centred, but the headers, `h1` and `h2` remain unstyled.
+Con questo, avremo l'elemento `main` centrato, ma le intestazioni, `h1` e `h2` rimangono non stilizzate.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-10%20at%2017.21.33.png" width="70%" alt="A comparison of the changes before and after the layout component style." align="center">
-    <figcaption><em>A comparison of the changes before and after the layout component style.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-10%20at%2017.21.33.png" width="70%" alt="Un confronto delle modifiche prima e dopo lo stile del componente layout." align="center">
+    <figcaption><em>Un confronto delle modifiche prima e dopo lo stile del componente layout.</em></figcaption>
     <br><br><br>
 </figure>
 
-This is because styles applied via the `<style>` tag are locally scoped by default.
+Questo perché gli stili applicati tramite il tag `<style>` sono ambiti localmente per impostazione predefinita.
 
-Can you tell me why?
+Puoi dirmi perché?
 
-The `main` element resides in the `Main` layout. However, the header `h1` and `h2` exist in a different `index.astro` component!
+L'elemento `main` risiede nel layout `Main`. Tuttavia, le intestazioni `h1` e `h2` esistono in un componente `index.astro` diverso!
 
-For our use case, we need global styles.
+Per il nostro caso d'uso, abbiamo bisogno di stili globali.
 
-We need to break out of the default locally scoped styles the Astro component provides, but how do we do this?
+Dobbiamo uscire dal comportamento predefinito degli stili ambiti localmente forniti dal componente Astro, ma come facciamo?
 
-Global styles can be a nightmare — except when truly needed. For such cases, Astro provides several solutions. The first is using what’s known as a global style template directive.
+Gli stili globali possono essere un incubo, tranne quando sono veramente necessari. Per tali casi, Astro fornisce diverse soluzioni. La prima è utilizzare ciò che è noto come direttiva di stile globale.
 
-I know that sounds like a mouthful! However, in simple terms, template directives in Astro are different kinds of HTML attributes that can be used in Astro component templates[^3].
+So che sembra un boccone! Tuttavia, in termini semplici, le direttive di template in Astro sono diversi tipi di attributi HTML che possono essere utilizzati nei template dei componenti Astro[^3].
 
-For example, to break out of the default locally scoped `<style>` behaviour, we can add a `is:global` attribute as shown below:
+Ad esempio, per uscire dal comportamento predefinito degli stili `<style>` ambiti localmente, possiamo aggiungere un attributo `is:global` come mostrato di seguito:
 
 ```html
 <style is:global>
@@ -850,23 +848,23 @@ For example, to break out of the default locally scoped `<style>` behaviour, we 
 </style>
 ```
 
-This will remove the local CSS scoping and make the styles available globally.
+Questo rimuoverà l'ambito CSS locale e renderà gli stili disponibili globalmente.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-01%20at%2011.06.50.png" width="70%" alt="The page with global fonts and styles." align="center">
-    <figcaption><em>The page with global fonts and styles.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-01%20at%2011.06.50.png" width="70%" alt="La pagina con font e stili globali." align="center">
+    <figcaption><em>La pagina con font e stili globali.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Custom fonts and global CSS
+## Font personalizzati e CSS globale
 
-Base layout components like `Main.astro` are a great place to have global properties such as global styles and custom fonts.
+I componenti layout di base come `Main.astro` sono un ottimo posto per avere proprietà globali come stili globali e font personalizzati.
 
-We’ve added global styles via the `is:global` template directive, but alternatively, we could have all global styles imported into `Main.astro` from a `global.css` file.
+Abbiamo aggiunto stili globali tramite la direttiva di template `is:global`, ma in alternativa, potremmo avere tutti gli stili globali importati in `Main.astro` da un file `global.css`.
 
-In cases where a project requires importing some existing global css file, this is the more straightforward approach.
+Nei casi in cui un progetto richiede l'importazione di un file css globale esistente, questo è l'approccio più semplice.
 
-For example, let’s refactor our project to use `global.css`. To do so, move the entire CSS content within the `<style is:global>` element into `src/styles/global.css`. Then import the styles in the `Main.astro` component frontmatter:
+Ad esempio, rifattorizziamo il nostro progetto per utilizzare `global.css`. Per farlo, sposta l'intero contenuto CSS all'interno dell'elemento `<style is:global>` in `src/styles/global.css`. Quindi importa gli stili nel frontmatter del componente `Main.astro`:
 
 ```js
 // 📂 src/layouts/Main.astro
@@ -875,23 +873,23 @@ import "../styles/global.css";
 ---
 ```
 
-This will load and inject style onto the page.
+Questo caricherà e inietterà lo stile nella pagina.
 
-Now, let’s turn our attention to global fonts.
+Ora, concentriamoci sui font globali.
 
-We will use the Google [Inter](https://fonts.google.com/specimen/Inter) font for the project, but how do we do this?
+Utilizzeremo il font Google [Inter](https://fonts.google.com/specimen/Inter) per il progetto, ma come facciamo?
 
-Technically speaking, to add Inter to our project, we must add the `<link>`s to Inter on every page required.
+Tecnicamente parlando, per aggiungere Inter al nostro progetto, dobbiamo aggiungere i `<link>` a Inter su ogni pagina richiesta.
 
-However, instead of repeating ourselves on every page, we can leverage the shared `Main.astro` layout component.
+Tuttavia, invece di ripeterci su ogni pagina, possiamo sfruttare il componente layout condiviso `Main.astro`.
 
-Go ahead and add the `<link>`s to the Inter font as shown below:
+Vai avanti e aggiungi i `<link>` al font Inter come mostrato di seguito:
 
 ```js
 // 📂 src/layouts/Main.astro
 <html lang="en">
   <head>
-    {/** 👀 Look here ... */}
+    {/** 👀 Guarda qui ... */}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -903,32 +901,32 @@ Go ahead and add the `<link>`s to the Inter font as shown below:
 </html>
 ```
 
-We may now update the `global.css` file to use the new font family:
+Possiamo ora aggiornare il file `global.css` per utilizzare il nuovo font:
 
 ```css
 body {
   font-family: "Inter", sans-serif;
-  padding: 0 0.5rem; /* Additional body style */
+  padding: 0 0.5rem; /* Stile aggiuntivo per il corpo */
 }
 ```
 
-And boom! We have sorted global fonts.
+E boom! Abbiamo risolto i font globali.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-10%20at%2017.41.13.png" width="70%" alt="The page with global fonts and styles." align="center">
-    <figcaption><em>The page with global fonts and styles.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-10%20at%2017.41.13.png" width="70%" alt="La pagina con font e stili globali." align="center">
+    <figcaption><em>La pagina con font e stili globali.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Independent Astro components
+## Componenti Astro indipendenti
 
-We’ve discussed two special types of Astro components: layouts and pages.
+Abbiamo discusso di due tipi speciali di componenti Astro: layout e pagine.
 
-However, a working site is made up of more than just layouts and pages. For example, different blocks of user interfaces are typically embedded within a page. These independent and reusable blocks of user interfaces can also be represented using Astro components.
+Tuttavia, un sito funzionante è composto da più di semplici layout e pagine. Ad esempio, diversi blocchi di interfacce utente sono tipicamente incorporati all'interno di una pagina. Questi blocchi di interfacce utente indipendenti e riutilizzabili possono anche essere rappresentati utilizzando componenti Astro.
 
-Let’s put this to practice by creating `NavigationBar` and `Footer` components to be used in the `Main.astro` layout.
+Mettiamo questo in pratica creando componenti `NavigationBar` e `Footer` da utilizzare nel layout `Main.astro`.
 
-When creating components, a standard convention is to have them in the `src/components` directory. Let’s go ahead and create one.
+Quando si creano componenti, una convenzione standard è averli nella directory `src/components`. Andiamo avanti e creiamone uno.
 
 ```js
 // 📂 src/components/Footer.astro
@@ -936,17 +934,17 @@ When creating components, a standard convention is to have them in the `src/comp
 
 <style>
   footer {
-    /* Applies top and bottom paddings */
+    /* Applica padding superiore e inferiore */
     padding: 3rem 0;
-    /* Centers the text content */
+    /* Centra il contenuto del testo */
     text-align: center;
-    /* Makes the font smaller */
+    /* Rende il font più piccolo */
     font-size: 0.9rem;
   }
 </style>
 ```
 
-Let’s also create a `NavigationBar` component:
+Creiamo anche un componente `NavigationBar`:
 
 ```js
 // 📂 src/components/NavigationBar.astro
@@ -960,13 +958,13 @@ Let’s also create a `NavigationBar` component:
     </li>
 
     <li>
-      {/** Link points nowhere for now*/}
-      <a href="#">Philosophies</a>
+      {/** Il link non punta da nessuna parte per ora */}
+      <a href="#">Filosofie</a>
     </li>
 
     <li>
-      {/** Link points nowhere for now*/}
-      <a href="#">Beyond technology</a>
+      {/** Il link non punta da nessuna parte per ora */}
+      <a href="#">Oltre la tecnologia</a>
     </li>
   </ul>
 </nav>
@@ -999,7 +997,7 @@ Let’s also create a `NavigationBar` component:
 </style>
 ```
 
-Now render the `NavigationBar` and `Footer` as shown below:
+Ora renderizza `NavigationBar` e `Footer` come mostrato di seguito:
 
 ```js
 // 📂 src/layouts/Main.astro
@@ -1020,22 +1018,22 @@ import NavigationBar from "../components/NavigationBar.astro";
 ```
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-01%20at%2015.17.48@2x.png" width="70%" alt="Navigation bar and footer rendered." align="center">
-    <figcaption><em>Navigation bar and footer rendered.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-01%20at%2015.17.48@2x.png" width="70%" alt="Barra di navigazione e footer renderizzati." align="center">
+    <figcaption><em>Barra di navigazione e footer renderizzati.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Adding interactive scripts
+## Aggiungere script interattivi
 
-An integral part of Astro’s philosophy is shipping zero Javascript by default to the browser.
+Una parte integrante della filosofia di Astro è spedire zero Javascript per impostazione predefinita al browser.
 
-This means our pages get compiled into `HTML` pages with all Javascript stripped away by default.
+Questo significa che le nostre pagine vengono compilate in pagine `HTML` con tutto il Javascript rimosso per impostazione predefinita.
 
-You might ask, what about all the Javascript written in the component script section of an Astro component?
+Potresti chiederti, che dire di tutto il Javascript scritto nella sezione dello script del componente di un componente Astro?
 
-The component script and markup will be used to generate the eventual `HTML` page(s) sent to the browser.
+Lo script del componente e il markup verranno utilizzati per generare le pagine `HTML` finali inviate al browser.
 
-For example, go ahead and add a simple `console.log` to the frontmatter of the `index.astro` page:
+Ad esempio, vai avanti e aggiungi un semplice `console.log` al frontmatter della pagina `index.astro`:
 
 ```js
 // 📂 src/pages/index.astro
@@ -1044,31 +1042,31 @@ console.log("Hello world!");
 ---
 ```
 
-Inspect the browser console and notice how the log never makes it to the browser!
+Ispeziona la console del browser e nota come il log non arriva mai al browser!
 
-So, where’s the log?
+Quindi, dov'è il log?
 
-Astro runs on the server. In our case, this represents our local development server. So, the `console.log` will appear in the terminal where Astro serves our local application.
+Astro viene eseguito sul server. Nel nostro caso, questo rappresenta il nostro server di sviluppo locale. Quindi, il `console.log` apparirà nel terminale dove Astro serve la nostra applicazione locale.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-01%20at%2017.55.33.png" width="70%" alt="Astro server logs." align="center">
-    <figcaption><em>Astro server logs.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-01%20at%2017.55.33.png" width="70%" alt="Log del server Astro." align="center">
+    <figcaption><em>Log del server Astro.</em></figcaption>
     <br><br><br>
 </figure>
 
-When we eventually build our application for production with `npm run build`, Astro will output `HTML` files corresponding to our pages in `src/pages`.
+Quando alla fine costruiamo la nostra applicazione per la produzione con `npm run build`, Astro produrrà file `HTML` corrispondenti alle nostre pagine in `src/pages`.
 
-In this example, the `Hello world!` message will be logged but not get into the compiled `HTML` pages.
+In questo esempio, il messaggio `Hello world!` verrà registrato ma non entrerà nelle pagine `HTML` compilate.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-01%20at%2018.02.53.png" width="70%" alt="Logs during building the production application." align="center">
-    <figcaption><em>Logs during building the production application.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-01%20at%2018.02.53.png" width="70%" alt="Log durante la costruzione dell'applicazione di produzione." align="center">
+    <figcaption><em>Log durante la costruzione dell'applicazione di produzione.</em></figcaption>
     <br><br><br>
 </figure>
 
-To add interactive scripts, i.e., scripts that make it into the final `HTML` page build output, add a `<script>` element in the component markup section.
+Per aggiungere script interattivi, cioè script che entrano nella build finale della pagina `HTML`, aggiungi un elemento `<script>` nella sezione del markup del componente.
 
-For example, let’s move the `console.log` from the frontmatter to the markup via a `<script>` element:
+Ad esempio, spostiamo il `console.log` dal frontmatter al markup tramite un elemento `<script>`:
 
 ```js
 // 📂 src/pages/index.astro
@@ -1081,21 +1079,21 @@ For example, let’s move the `console.log` from the frontmatter to the markup v
 </script>
 ```
 
-We should have `Hello world!` logged in the browser console!
+Dovremmo avere `Hello world!` registrato nella console del browser!
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-01%20at%2018.07.13@2x.png" width="70%" alt="The browser “Hello world” log." align="center">
-    <figcaption><em>The browser “Hello world” log.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-01%20at%2018.07.13@2x.png" width="70%" alt="Il log “Hello world” del browser." align="center">
+    <figcaption><em>Il log “Hello world” del browser.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Interactive theme toggle
+## Toggle interattivo del tema
 
-Let’s put our newly found knowledge of client-side scripts to good use.
+Mettiamo a frutto la nostra nuova conoscenza degli script lato client.
 
-Create a new `ThemeToggler.astro` component in the `src/components` directory.
+Crea un nuovo componente `ThemeToggler.astro` nella directory `src/components`.
 
-Add the following markup:
+Aggiungi il seguente markup:
 
 ```js
 // 📂 src/components/ThemeToggler.astro
@@ -1115,12 +1113,12 @@ Add the following markup:
 </button>
 ```
 
-- For accessibility, the button has an `aria-label` of `Theme toggler`].
-- The `SVG` has a fixed width of `25px`, rendering two `<path>` elements.
-- The first `<path>` visually represents a sun icon. The second is a moon icon.
-- By default, both icons (sun and moon) are rendered. Our goal is to toggle the displayed icon based on the active theme.
+- Per l'accessibilità, il pulsante ha un `aria-label` di `Theme toggler`.
+- L'`SVG` ha una larghezza fissa di `25px`, rendendo due elementi `<path>`.
+- Il primo `<path>` rappresenta visivamente un'icona del sole. Il secondo è un'icona della luna.
+- Per impostazione predefinita, entrambe le icone (sole e luna) vengono renderizzate. Il nostro obiettivo è alternare l'icona visualizzata in base al tema attivo.
 
-Then import the component and render it in the `NavigationBar`:
+Quindi importa il componente e renderizzalo nella `NavigationBar`:
 
 ```js
 // 📂 src/components/NavigationBar
@@ -1132,18 +1130,18 @@ import ThemeToggler from "./ThemeToggler.astro";
   <ul>
     {/** ... **/}
   </ul>
-  {/** 👀 Look here **/}
+  {/** 👀 Guarda qui **/}
   <ThemeToggler />
 </nav>
 ```
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-02%20at%2006.43.28.png" width="70%" alt="The sun and moon icons rendered in the toggle button." align="center">
-    <figcaption><em>The sun and moon icons rendered in the toggle button.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-02%20at%2006.43.28.png" width="70%" alt="Le icone del sole e della luna renderizzate nel pulsante di toggle." align="center">
+    <figcaption><em>Le icone del sole e della luna renderizzate nel pulsante di toggle.</em></figcaption>
     <br><br><br>
 </figure>
 
-Let’s add some `<style>` to `ThemeToggler`:
+Aggiungiamo alcuni `<style>` a `ThemeToggler`:
 
 ```js
 // 📂 src/components/ThemeToggler.astro
@@ -1158,118 +1156,118 @@ Let’s add some `<style>` to `ThemeToggler`:
   }
 
   button:hover {
-    /* Make the button smaller (scale down) when hovered */
+    /* Rendi il pulsante più piccolo (ridimensiona) quando è in hover */
     transform: scale(0.9);
   }
 
   button:active {
-    /** Return the button to its standard size when active */
+    /** Riporta il pulsante alla sua dimensione standard quando è attivo */
     transform: scale(1);
   }
 
   .sun {
-    /* Hide the sun icon by default. This assumes a light theme by default */
+    /* Nascondi l'icona del sole per impostazione predefinita. Questo presuppone un tema chiaro per impostazione predefinita */
     fill: transparent;
   }
 </style>
 ```
 
-Now, we should have a decent-looking theme toggler.
+Ora, dovremmo avere un toggle del tema dall'aspetto decente.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-02%20at%2006.50.49.png" width="70%" alt="A styled theme toggle button" align="center">
-    <figcaption><em>A styled theme toggle button</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-02%20at%2006.50.49.png" width="70%" alt="Un pulsante di toggle del tema stilizzato" align="center">
+    <figcaption><em>Un pulsante di toggle del tema stilizzato</em></figcaption>
     <br><br><br>
 </figure>
 
-## The :global() selector
+## Il selettore :global()
 
-Let’s take a moment to consider the strategy we’ll use for toggling the theme.
+Prendiamoci un momento per considerare la strategia che useremo per alternare il tema.
 
-We’ll toggle a CSS class on the root element whenever a user clicks the toggle.
+Alterneremo una classe CSS sull'elemento radice ogni volta che un utente clicca sul toggle.
 
 <figure>
-    <img src="images/ch1/embed.png" width="70%" alt="Adding a new “dark” class on toggle" align="center">
-    <figcaption><em>Adding a new “dark” class on toggle</em></figcaption>
+    <img src="images/ch1/embed.png" width="70%" alt="Aggiungere una nuova classe “dark” al toggle" align="center">
+    <figcaption><em>Aggiungere una nuova classe “dark” al toggle</em></figcaption>
     <br><br><br>
 </figure>
 
-For example, if the user was viewing the site in light mode and clicked to toggle, we’ll add a `.dark` class to the root element and, based on that, apply dark-themed styles.
+Ad esempio, se l'utente stava visualizzando il sito in modalità chiara e cliccava per alternare, aggiungeremo una classe `.dark` all'elemento radice e, in base a ciò, applicheremo stili a tema scuro.
 
-If the user is in dark mode, clicking the toggle will remove the `.dark` class. We’ll refer to this as a class strategy for toggling dark mode.
+Se l'utente è in modalità scura, cliccando sul toggle rimuoverà la classe `.dark`. Ci riferiremo a questa come una strategia di classe per alternare la modalità scura.
 
-Based on this strategy, we must update our local `ThemeToggler` style to display the relevant icon depending on the global `.dark` class.
+In base a questa strategia, dobbiamo aggiornare il nostro stile locale `ThemeToggler` per visualizzare l'icona rilevante in base alla classe globale `.dark`.
 
-To do this, we will leverage the `:global` selector.
+Per fare questo, sfrutteremo il selettore `:global`.
 
-Here’s how we’d achieve this:
+Ecco come lo faremo:
 
 ```html
 <!-- 📂 src/components/ThemeToggler.astro -->
 <style>
   /**...**/
 
-  /** If a parent element has a .dark class, target the .sun icon and make the path black (shows the icon) */
+  /** Se un elemento genitore ha una classe .dark, target l'icona .sun e rendi il percorso nero (mostra l'icona) */
   :global(.dark) .sun {
     fill: black;
   }
 
-  /** If a parent element has a .dark class, target the .moon icon and make the path transparent (hides the icon) */
+  /** Se un elemento genitore ha una classe .dark, target l'icona .moon e rendi il percorso trasparente (nasconde l'icona) */
   :global(.dark) .moon {
     fill: transparent;
   }
 </style>
 ```
 
-To see this at work, inspect the page via the developer tools, and add a `dark` class to the root element. The toggle icon will be appropriately changed.
+Per vedere questo in azione, ispeziona la pagina tramite gli strumenti di sviluppo e aggiungi una classe `dark` all'elemento radice. L'icona del toggle verrà cambiata di conseguenza.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-02%20at%2007.03.08.png" width="70%" alt="Inspecting icon change with a root dark class" align="center">
-    <figcaption><em>Inspecting icon change with a root dark class</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-02%20at%2007.03.08.png" width="70%" alt="Ispezionare il cambio di icona con una classe radice dark" align="center">
+    <figcaption><em>Ispezionare il cambio di icona con una classe radice dark</em></figcaption>
     <br><br><br>
 </figure>
 
-In practice, limit `:global` only to appropriate use cases because mixing global and locally scoped component styles will become challenging to debug. However, this is permissible, given our use case.
+In pratica, limita `:global` solo ai casi d'uso appropriati perché mescolare stili di componenti globali e ambiti localmente diventerà difficile da debug. Tuttavia, questo è consentito, dato il nostro caso d'uso.
 
-## Event Handling
+## Gestione degli eventi
 
-We’ve handled the styles for our toggle, assuming a `.dark` root class. Now, Let’s go ahead and handle the toggle click event with a `<script>` element.
+Abbiamo gestito gli stili per il nostro toggle, assumendo una classe `.dark` radice. Ora, andiamo avanti e gestiamo l'evento di clic del toggle con un elemento `<script>`.
 
 ```html
 <!-- 📂 src/components/ThemeToggler.astro -->
 <script>
-  /** Represent the toggle theme class with a variable */
+  /** Rappresenta la classe di toggle del tema con una variabile */
   const DARK_THEME_CLASS = "dark";
 
-  /** Grab the toggle */
+  /** Afferra il toggle */
   const toggle = document.querySelector("button");
-  /** Grab the document root element. In this case <html>  */
+  /** Afferra l'elemento radice del documento. In questo caso <html>  */
   const rootEl = document.documentElement;
 
   if (toggle) {
     toggle.addEventListener("click", () => {
-      /** toggle the "dark" class on the root element */
+      /** alterna la classe "dark" sull'elemento radice */
       rootEl.classList.toggle(DARK_THEME_CLASS);
     });
   }
 </script>
 ```
 
-Notice that this is standard Javascript. Nothing fancy going on here.
+Nota che questo è Javascript standard. Niente di strano qui.
 
-- The toggle is selected via `document.querySelector("button")`.
-- To set up an event listener, we use the `.addEventListener` method on the button.
-- On clicking the button, we toggle the class list on the root element: adding or removing the “dark” class.
+- Il toggle viene selezionato tramite `document.querySelector("button")`.
+- Per impostare un listener di eventi, utilizziamo il metodo `.addEventListener` sul pulsante.
+- Cliccando sul pulsante, alterniamo la lista delle classi sull'elemento radice: aggiungendo o rimuovendo la classe "dark".
 
-With this in place, the toggle icon changes when clicked to either that of the sun or moon.
+Con questo in atto, l'icona del toggle cambia quando viene cliccata, sia quella del sole che della luna.
 
-Excellent!
+Eccellente!
 
-## Theming via CSS variables
+## Tematizzazione tramite variabili CSS
 
-CSS variables[^4] are outstanding, and we’ll leverage them for theming our application.
+Le variabili CSS[^4] sono eccezionali e le sfrutteremo per tematizzare la nostra applicazione.
 
-Firstly, let’s go ahead and define the colour variables we’ll use in the project.
+Innanzitutto, andiamo avanti e definiamo le variabili di colore che utilizzeremo nel progetto.
 
 ```js
 // 📂 styles/global.css
@@ -1290,11 +1288,11 @@ html.dark {
 }
 ```
 
-- Set the variables on the root `HTML` element to be globally scoped.
-- A CSS variable is a property that begins with two dashes, `--` e.g., `--background`.
-- For simplicity, we’ll stick to the minimal grey palette above.
+- Imposta le variabili sull'elemento `HTML` radice per essere ambito globalmente.
+- Una variabile CSS è una proprietà che inizia con due trattini, `--` ad esempio, `--background`.
+- Per semplicità, ci atterremo alla palette di grigi minima sopra.
 
-The first visual change we’ll make is to add the following `color` and `background` style declarations to the `body` element:
+Il primo cambiamento visivo che faremo è aggiungere le seguenti dichiarazioni di stile `color` e `background` all'elemento `body`:
 
 ```js
 // 📂 styles/global.css
@@ -1304,15 +1302,15 @@ body {
 }
 ```
 
-With this seemingly simple change, we should now have the text and background colour of the `body` react to clicking the toggle.
+Con questo cambiamento apparentemente semplice, dovremmo ora avere il colore del testo e lo sfondo del `body` che reagiscono al clic del toggle.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-02%20at%2007.51.51.png" width="70%" alt="Dark mode activated" align="center">
-    <figcaption><em>Dark mode activated</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-02%20at%2007.51.51.png" width="70%" alt="Modalità scura attivata" align="center">
+    <figcaption><em>Modalità scura attivata</em></figcaption>
     <br><br><br>
 </figure>
 
-Finally, update the navigation links in `NavigationBar` to reflect theme preferences:
+Infine, aggiorna i link di navigazione in `NavigationBar` per riflettere le preferenze del tema:
 
 ```css
 /* 📂 src/components/NavigationBar.astro */
@@ -1332,76 +1330,76 @@ Finally, update the navigation links in `NavigationBar` to reflect theme prefere
 ```
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-02%20at%2007.55.56.png" width="70%" alt="Navigation links styled for dark mode" align="center">
-    <figcaption><em>Navigation links styled for dark mode</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-02%20at%2007.55.56.png" width="70%" alt="Link di navigazione stilizzati per la modalità scura" align="center">
+    <figcaption><em>Link di navigazione stilizzati per la modalità scura</em></figcaption>
     <br><br><br>
 </figure>
 
-## Accessing global client objects
+## Accesso agli oggetti client globali
 
-Question! 🙋🏼
+Domanda! 🙋🏼
 
-Where should we access global objects such as `window.localStorage`? Within an Astro component frontmatter or an interactive `<script>`?
+Dove dovremmo accedere agli oggetti globali come `window.localStorage`? All'interno del frontmatter di un componente Astro o in un `<script>` interattivo?
 
-At this point, I hope the answer to the question is clear from previous examples.
+A questo punto, spero che la risposta alla domanda sia chiara dagli esempi precedenti.
 
-Since Astro runs on the server, attempting to access a `window` property within the frontmatter of a component will result in an error.
+Poiché Astro viene eseguito sul server, tentare di accedere a una proprietà `window` all'interno del frontmatter di un componente risulterà in un errore.
 
 ```css
 ---
-{/** ❌ this will fail with the error: window is undefined **/}
+{/** ❌ questo fallirà con l'errore: window is undefined **/}
  const value = window.localStorage.getItem("value")
 ---
 ```
 
-To access `window` properties, we need the script to run on the client, I.e., in the browser. So, we must leverage one or more client-side scripts.
+Per accedere alle proprietà `window`, abbiamo bisogno che lo script venga eseguito sul client, cioè nel browser. Quindi, dobbiamo sfruttare uno o più script lato client.
 
-A good use case for this is remembering the user’s theme choice.
+Un buon caso d'uso per questo è ricordare la scelta del tema dell'utente.
 
-If users toggle their theme from light to dark and refresh the browser, they lose the selected theme state.
+Se gli utenti alternano il loro tema da chiaro a scuro e aggiornano il browser, perdono lo stato del tema selezionato.
 
-How about we save this state to the browser’s local storage and restore the selected theme upon refresh?
+Che ne dici di salvare questo stato nella memoria locale del browser e ripristinare il tema selezionato al momento dell'aggiornamento?
 
-Well, let’s do that!
+Bene, facciamolo!
 
-Here are the first steps we’ll take:
+Ecco i primi passaggi che faremo:
 
-- Grab the current state of the theme, i.e., dark or light, when the theme toggle is clicked.
-- Save the theme value to the browser’s local storage in the form:
+- Afferra lo stato attuale del tema, cioè chiaro o scuro, quando viene cliccato il toggle del tema.
+- Salva il valore del tema nella memoria locale del browser nella forma:
   ```ts
   {
     COLOUR_MODE: "LIGHT" | "DARK";
   }
   ```
 
-Here’s that translated in code:
+Ecco il codice tradotto:
 
 ```html
 <!-- 📂 src/components/ThemeToggler.astro -->
 <script>
   const DARK_THEME_CLASS = "dark";
-  /** Represent the local storage key by a variable */
+  /** Rappresenta la chiave della memoria locale con una variabile */
   const COLOUR_MODE = "COLOUR_MODE";
-  /** Represent the local storage values by variables */
+  /** Rappresenta i valori della memoria locale con variabili */
   const LIGHT_THEME = "LIGHT";
   const DARK_THEME = "DARK";
   /** ... **/
   toggle.addEventListener("click", () => {
     /** ... */
-    /**Get the current theme mode, i.e., light or dark */
+    /** Ottieni la modalità del tema corrente, cioè chiaro o scuro */
     const colourMode = rootEl.classList.contains(DARK_THEME_CLASS)
       ? DARK_THEME
       : LIGHT_THEME;
 
-    /** Save the current theme to local storage   */
+    /** Salva il tema corrente nella memoria locale   */
     window.localStorage.setItem(COLOUR_MODE, colourMode);
   });
 </script>
 ```
 
-We have saved the theme to local storage but must now set the active theme as soon as the page is loaded and the `script` is executed.
+Abbiamo salvato il tema nella memoria locale ma dobbiamo ora impostare il tema attivo non appena la pagina viene caricata e lo `script` viene eseguito.
 
-Here’s the annotated code required to achieve this:
+Ecco il codice annotato necessario per ottenere questo:
 
 ```html
 <!-- 📂 src/components/ThemeToggler.astro -->
@@ -1410,19 +1408,19 @@ Here’s the annotated code required to achieve this:
     /**... **/
   }
   const getInitialColourMode = () => {
-    /** Get colour mode from local storage **/
+    /** Ottieni la modalità colore dalla memoria locale **/
     const previouslySavedColourMode = window.localStorage.getItem(COLOUR_MODE);
     if (previouslySavedColourMode) {
       return previouslySavedColourMode;
     }
-    /** Does the user prefer dark mode, e.g., through an operating system or user agent setting? */
+    /** L'utente preferisce la modalità scura, ad esempio, tramite un sistema operativo o un'impostazione dell'utente? */
     if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
       return DARK_THEME;
     }
-    /** Default to the light theme */
+    /** Predefinito al tema chiaro */
     return LIGHT_THEME;
   };
-  /**Get initial colour mode */
+  /** Ottieni la modalità colore iniziale */
   const initialColourMode = getInitialColourMode();
   const setInitialColourMode = (mode: string) => {
     if (mode === LIGHT_THEME) {
@@ -1431,7 +1429,7 @@ Here’s the annotated code required to achieve this:
       rootEl.classList.add(DARK_THEME_CLASS);
     }
   };
-  /** Set the initial colour mode as soon as the script is executed */
+  /** Imposta la modalità colore iniziale non appena lo script viene eseguito */
   setInitialColourMode(initialColourMode);
   {
     /**... **/
@@ -1439,17 +1437,17 @@ Here’s the annotated code required to achieve this:
 </script>
 ```
 
-Now, give this a try. First, toggle the theme and refresh to see the theme choice preserved!
+Ora, prova questo. Prima, alterna il tema e aggiorna per vedere la scelta del tema preservata!
 
-## The magic of scripts
+## La magia degli script
 
-Client-side scripts added via a `<script>` may seem like your typical Javascript vanilla JS, but they’re more capable in specific ways.
+Gli script lato client aggiunti tramite un `<script>` possono sembrare il tuo tipico Javascript vanilla JS, ma sono più capaci in modi specifici.
 
-The most crucial point is that Astro processes these. This means within a `<script>`, we can import other scripts or import npm packages, and Astro will resolve and package the script for use in the browser.
+Il punto più cruciale è che Astro elabora questi. Questo significa che all'interno di un `<script>`, possiamo importare altri script o importare pacchetti npm, e Astro risolverà e impacchetterà lo script per l'uso nel browser.
 
 ```html
 <script>
-  /** ✅ valid package import **/
+  /** ✅ importazione valida del pacchetto **/
   import { titleCase } from "title-case";
 
   const title = titleCase("string");
@@ -1459,66 +1457,66 @@ The most crucial point is that Astro processes these. This means within a `<scri
 ```
 
 ```html
-/** ✅ valid script reference **/
+/** ✅ riferimento valido allo script **/
 <script src="path-to-script.js" />
 ```
 
-Another critical point is the `<script>` fully supports Typescript. For example, in our solution, we typed the parameter for the `setInitialColourMode` function:
+Un altro punto cruciale è che il `<script>` supporta completamente Typescript. Ad esempio, nella nostra soluzione, abbiamo digitato il parametro per la funzione `setInitialColourMode`:
 
 ```ts
-// mode is of type string
+// mode è di tipo string
 const setInitialColourMode = (mode: string) => {
   ...
 };
 ```
 
-We don’t have to sacrifice type safety within the client `<script>` elements and can go on to write standard Typescript code. Astro will strip out the types at build time and only serve the processed Javascript to the browser.
+Non dobbiamo sacrificare la sicurezza dei tipi all'interno degli elementi `<script>` lato client e possiamo continuare a scrivere codice Typescript standard. Astro rimuoverà i tipi al momento della build e servirà solo il Javascript elaborato al browser.
 
-Here’s a summary of what Astro does:
+Ecco un riepilogo di ciò che fa Astro:
 
-- `NPM` packages and local files can be imported and will be bundled.
-- Typescript is fully supported within the `<script>`.
-- If a single `Astro` component with a `<script>` is used multiple times on a page, the `<script>` is processed and only included once.
-- Astro will process and insert the script in the `<head>` of the page with a `type=module` attribute.
-- ❗️The implication of `type=module` is that the browser will defer the script, i.e., load in parallel and **execute it only after** the page’s parsed.
+- I pacchetti `NPM` e i file locali possono essere importati e verranno impacchettati.
+- Typescript è completamente supportato all'interno del `<script>`.
+- Se un singolo componente `Astro` con un `<script>` viene utilizzato più volte su una pagina, il `<script>` viene elaborato e incluso solo una volta.
+- Astro elaborerà e inserirà lo script nell'`<head>` della pagina con un attributo `type=module`.
+- ❗️L'implicazione di `type=module` è che il browser differirà lo script, cioè lo caricherà in parallelo e **lo eseguirà solo dopo** che la pagina è stata analizzata.
 
-## Leveraging inline scripts
+## Sfruttare gli script inline
 
-By default, Astro processes `<script>`s. However, to opt out of Astro’s default script processing, we may pass a `is:inline` directive as shown below:
+Per impostazione predefinita, Astro elabora gli `<script>`. Tuttavia, per escludere l'elaborazione predefinita degli script di Astro, possiamo passare una direttiva `is:inline` come mostrato di seguito:
 
 ```ts
 <script is:inline>
-  // Imports will not be processed // Typescript not supported by default //
-  Script will be added as is, e.g., multiple times if the component is used more
-  than once on a page.
+  // Le importazioni non verranno elaborate // Typescript non supportato per
+  impostazione predefinita // Lo script verrà aggiunto così com'è, ad esempio,
+  più volte se il componente viene utilizzato più di una volta su una pagina.
 </script>
 ```
 
-In the real world, we quickly realise that the defaults don’t always satisfy every project requirement.
+Nel mondo reale, ci rendiamo rapidamente conto che le impostazioni predefinite non soddisfano sempre ogni requisito del progetto.
 
-For example, consider the unstyled flash of content when we refresh our home page. For a user who chose the dark theme previously, refreshing the page shows light-themed rendered content before changing to dark after the script is parsed.
+Ad esempio, considera il flash non stilizzato del contenuto quando aggiorniamo la nostra home page. Per un utente che ha scelto il tema scuro in precedenza, aggiornare la pagina mostra contenuti renderizzati a tema chiaro prima di passare a scuro dopo che lo script è stato analizzato.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-03%20at%2003.24.42.png" width="70%" alt="Transitioning light themed content viewed on Regular 3G throttling." align="center">
-    <figcaption><em>Transitioning light themed content viewed on Regular 3G throttling.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-03%20at%2003.24.42.png" width="70%" alt="Transizione dei contenuti a tema chiaro visualizzati con il throttling 3G regolare." align="center">
+    <figcaption><em>Transizione dei contenuti a tema chiaro visualizzati con il throttling 3G regolare.</em></figcaption>
     <br><br><br>
 </figure>
 
-This occurs because we restore the user-chosen theme only after the page’s HTML has been parsed, i.e, the default behaviour of processed Astro scripts.
+Questo accade perché ripristiniamo il tema scelto dall'utente solo dopo che l'HTML della pagina è stato analizzato, cioè il comportamento predefinito degli script elaborati da Astro.
 
-To prevent this, we will use the `is:inline` directive, which will make the script blocking, i.e., executed immediately and stops parsing until completed.
+Per prevenire questo, utilizzeremo la direttiva `is:inline`, che renderà lo script bloccante, cioè eseguito immediatamente e interrompe l'analisi fino al completamento.
 
-Since scripts with the `is:inline` attribute aren’t processed, they’ll be added multiple times if used in reusable components that appear more than once on the page.
+Poiché gli script con l'attributo `is:inline` non vengono elaborati, verranno aggiunti più volte se utilizzati in componenti riutilizzabili che appaiono più di una volta sulla pagina.
 
-So, let’s go ahead and move the theme restoration code bit into `Main.astro` — because the `Main` layout is only included once per page.
+Quindi, andiamo avanti e spostiamo il bit di codice di ripristino del tema in `Main.astro`, perché il layout `Main` è incluso solo una volta per pagina.
 
-We’ll also make sure to add this within the `<head>` of the layout, as shown below:
+Faremo anche in modo di aggiungerlo all'interno dell'`<head>` del layout, come mostrato di seguito:
 
 ```html
 <!-- 📂 src/layouts/Main.astro -->
 <head>
   <!-- ... -->
-  <!-- 👀 add is:inline -->
+  <!-- 👀 aggiungi is:inline -->
   <script is:inline>
     const DARK_THEME_CLASS = "dark";
     const COLOUR_MODE = "COLOUR_MODE";
@@ -1529,70 +1527,64 @@ We’ll also make sure to add this within the `<head>` of the layout, as shown b
       /** ... */
     };
     const initialColourMode = getInitialColourMode();
-    // 👀 remove string type on mode
+    // 👀 rimuovi il tipo string su mode
     const setInitialColourMode = (mode) => {
       /** ... */
     };
-    /** Set the initial colour mode as soon as the script is executed */
+    /** Imposta la modalità colore iniziale non appena lo script viene eseguito */
     setInitialColourMode(initialColourMode);
   </script>
 </head>
 ```
 
-We’re explicitly adding this to the `<head>` because Astro will not process the `is:inline` script. As such, it won’t be moved to the `head` by Astro.
+Stiamo esplicitamente aggiungendo questo all'`<head>` perché Astro non elaborerà lo script `is:inline`. Di conseguenza, non verrà spostato nell'`head` da Astro.
 
-Be careful with `is:inline` as it removes the default non-blocking nature of scripts. But it’s ideal for this use case.
+Fai attenzione con `is:inline` poiché rimuove la natura non bloccante predefinita degli script. Ma è ideale per questo caso d'uso.
 
-Open your developer tools and throttle the network. Then go ahead and refresh after toggling dark mode. We should have eradicated the flash of unstyled content!
+Apri i tuoi strumenti di sviluppo e limita la rete. Quindi vai avanti e aggiorna dopo aver alternato la modalità scura. Dovremmo aver eliminato il flash del contenuto non stilizzato!
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-11%20at%2007.30.21@2x.png" width="70%" alt="Throttling the network via the chrome developer tools." align="center">
-    <figcaption><em>Throttling the network via the chrome developer tools.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-11%20at%2007.30.21@2x.png" width="70%" alt="Limitare la rete tramite gli strumenti di sviluppo di Chrome." align="center">
+    <figcaption><em>Limitare la rete tramite gli strumenti di sviluppo di Chrome.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Global selectors in scripts
+## Selettori globali negli script
 
-Understanding how Astro processes the `<script>` in our components helps us make informed decisions.
+Comprendere come Astro elabora lo `<script>` nei nostri componenti ci aiuta a prendere decisioni informate.
 
-We know the `<script>` will eventually be bundled and injected into our page’s `<head>`.
+Sappiamo che lo `<script>` verrà infine impacchettato e iniettato nell'`<head>` della nostra pagina.
 
-However, consider our selector for registering the theme toggle clicks:
+Tuttavia, considera il nostro selettore per registrare i clic del toggle del tema:
 
 ```ts
 // 📂 src/components/ThemeToggler.astro
 const toggle = document.querySelector("button");
 ```
 
-The problem with this seemingly harmless code is that `document.querySelector` will return the first element that matches the selector — a button element.
+Il problema con questo codice apparentemente innocuo è che `document.querySelector` restituirà il primo elemento che corrisponde al selettore, un elemento button.
 
-This will be selected if we add a random button somewhere on the page before our theme toggle button.
+Questo verrà selezionato se aggiungiamo un pulsante casuale da qualche parte sulla pagina prima del nostro pulsante di toggle del tema.
 
 ```js
 // 📂 src/layouts/Main.astro
-<button> Donate to charity </button>
+<button> Dona in beneficenza </button>
 <Nav />
 
 //...
 ```
 
-<figure>
-    <img src="images/ch1/CleanShot%202023-05-03%20at%2003.38.21.png" width="70%" alt="The donate to charity button." align="center">
-    <figcaption><em>The donate to charity button.</em></figcaption>
-    <br><br><br>
-</figure>
+Questo pulsante, che non ha nulla a che fare con il toggle del tema, sarà ora responsabile dell'alternanza del tema dell'utente.
 
-This button, which has nothing to do with theme toggling, will now be responsible for toggling the user’s theme.
+Cliccando su "dona in beneficenza" ora alterna il tema. Questo è inaccettabile.
 
-Clicking “donate to charity” now toggles the theme. This is unacceptable.
-
-The lesson here is to be mindful of your DOM selectors and be specific where possible, e.g., via ids or classes:
+La lezione qui è di essere consapevoli dei tuoi selettori DOM e di essere specifici dove possibile, ad esempio, tramite id o classi:
 
 ```js
 document.querySelector("#some-unique-id");
 ```
 
-Let’s refactor our solution to use a data attribute.
+Rifattorizziamo la nostra soluzione per utilizzare un attributo di dati.
 
 ```html
 <!-- 📂 src/components/ThemeToggler.astro -->
@@ -1601,67 +1593,67 @@ Let’s refactor our solution to use a data attribute.
 </button>
 
 <script>
-  /** 👀 Look here */
+  /** 👀 Guarda qui */
   const toggle = document.querySelector("[data-theme-toggle]");
   // ...
 </script>
 ```
 
-With the more specific selector, only an element with the data attribute `theme-toggle` will be selected, leaving `<button> Donate to charity </button>` out of our theme toggle business.
+Con il selettore più specifico, solo un elemento con l'attributo di dati `theme-toggle` verrà selezionato, lasciando `<button> Dona in beneficenza </button>` fuori dai nostri affari di toggle del tema.
 
-## Markdown pages
+## Pagine markdown
 
-We’ve established that not all file types are valid pages in Astro. We’ve seen Astro components as pages, but allow me to introduce markdown pages!
+Abbiamo stabilito che non tutti i tipi di file sono pagine valide in Astro. Abbiamo visto i componenti Astro come pagine, ma permettimi di presentarti le pagine markdown!
 
-Markdown[^5] is a popular, easy-to-use markup language for creating formatted text. I’m sure my nan does not know markdown, so it’s safer to say it’s a famous text format among developers.
+Il markdown[^5] è un linguaggio di markup popolare e facile da usare per creare testo formattato. Sono sicuro che mia nonna non conosce il markdown, quindi è più sicuro dire che è un formato di testo famoso tra gli sviluppatori.
 
-It’s no surprise Astro supports creating pages via markdown. So, let’s put this to the test.
+Non sorprende che Astro supporti la creazione di pagine tramite markdown. Quindi, mettiamo questo alla prova.
 
-We’ll create two new pages to replace our dead `Philosophies` and `Beyond technology` navigation links.
+Creeremo due nuove pagine per sostituire i nostri link di navigazione morti `Filosofie` e `Oltre la tecnologia`.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-02%20at%2010.50.19@2x.png" width="70%" alt="The dead navigation links." align="center">
-    <figcaption><em>The dead navigation links.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-02%20at%2010.50.19@2x.png" width="70%" alt="I link di navigazione morti." align="center">
+    <figcaption><em>I link di navigazione morti.</em></figcaption>
     <br><br><br>
 </figure>
 
-Create the first page in `src/pages/philosophies.md` with the following content:
+Crea la prima pagina in `src/pages/philosophies.md` con il seguente contenuto:
 
 ```md
-- 5X **Marathoner**
-- Olympic gold medalist
-- Fashion _model_
-- Michelin-star restaurant owner
-- Adviser to the vice president
+- 5X **Maratoneta**
+- Medaglia d'oro olimpica
+- Modello di moda
+- Proprietario di un ristorante con stelle Michelin
+- Consigliere del vicepresidente
 ```
 
-Create the second page in `src/pages/beyond-tech.md` with the following content:
+Crea la seconda pagina in `src/pages/beyond-tech.md` con il seguente contenuto:
 
 ```md
-- Be present and **enjoy the now**
-- Be driven by values
-- Health is _wealth_
-- Be deliberate
-- Laugh out loud
+- Essere presenti e **godersi il momento**
+- Essere guidati dai valori
+- La salute è _ricchezza_
+- Essere deliberati
+- Ridere a crepapelle
 ```
 
-These files are written in markdown syntax[^6].
+Questi file sono scritti in sintassi markdown[^6].
 
-As with Astro component pages, markdown pages eventually get compiled to standard `HTML` pages rendered in the browser. The same file-based routing is also used. For example, to access the `philosophies` and `beyond-tech` pages, visit the `/philosophies` and `/beyond-tech ` routes, respectively.
+Come con le pagine dei componenti Astro, le pagine markdown vengono infine compilate in pagine `HTML` standard renderizzate nel browser. Viene utilizzato anche lo stesso routing basato su file. Ad esempio, per accedere alle pagine `philosophies` e `beyond-tech`, visita rispettivamente i percorsi `/philosophies` e `/beyond-tech`.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-03%20at%2002.42.23.png" width="70%" alt="The philosophies page." align="center">
-    <figcaption><em>The philosophies page.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-03%20at%2002.42.23.png" width="70%" alt="La pagina delle filosofie." align="center">
+    <figcaption><em>La pagina delle filosofie.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Navigating between pages
+## Navigare tra le pagine
 
-Navigating between pages in Astro requires no magic wand. Surprise!
+Navigare tra le pagine in Astro non richiede una bacchetta magica. Sorpresa!
 
-Astro uses the standard `<a>` element to navigate between pages. This makes sense as each page is a separate `HTML` page.
+Astro utilizza l'elemento standard `<a>` per navigare tra le pagine. Questo ha senso poiché ogni pagina è una pagina `HTML` separata.
 
-Let’s update the navigation links to point to the new markdown pages as shown below:
+Aggiorniamo i link di navigazione per puntare alle nuove pagine markdown come mostrato di seguito:
 
 ```html
 <!-- 📂 NavigationBar.astro -->
@@ -1671,37 +1663,37 @@ Let’s update the navigation links to point to the new markdown pages as shown 
 </li>
 
 <li>
-  <a href="/philosophies">Philosophies</a>
+  <a href="/philosophies">Filosofie</a>
 </li>
 
 <li>
-  <a href="/beyond-tech">Beyond technology</a>
+  <a href="/beyond-tech">Oltre la tecnologia</a>
 </li>
 ```
 
-Clicking any of these links should now lead us to their appropriate pages.
+Cliccando su uno di questi link dovremmo ora portarci alle loro pagine appropriate.
 
-## Markdown layouts
+## Layout markdown
 
-Let’s face it; we won’t be winning any design awards for our current markdown pages. This is because they seem off and don’t share the same layout as our existing page. Can we fix this?
+Ammettiamolo, non vinceremo nessun premio di design per le nostre attuali pagine markdown. Questo perché sembrano fuori posto e non condividono lo stesso layout della nostra pagina esistente. Possiamo risolvere questo?
 
-You’ve probably realised I ask questions and then provide answers. All right, you’ve got me. So that’s my trick to make you think about a problem — hoverer brief — before explaining the solution.
+Probabilmente hai capito che faccio domande e poi fornisco risposte. Va bene, mi hai beccato. Quindi, questo è il mio trucco per farti pensare a un problema, anche se brevemente, prima di spiegare la soluzione.
 
-Believe it or not, Astro component frontmatter was inspired by markdown! The original markdown syntax supports frontmatter for providing metadata about the document. For example, we could add a `title` metadata as shown below:
+Che ci crediate o no, il frontmatter dei componenti Astro è stato ispirato dal markdown! La sintassi markdown originale supporta il frontmatter per fornire metadati sul documento. Ad esempio, potremmo aggiungere un metadato `title` come mostrato di seguito:
 
 ```ts
 ---
-title: Understanding Astro
+title: Comprendere Astro
 ---
 ```
 
-This is excellent news because Astro leverages this to provide layouts for markdown pages!
+Questa è una grande notizia perché Astro sfrutta questo per fornire layout per le pagine markdown!
 
-Instead of the _so dull I can’t take it_ page, we can utilise a layout to bring some reusable structure to all our markdown pages.
+Invece della pagina _così noiosa che non posso sopportarla_, possiamo utilizzare un layout per portare alcune strutture riutilizzabili a tutte le nostre pagine markdown.
 
-Let’s get started.
+Iniziamo.
 
-With Astro markdown pages, we can provide layouts for a markdown page by providing a layout frontmatter metadata as shown below:
+Con le pagine markdown di Astro, possiamo fornire layout per una pagina markdown fornendo un metadato di layout nel frontmatter come mostrato di seguito:
 
 ```ts
 ---
@@ -1709,24 +1701,24 @@ layout: path-to-layout
 ---
 ```
 
-First, let’s reuse the same `Main` layout by adding the following to both markdown pages:
+Innanzitutto, riutilizziamo lo stesso layout `Main` aggiungendo quanto segue a entrambe le pagine markdown:
 
 ```ts
-// add at the top of the Markdown pages.
+// aggiungi in cima alle pagine Markdown.
 ---
 layout: ../layouts/Main.astro
 ---
 ```
 
-The markdown pages should now reuse our existing layout with the theming, navigation and footer all set in place!
+Le pagine markdown dovrebbero ora riutilizzare il nostro layout esistente con la tematizzazione, la navigazione e il footer tutti impostati!
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-03%20at%2004.40.15.png" width="70%" alt="Using the Main layout in the markdown pages." align="center">
-    <figcaption><em>Using the Main layout in the markdown pages.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-03%20at%2004.40.15.png" width="70%" alt="Utilizzare il layout Main nelle pagine markdown." align="center">
+    <figcaption><em>Utilizzare il layout Main nelle pagine markdown.</em></figcaption>
     <br><br><br>
 </figure>
 
-Since `Main.astro` includes our `global.css` files, let’s go ahead and provide some default global styles for paragraphs and lists:
+Poiché `Main.astro` include i nostri file `global.css`, andiamo avanti e forniamo alcuni stili globali predefiniti per i paragrafi e le liste:
 
 ```css
  {
@@ -1745,18 +1737,18 @@ li {
 ```
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-11%20at%2007.51.10@2x.png" width="70%" alt="Global list styles are now applied to the Markdown pages." align="center">
-    <figcaption><em>Global list styles are now applied to the Markdown pages.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-11%20at%2007.51.10@2x.png" width="70%" alt="Gli stili globali delle liste sono ora applicati alle pagine Markdown." align="center">
+    <figcaption><em>Gli stili globali delle liste sono ora applicati alle pagine Markdown.</em></figcaption>
     <br><br><br>
 </figure>
 
-We should now have these styles take effect on our markdown pages! Isn’t life better with shared layout components? 😉
+Dovremmo ora avere questi stili che prendono effetto sulle nostre pagine markdown! La vita non è migliore con i componenti layout condivisi? 😉
 
-## Composing layouts
+## Composizione dei layout
 
-Layouts are Astro components, meaning we can compose them, i.e., render a layout in another.
+I layout sono componenti Astro, il che significa che possiamo comporli, cioè renderizzare un layout in un altro.
 
-For example, let’s create a separate `Blog.astro` layout that composes our base `Main.astro` layout.
+Ad esempio, creiamo un layout separato `Blog.astro` che compone il nostro layout base `Main.astro`.
 
 ```js
 // 📂 src/layouts/Blog.astro
@@ -1769,34 +1761,34 @@ import Main from "./Main.astro";
 </Main>
 ```
 
-Composing the layouts in this way means we can reuse all the good stuff in `Main.astro` while extending `Blog.astro` to include only blog-specific elements.
+Comporre i layout in questo modo significa che possiamo riutilizzare tutte le cose buone in `Main.astro` mentre estendiamo `Blog.astro` per includere solo elementi specifici del blog.
 
-The separation of concern significantly improves legibility and forces each layout to have a single responsibility.
+La separazione delle preoccupazioni migliora significativamente la leggibilità e costringe ogni layout ad avere una singola responsabilità.
 
-Now, at this point, the markdown pages have the same layout markup and styles from `Main.astro`. We’ve made no customisations.
+Ora, a questo punto, le pagine markdown hanno lo stesso markup e stili del layout di `Main.astro`. Non abbiamo fatto personalizzazioni.
 
-## Component props
+## Props del componente
 
-As we build reusable components, we often find situations where we must customise certain values within a component. For example, consider the `<title>` in our `Main.astro` layout component:
+Mentre costruiamo componenti riutilizzabili, spesso ci troviamo in situazioni in cui dobbiamo personalizzare determinati valori all'interno di un componente. Ad esempio, considera il `<title>` nel nostro componente layout `Main.astro`:
 
 ```js
 // 📂 src/layouts/Main.astro
 <title>Astro</title>
 ```
 
-A hardcoded `title` on every page where the `Main` layout is used is ridiculous.
+Un `title` hardcoded su ogni pagina in cui viene utilizzato il layout `Main` è ridicolo.
 
-To foster reusability, components can accept properties. These are commonly known as **props**.
+Per favorire la riutilizzabilità, i componenti possono accettare proprietà. Queste sono comunemente note come **props**.
 
-Props are passed to components as attributes.
+I props vengono passati ai componenti come attributi.
 
 ```js
 <Main title="Some title" />
 ```
 
-The prop values are then accessed via `Astro.props`. This is better explained with an example.
+I valori dei props vengono quindi accessi tramite `Astro.props`. Questo è meglio spiegato con un esempio.
 
-Go ahead and update `Main` to accept a `title` prop as shown below:
+Vai avanti e aggiorna `Main` per accettare un prop `title` come mostrato di seguito:
 
 ```js
 // 📂 src/layouts/Main.astro
@@ -1808,17 +1800,17 @@ const { title } = Astro.props;
 <html lang="en">
   <head>
     {/** ... **/}
-    {/** 👀 look here **/}
+    {/** 👀 guarda qui **/}
     <title>{title}</title>
   </head>
      {/** ... **/}
 </html>
 ```
 
-To enforce Typescript checks, define the `Props` type alias or interface.
+Per applicare i controlli di Typescript, definisci l'alias di tipo `Props` o l'interfaccia.
 
 ```js
-// Either of these is valid
+// Uno dei due è valido
 type Props = {
   title: string,
 };
@@ -1828,7 +1820,7 @@ interface Props {
 }
 ```
 
-For simplicity, I’ll stick to a type alias for the `Main` layout:
+Per semplicità, mi atterrò a un alias di tipo per il layout `Main`:
 
 ```js
 // 📂 src/layouts/Main.astro
@@ -1842,15 +1834,15 @@ const { title } = Astro.props;
 // ...
 ```
 
-With the type declared, we’ll have Typescript error(s) in files where we’ve used `<Main>` without the required `title` prop.
+Con il tipo dichiarato, avremo errori di Typescript nei file in cui abbiamo utilizzato `<Main>` senza il prop `title` richiesto.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-03%20at%2006.01.52.png" width="70%" alt="Invalid title props error." align="center">
-    <figcaption><em>Invalid title props error.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-03%20at%2006.01.52.png" width="70%" alt="Errore di props del titolo non valido." align="center">
+    <figcaption><em>Errore di props del titolo non valido.</em></figcaption>
     <br><br><br>
 </figure>
 
-Update the `index.astro` and `Blog.astro` pages to pass a `title` prop to `Main`:
+Aggiorna le pagine `index.astro` e `Blog.astro` per passare un prop `title` a `Main`:
 
 ```js
 // 📂 src/layouts/index.astro
@@ -1864,11 +1856,11 @@ Update the `index.astro` and `Blog.astro` pages to pass a `title` prop to `Main`
 {/* ... */}
 ```
 
-## Leveraging markdown frontmatter properties
+## Sfruttare le proprietà del frontmatter markdown
 
-All markdown pages in our application will have a title, subtitle and poster. Luckily, a great way to represent these is via frontmatter properties.
+Tutte le pagine markdown nella nostra applicazione avranno un titolo, un sottotitolo e un poster. Fortunatamente, un ottimo modo per rappresentare questi è tramite le proprietà del frontmatter.
 
-Update the markdown pages to now include these properties, as shown below.
+Aggiorna le pagine markdown per includere ora queste proprietà, come mostrato di seguito.
 
 `📂 src/pages/beyond-tech.md`:
 
@@ -1876,8 +1868,8 @@ Update the markdown pages to now include these properties, as shown below.
 ---
 layout: ../layouts/Blog.astro
 poster: "/images/road-trip.jpg"
-title: "Beyond Technology"
-subtitle: "Humans are multi-faceted. Beyond tech, I indulge in the following:"
+title: "Oltre la tecnologia"
+subtitle: "Gli esseri umani sono multifaccettati. Oltre la tecnologia, mi dedico a quanto segue:"
 ---
 
 ...
@@ -1889,56 +1881,50 @@ subtitle: "Humans are multi-faceted. Beyond tech, I indulge in the following:"
 ---
 layout: ../layouts/Blog.astro
 poster: "/images/philosophies.jpg"
-title: "My Guiding Philosophies"
-subtitle: "These are the philosophies that guide every decision and action I make."
+title: "Le mie filosofie guida"
+subtitle: "Queste sono le filosofie che guidano ogni decisione e azione che prendo."
 ---
 
 ...
 ```
 
-Note that `poster` points to image paths. These paths reference the `public` directory. So `/images/philosophies.jpg` points to an image in `public/images/philosophies.jpg`.
+Nota che `poster` punta ai percorsi delle immagini. Questi percorsi fanno riferimento alla directory `public`. Quindi `/images/philosophies.jpg` punta a un'immagine in `public/images/philosophies.jpg`.
 
-If you’re coding along, feel free to download any image from Unsplash and move them to the `public` directory.
+Se stai seguendo il codice, sentiti libero di scaricare qualsiasi immagine da Unsplash e spostarla nella directory `public`.
 
-Adding metadata to our markdown pages doesn’t do us any good if we can use them.
+Aggiungere metadati alle nostre pagine markdown non ci fa bene se non possiamo usarli.
 
-Luckily, markdown layouts have a unique superpower — they can access markdown frontmatter via `Astro.props.frontmatter`.
+Fortunatamente, i layout markdown hanno un superpotere unico: possono accedere al frontmatter markdown tramite `Astro.props.frontmatter`.
 
-Let’s go ahead and globally handle this in our `Blog.astro` layout component. Below’s the component script section:
+Andiamo avanti e gestiamo questo globalmente nel nostro componente layout `Blog.astro`. Di seguito è riportata la sezione dello script del componente:
 
 ```ts
 // 📂 src/layouts/Blog.astro
 ---
-// import the type utility for the markdown layout props
+// importa l'utilità di tipo per i props del layout markdown
 import type { MarkdownLayoutProps } from "astro";
-// import the base layout: Main.astro
+// importa il layout base: Main.astro
 import Main from "./Main.astro";
 
-// defined the Props type
+// definisci il tipo Props
 type Props = MarkdownLayoutProps<{
-  // Define the expected frontmatter props here
+  // Definisci le proprietà del frontmatter previste qui
   title: string;
   poster: string;
   subtitle: string;
 }>;
 
-// get properties from the markdown frontmatter
+// ottieni le proprietà dal frontmatter markdown
 const { poster, title, subtitle } = Astro.props.frontmatter;
 ---
 ```
 
-- The `MarkdownLayoutProps` utility type accepts a generic and returns the type for all the properties available to a markdown layout. So feel free to inspect the entire shape[^7].
-- `MarkdownLayoutProps` accepts our frontmatter property type definition as a generic, i.e., `title`, `poster` and `subtitle`. These are properties we’ve added in the frontmatter of our Markdown pages.
-- `type Props = ...` or `interface Props {}` is how we provide types for an Astro component.
-- The final line deconstructs the properties from `Astro.props.frontmatter` with full Typescript support.
+- Il tipo di utilità `MarkdownLayoutProps` accetta un generico e restituisce il tipo per tutte le proprietà disponibili per un layout markdown. Quindi sentiti libero di ispezionare l'intera forma[^7].
+- `MarkdownLayoutProps` accetta la nostra definizione del tipo di proprietà del frontmatter come generico, cioè `title`, `poster` e `subtitle`. Queste sono le proprietà che abbiamo aggiunto nel frontmatter delle nostre pagine Markdown.
+- `type Props = ...` o `interface Props {}` è il modo in cui forniamo i tipi per un componente Astro.
+- L'ultima riga decompone le proprietà da `Astro.props.frontmatter` con il pieno supporto di Typescript.
 
-<figure>
-    <img src="images/ch1/CleanShot%202023-05-03%20at%2005.16.20.png" width="70%" alt="Typescript support in the Markdown layout." align="center">
-    <figcaption><em>Typescript support in the Markdown layout.</em></figcaption>
-    <br><br><br>
-</figure>
-
-Equally update the layout markup to render the image, title and subtitle:
+Aggiorna ugualmente il markup del layout per renderizzare l'immagine, il titolo e il sottotitolo:
 
 ```astro
 <!-- 📂 src/layouts/Blog.astro -->
@@ -1952,7 +1938,7 @@ Equally update the layout markup to render the image, title and subtitle:
       class="figure__image"
     />
     <figcaption class="figure__caption">
-      Poster image for {title.toLowerCase()}
+      Immagine del poster per {title.toLowerCase()}
     </figcaption>
   </figure>
 
@@ -1982,21 +1968,21 @@ Equally update the layout markup to render the image, title and subtitle:
 </style>
 ```
 
-Most of the markup is arguably standard. However, note the `title.toLowerCase()` call for the poster image caption. This is possible because any valid JavaScript expression can be evaluated within curly braces `{ }` in the component markup.
+La maggior parte del markup è probabilmente standard. Tuttavia, nota la chiamata `title.toLowerCase()` per la didascalia dell'immagine del poster. Questo è possibile perché qualsiasi espressione JavaScript valida può essere valutata all'interno delle parentesi graffe `{ }` nel markup del componente.
 
-Our markdown pages will now have styled titles, subtitles and poster images! With all this handled in one place — the markdown layout.
+Le nostre pagine markdown avranno ora titoli stilizzati, sottotitoli e immagini del poster! Con tutto questo gestito in un unico posto, il layout markdown.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-03%20at%2005.19.26.png" width="70%" alt="The fully formed Markdown page." align="center">
-    <figcaption><em>The fully formed Markdown page.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-03%20at%2005.19.26.png" width="70%" alt="La pagina Markdown completamente formata." align="center">
+    <figcaption><em>La pagina Markdown completamente formata.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Interactive navigation state
+## Stato di navigazione interattivo
 
-Now that we’re pros at handling interactive scripts in Astro let’s go ahead and make sure that we style our active navigation links differently.
+Ora che siamo esperti nella gestione degli script interattivi in Astro, andiamo avanti e assicuriamoci di stilizzare i nostri link di navigazione attivi in modo diverso.
 
-As with all things programming, there are different ways to achieve this, but we will go ahead and script this.
+Come con tutte le cose di programmazione, ci sono diversi modi per ottenere questo, ma andremo avanti e lo scriveremo.
 
 ```html
 <!-- 📂 src/components/NavigationBar.astro -->
@@ -2012,11 +1998,11 @@ As with all things programming, there are different ways to achieve this, but we
 </script>
 ```
 
-- Get the `pathname` from the `location` object. This will be in the form `"/beyond-tech"`, `"/philosophies` or `"/"`.
-- Since the `pathname` corresponds to the `href` on the anchor tag element, we may select the active anchor tag via: `` document.querySelector(`nav a[href="${pathname}"]`). ``
-- Finally, we add the `active` class to the active anchor tag.
+- Ottieni il `pathname` dall'oggetto `location`. Questo sarà nella forma `"/beyond-tech"`, `"/philosophies` o `"/"`.
+- Poiché il `pathname` corrisponde all'`href` sull'elemento anchor tag, possiamo selezionare l'anchor tag attivo tramite: `` document.querySelector(`nav a[href="${pathname}"]`). ``
+- Infine, aggiungiamo la classe `active` all'anchor tag attivo.
 
-Finally, add the relevant style for the active tag:
+Infine, aggiungi lo stile rilevante per il tag attivo:
 
 ```css
 /* 📂 src/components/NavigationBar.astro */
@@ -2029,42 +2015,42 @@ Finally, add the relevant style for the active tag:
 </style>
 ```
 
-Viola! We should now have the active anchor tag styled differently.
+Viola! Dovremmo ora avere il tag anchor attivo stilizzato in modo diverso.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-03%20at%2009.44.02.png" width="70%" alt="Active anchor tag styles." align="center">
-    <figcaption><em>Active anchor tag styles.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-03%20at%2009.44.02.png" width="70%" alt="Stili del tag anchor attivo." align="center">
+    <figcaption><em>Stili del tag anchor attivo.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Component composition
+## Composizione dei componenti
 
-Our first look at component composition was with the `Main` and `Blog` layouts. Let’s take this further.
+Il nostro primo sguardo alla composizione dei componenti è stato con i layout `Main` e `Blog`. Portiamolo oltre.
 
-Our goal is to create a set of different yet identical cards. Each card acts as a link to a blog and will have a title and some background gradient.
+Il nostro obiettivo è creare un set di carte diverse ma identiche. Ogni carta funge da link a un blog e avrà un titolo e un gradiente di sfondo.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-04%20at%2009.44.58.png" width="70%" alt="The eventual card layout we will build." align="center">
-    <figcaption><em>The eventual card layout we will build.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-04%20at%2009.44.58.png" width="70%" alt="Il layout finale della carta che costruiremo." align="center">
+    <figcaption><em>Il layout finale della carta che costruiremo.</em></figcaption>
     <br><br><br>
 </figure>
 
-To achieve this, we’ll have a `Cards.astro` component that renders multiple `Card.astro` components.
+Per ottenere questo, avremo un componente `Cards.astro` che renderizza più componenti `Card.astro`.
 
 <figure>
-    <img src="images/ch1/b.png" width="70%" alt="The card composition visualised." align="center">
-    <figcaption><em>The card composition visualised.</em></figcaption>
+    <img src="images/ch1/b.png" width="70%" alt="La composizione della carta visualizzata." align="center">
+    <figcaption><em>La composizione della carta visualizzata.</em></figcaption>
     <br><br><br>
 </figure>
 
-Let’s start by creating `Card.astro`.
+Iniziamo creando `Card.astro`.
 
-Define the relevant component props and relevant markup as shown below:
+Definisci i props rilevanti del componente e il markup rilevante come mostrato di seguito:
 
 ```js
 // 📂 src/components/Card.astro
 ---
-{/** Export the Props type alias **/}
+{/** Esporta l'alias di tipo Props **/}
 export type Props = {
   to: string;
   title: string;
@@ -2072,7 +2058,7 @@ export type Props = {
   gradientTo: string;
 };
 
-// Get component props from Astro.props
+// Ottieni i props del componente da Astro.props
 const { title, to } = Astro.props;
 ---
 ```
@@ -2081,14 +2067,14 @@ const { title, to } = Astro.props;
 <a href={to} class="card">
   <div class="card__inner">
     <div class="card__title">{title}</div>
-    <!-- Render the arrow via HTML entity name: → = &rarr;-->
+    <!-- Renderizza la freccia tramite il nome dell'entità HTML: → = &rarr;-->
     <div class="card__footer">&rarr;</div>
   </div>
 </a>
 
 <style>
   .card {
-    /** local CSS variable reused below */
+    /** variabile CSS locale riutilizzata di seguito */
     --radius: 10px;
 
     padding: 4px;
@@ -2125,29 +2111,29 @@ const { title, to } = Astro.props;
 </style>
 ```
 
-Now, go ahead and create the `Cards.astro` component as follows:
+Ora, vai avanti e crea il componente `Cards.astro` come segue:
 
 ```js
 // 📂 src/components/Cards.astro
 ---
-// Import the Card component
+// Importa il componente Card
 import Card from "./Card.astro";
-// Import the Card Props type
+// Importa il tipo Props di Card
 import type { Props as CardProp } from "./Card.astro";
 
-// Define the Props for this component
+// Definisci i Props per questo componente
 type Props = {
-  cards: CardProp[]; // accepts an array of CardProps
+  cards: CardProp[]; // accetta un array di CardProps
 };
 
-// Retrieve the cards prop
+// Recupera il prop cards
 const { cards } = Astro.props;
 ---
 ```
 
 ```html
 <div class="cards">
-  <!-- Dynamically render multiple Card components and spread the required card props -->
+  <!-- Renderizza dinamicamente più componenti Card e diffondi i props della carta richiesti -->
   {cards.map((card) => <Card {...card} />)}
 </div>
 
@@ -2158,7 +2144,7 @@ const { cards } = Astro.props;
     gap: 1rem;
   }
 
-  /* Since this is standard CSS, we can have media queries here */
+  /* Poiché questo è CSS standard, possiamo avere qui le media query */
   @media screen and (min-width: 768px) {
     .cards {
       flex-direction: row;
@@ -2167,7 +2153,7 @@ const { cards } = Astro.props;
 </style>
 ```
 
-To see the fruits of our labour, we must now import and render `Cards` in the `index.astro` page component.
+Per vedere i frutti del nostro lavoro, dobbiamo ora importare e renderizzare `Cards` nella pagina del componente `index.astro`.
 
 ```js
 // 📂 src/pages/index.astro
@@ -2179,23 +2165,23 @@ import Cards from "../components/Cards.astro";
   <div class="profile">
    {/** ... **/}
   </div>
-  {/** 👀 look here **/}
+  {/** 👀 guarda qui **/}
   <Cards
     cards={[
       {
-        title: "Here are my guiding philosophies for life",
+        title: "Ecco le mie filosofie guida per la vita",
         gradientFrom: "#818cf8",
         gradientTo: "#d8b4fe",
         to: "/philosophies",
       },
       {
-        title: "A summary of my work history",
+        title: "Un riepilogo della mia storia lavorativa",
         gradientFrom: "#fde68a",
         gradientTo: "#fca5a5",
         to: "/work-summary",
       },
       {
-        title: "What I do beyond technology",
+        title: "Cosa faccio oltre la tecnologia",
         gradientFrom: "#6ee7b7",
         gradientTo: "#9333ea",
         to: "/beyond-tech",
@@ -2206,22 +2192,22 @@ import Cards from "../components/Cards.astro";
 ```
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-04%20at%2010.18.23.png" width="70%" alt="The rendered cards." align="center">
-    <figcaption><em>The rendered cards.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-04%20at%2010.18.23.png" width="70%" alt="Le carte renderizzate." align="center">
+    <figcaption><em>Le carte renderizzate.</em></figcaption>
     <br><br><br>
 </figure>
 
-Clicking any of the links will point to the respective blog page.
+Cliccando su uno dei link si punterà alla rispettiva pagina del blog.
 
-Let’s not forget to add the new `work-summary.md` page:
+Non dimentichiamo di aggiungere la nuova pagina `work-summary.md`:
 
 ```js
 // 📂 src/pages/work-summary.md
 ---
 layout: ../layouts/Blog.astro
 poster: "/images/work-summary.jpg"
-title: "Work summary"
-subtitle: "A summary of my work:"
+title: "Riepilogo del lavoro"
+subtitle: "Un riepilogo del mio lavoro:"
 ---
 
 - VP Engineering at Google
@@ -2231,56 +2217,56 @@ subtitle: "A summary of my work:"
 - VP Engineering at Netflix
 ```
 
-There we go!
+Ecco fatto!
 
-## The template flow of data
+## Il flusso di dati del template
 
-As we’ve discussed, the data in the frontmatter runs on the server and is not available in the browser.
+Come abbiamo discusso, i dati nel frontmatter vengono eseguiti sul server e non sono disponibili nel browser.
 
-As we’ve built our application, we’ve frequently leveraged data in the frontmatter in the template section, as shown below:
+Mentre abbiamo costruito la nostra applicazione, abbiamo spesso sfruttato i dati nel frontmatter nella sezione del template, come mostrato di seguito:
 
 ```js
 ---
- const data = "Understanding Astro"
+ const data = "Comprendere Astro"
 ---
 
-//Use data in the template
+//Usa i dati nel template
 <h1>{data}</h1>
 ```
 
-This is easy to reason about for our static website. We know this will eventually be compiled into HTML.
+Questo è facile da capire per il nostro sito statico. Sappiamo che questo verrà infine compilato in HTML.
 
-However, consider a more robust markup that includes `<style>` and `<script>` elements. How do we reference data from the frontmatter in these markup sections?
+Tuttavia, considera un markup più robusto che include elementi `<style>` e `<script>`. Come facciamo a fare riferimento ai dati dal frontmatter in queste sezioni di markup?
 
 ```js
 ---
- const data = "Understanding Astro"
+ const data = "Comprendere Astro"
 ---
 
-// ✅ Use data in the template
+// ✅ Usa i dati nel template
 <h1>{data}</h1>
 
-// styles
+// stili
 <style>
- {/** ❌referencing data here will fail */}
+ {/** ❌fare riferimento ai dati qui fallirà */}
 </style>
 
-// scripts
+// script
 <script>
-{/** ❌referencing data here will fail */}
+{/** ❌fare riferimento ai dati qui fallirà */}
  console.log(data)
 </script>
 ```
 
-One answer is via the `define:vars` template directive.
+Una risposta è tramite la direttiva di template `define:vars`.
 
-`define:vars` will pass our variables from the frontmatter into the client `<script>` or `<style>`. It’s important to note that only JSON serialisable values work here.
+`define:vars` passerà le nostre variabili dal frontmatter nello `<script>` o `<style>` lato client. È importante notare che solo i valori serializzabili JSON funzionano qui.
 
-Let’s give this a shot.
+Mettiamo questo alla prova.
 
-We must reference the `gradientFrom` and `gradientTo` variables passed as props in our `<style>`.
+Dobbiamo fare riferimento alle variabili `gradientFrom` e `gradientTo` passate come props nel nostro `<style>`.
 
-First, to make the variables available within `<style>`, we’ll go ahead and use `define:vars` as follows:
+Innanzitutto, per rendere le variabili disponibili all'interno di `<style>`, andremo avanti e utilizzeremo `define:vars` come mostrato di seguito:
 
 ```js
 // 📂 src/components/Card.astro
@@ -2294,16 +2280,16 @@ const { title, to, gradientFrom, gradientTo } = Astro.props;
 </style>
 ```
 
-`define:vars` accepts an object of variables we want available within `<style>`.
+`define:vars` accetta un oggetto di variabili che vogliamo disponibili all'interno di `<style>`.
 
-The variables are defined but not used yet!
+Le variabili sono definite ma non ancora utilizzate!
 
-Now, we can reference the variables via custom properties (aka css variables) as shown below:
+Ora, possiamo fare riferimento alle variabili tramite proprietà personalizzate (alias variabili css) come mostrato di seguito:
 
 ```css
 /** 📂 src/components/Card.astro **/
 <style define:vars={{gradientFrom, gradientTo }}>
-  /** 👀 look here **/
+  /** 👀 guarda qui **/
   .card {
     background-image: linear-gradient(
       to right,
@@ -2315,46 +2301,46 @@ Now, we can reference the variables via custom properties (aka css variables) as
 </style>
 ```
 
-And voila!
+E voilà!
 
-Our cards are now more beautiful than ever.
+Le nostre carte sono ora più belle che mai.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-04%20at%2010.45.36.png" width="70%" alt="Applying dynamic gradients to the cards." align="center">
-    <figcaption><em>Applying dynamic gradients to the cards.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-04%20at%2010.45.36.png" width="70%" alt="Applicare gradienti dinamici alle carte." align="center">
+    <figcaption><em>Applicare gradienti dinamici alle carte.</em></figcaption>
     <br><br><br>
 </figure>
 
-## The dark side of define:vars
+## Il lato oscuro di define:vars
 
-We’ve seen `define:vars` come in handy for using variables from the frontmatter of an Astro component. However, be careful when using `define:vars` with scripts.
+Abbiamo visto `define:vars` tornare utile per utilizzare variabili dal frontmatter di un componente Astro. Tuttavia, fai attenzione quando usi `define:vars` con gli script.
 
-Using `define:vars` with a `<script>` is similar to using the `is:inline` directive.
+Usare `define:vars` con un `<script>` è simile a usare la direttiva `is:inline`.
 
-Astro will not bundle the script and will be added multiple times if the same component is rendered more than once on a page.
+Astro non impacchetterà lo script e verrà aggiunto più volte se lo stesso componente viene renderizzato più di una volta su una pagina.
 
-Here’s an example to make this clear.
+Ecco un esempio per chiarire questo.
 
-In `Card.astro` go ahead and add a `<script>` with the `define:vars` directive as follows:
+In `Card.astro` vai avanti e aggiungi un `<script>` con la direttiva `define:vars` come segue:
 
 ```js
 /** 📂 src/components/Card.astro **/
 <script define:vars={{ gradientFrom }}>console.log(gradientFrom);</script>
 ```
 
-Inspect the elements via the developer tools. You’ll notice that the `<script>` is inlined and unprocessed, i.e., just as we’ve written it, apart from being wrapped in an immediately invoked function execution (IIFE).
+Ispeziona gli elementi tramite gli strumenti di sviluppo. Noterai che lo `<script>` è inline e non elaborato, cioè proprio come lo abbiamo scritto, a parte essere avvolto in una funzione di esecuzione immediata (IIFE).
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-04%20at%2012.07.32.png" width="70%" alt="The inlined scripts." align="center">
-    <figcaption><em>The inlined scripts.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-04%20at%2012.07.32.png" width="70%" alt="Gli script inline." align="center">
+    <figcaption><em>Gli script inline.</em></figcaption>
     <br><br><br>
 </figure>
 
-The script is also added three times — with a different value of `gradientFrom` for each rendered card.
+Lo script viene anche aggiunto tre volte, con un valore diverso di `gradientFrom` per ogni carta renderizzata.
 
-With scripts, a better solution (except the inline behaviour is ideal for your use case) is to pass the data from the component frontmatter to the rendered element via `data-` attributes and then access these via Javascript.
+Con gli script, una soluzione migliore (tranne che il comportamento inline è ideale per il tuo caso d'uso) è passare i dati dal frontmatter del componente all'elemento renderizzato tramite attributi `data-` e quindi accedere a questi tramite Javascript.
 
-For example, we may rewrite the previous solution as shown below:
+Ad esempio, possiamo riscrivere la soluzione precedente come mostrato di seguito:
 
 ```astro
 ---
@@ -2365,19 +2351,19 @@ For example, we may rewrite the previous solution as shown below:
 <script>
   const card = document.querySelector(".card");
 
-  // narrow the type of card to HTMLElement to access ".dataset"
+  // restringi il tipo di card a HTMLElement per accedere a ".dataset"
   if (card instanceof HTMLElement) {
-    // access data in dataset.gradientfrom
+    // accedi ai dati in dataset.gradientfrom
     console.log(card.dataset.gradientfrom);
   }
 </script>
 ```
 
-Note that this is a contrived example and only retrieves the first card element with its associated `gradientfrom` data. Still, this demonstrates how to prevent unwanted behaviours with `define:vars` in `<script>`s.
+Nota che questo è un esempio artificioso e recupera solo il primo elemento della carta con i relativi dati `gradientfrom`. Tuttavia, questo dimostra come prevenire comportamenti indesiderati con `define:vars` negli `<script>`.
 
-## Loading multiple local files
+## Caricare più file locali
 
-Let’s go ahead and create a new `blog` directory to hold some more markdown pages. The pages and their content are shown below:
+Andiamo avanti e creiamo una nuova directory `blog` per contenere alcune altre pagine markdown. Le pagine e il loro contenuto sono mostrati di seguito:
 
 `📂 pages/blogs/rust-javascript-tooling.md` :
 
@@ -2385,14 +2371,14 @@ Let’s go ahead and create a new `blog` directory to hold some more markdown pa
 ---
 layout: "../../layouts/Blog.astro"
 poster: "/images/adventure.jpg"
-title: "Why Rust is the Future of Javascript Tooling"
-subtitle: "How to create fast, speedy developer experiences."
+title: "Perché Rust è il futuro degli strumenti Javascript"
+subtitle: "Come creare esperienze di sviluppo veloci e rapide."
 ---
 
-- Rust is fast
-- Yes, it is fast
-- Touted as the new C++
-- Did I mention it's pretty fast?
+- Rust è veloce
+- Sì, è veloce
+- Considerato il nuovo C++
+- Ho menzionato che è piuttosto veloce?
 ```
 
 `📂 pages/blogs/sleep-more.md` :
@@ -2401,13 +2387,13 @@ subtitle: "How to create fast, speedy developer experiences."
 ---
 layout: "../../layouts/Blog.astro"
 poster: "/images/sleeping-cat.jpg"
-title: "Why you should sleep more"
-subtitle: "Sleep is great for you. Here's why:"
+title: "Perché dovresti dormire di più"
+subtitle: "Il sonno è ottimo per te. Ecco perché:"
 ---
 
-- Sleep
-- Sleep more
-- Sleep a little more
+- Dormi
+- Dormi di più
+- Dormi un po' di più
 ```
 
 `📂 pages/blogs/typescript-new-javascript.md ` :
@@ -2416,16 +2402,16 @@ subtitle: "Sleep is great for you. Here's why:"
 ---
 layout: "../../layouts/Blog.astro"
 poster: "/images/coding.jpg"
-title: "Typescript is the new Javascript"
-subtitle: "Typescript is becoming a standard for web development these days:"
+title: "Typescript è il nuovo Javascript"
+subtitle: "Typescript sta diventando uno standard per lo sviluppo web in questi giorni:"
 ---
 
-- Type safety
-- Type safety!
-- Even more type safety!
+- Sicurezza dei tipi
+- Sicurezza dei tipi!
+- Ancora più sicurezza dei tipi!
 ```
 
-We aim to list these blog titles on our home page. One way to do this would be to render all link elements in `index.astro` manually:
+Il nostro obiettivo è elencare questi titoli di blog sulla nostra home page. Un modo per farlo sarebbe renderizzare manualmente tutti gli elementi di link in `index.astro`:
 
 ```html
 <!-- 📂 src/pages/index.astro -->
@@ -2433,35 +2419,35 @@ We aim to list these blog titles on our home page. One way to do this would be t
 <main>
   ...
   <div class="featured-blogs">
-    <h3 class="featured-blogs__title">Featured Blogs</h3>
+    <h3 class="featured-blogs__title">Blog in evidenza</h3>
     <p class="featured-blogs__description">
-      Opinion pieces that will change everything you know about web development.
+      Articoli di opinione che cambieranno tutto ciò che sai sullo sviluppo web.
     </p>
   </div>
 
   <ol class="blogs">
     <li class="blogs__list">
       <a href="blogs/typescript-new-javascript" class="blog__link"
-        >Typescript is the new Javascript</a
+        >Typescript è il nuovo Javascript</a
       >
     </li>
 
     <li class="blogs__list">
       <a href="/blogs/rust-javascript-tooling" class="blog__link"
-        >Why Rust is the future of Javascript tooling</a
+        >Perché Rust è il futuro degli strumenti Javascript</a
       >
     </li>
 
     <li class="blogs__list">
       <a href="/blogs/sleep-more" class="blog__link"
-        >Why you should sleep more</a
+        >Perché dovresti dormire di più</a
       >
     </li>
   </ol>
 </main>
 ```
 
-Then update our component styles:
+Quindi aggiorna i nostri stili dei componenti:
 
 ```html
 <!-- 📂 src/pages/index.astro -->
@@ -2506,21 +2492,21 @@ Then update our component styles:
 </style>
 ```
 
-This isn’t necessarily a wrong approach to getting this done. We will now have a list of the blogs, as expected.
+Questo non è necessariamente un approccio sbagliato per ottenere questo risultato. Ora avremo un elenco dei blog, come previsto.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-11%20at%2012.52.18@2x.png" width="70%" alt="The rendered blog list." align="center">
-    <figcaption><em>The rendered blog list.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-11%20at%2012.52.18@2x.png" width="70%" alt="L'elenco dei blog renderizzato." align="center">
+    <figcaption><em>L'elenco dei blog renderizzato.</em></figcaption>
     <br><br><br>
 </figure>
 
-A better solution is to use `Astro.glob()` to load multiple files.
+Una soluzione migliore è utilizzare `Astro.glob()` per caricare più file.
 
-`Astro.glob()` accepts a single `URL` glob parameter of the files we’d like to import. `glob()` will then return an array of the exports from the matching file.
+`Astro.glob()` accetta un singolo parametro `URL` glob dei file che vorremmo importare. `glob()` restituirà quindi un array delle esportazioni dal file corrispondente.
 
-Talk is cheap, so let’s put this into action.
+Parlare è economico, quindi mettiamo questo in azione.
 
-Instead of manually writing out the list of blog articles, we will use `Astro.glob()` to fetch all the blog posts:
+Invece di scrivere manualmente l'elenco degli articoli del blog, utilizzeremo `Astro.glob()` per recuperare tutti i post del blog:
 
 ```js
 // 📂 src/pages/index.astro
@@ -2535,8 +2521,8 @@ const blogs = await Astro.glob<{
 ...
 ```
 
-- Note the argument passed to `.glob`, i.e., `../pages/blogs/*.md`. This relative glob path represents all markdown files in the `/blogs` directory.
-- Also note the typing provided. `.glob` implements a generic, which, in this case, represents the markdown frontmatter object type.
+- Nota l'argomento passato a `.glob`, cioè `../pages/blogs/*.md`. Questo percorso glob relativo rappresenta tutti i file markdown nella directory `/blogs`.
+- Nota anche la digitazione fornita. `.glob` implementa un generico, che in questo caso rappresenta il tipo di oggetto del frontmatter markdown.
   ```js
   {
     poster: string;
@@ -2545,7 +2531,7 @@ const blogs = await Astro.glob<{
   }
   ```
 
-Now, we may replace the manual list with a dynamically rendered list, as shown below:
+Ora, possiamo sostituire l'elenco manuale con un elenco renderizzato dinamicamente, come mostrato di seguito:
 
 ```js
 // 📂 src/pages/index.astro
@@ -2563,178 +2549,178 @@ Now, we may replace the manual list with a dynamically rendered list, as shown b
   </ol>
 ```
 
-- Dynamically render the blog list using the `.map` array function.
-- `Astro.glob()` returns markdown properties including frontmatter and `url` where `blog.url` refers to the browser url path for the markdown file.
+- Renderizza dinamicamente l'elenco dei blog utilizzando la funzione array `.map`.
+- `Astro.glob()` restituisce le proprietà markdown, inclusi frontmatter e `url` dove `blog.url` si riferisce al percorso URL del browser per il file markdown.
 
-And voila! Same result with a much neater implementation.
+E voilà! Stesso risultato con un'implementazione molto più pulita.
 
 ---
 
-## Deploying a static Astro site
+## Distribuire un sito Astro statico
 
-We’ve come a long way! Now, let’s deploy this baby to the wild.
+Abbiamo fatto molta strada! Ora, distribuiamo questo bambino nel mondo.
 
-Deploying a static website is relatively the same regardless of the technology used to create the site.
+Distribuire un sito web statico è relativamente lo stesso indipendentemente dalla tecnologia utilizzata per creare il sito.
 
-At the end of your deployment build, we’ll have static assets to deploy to any service we choose.
+Alla fine della tua build di distribuzione, avremo risorse statiche da distribuire a qualsiasi servizio scegliamo.
 
 <figure>
-    <img src="images/ch1/generate-prod-build.png" width="70%" alt="Generating production builds." align="center">
-    <figcaption><em>Generating production builds.</em></figcaption>
+    <img src="images/ch1/generate-prod-build.png" width="70%" alt="Generare build di produzione." align="center">
+    <figcaption><em>Generare build di produzione.</em></figcaption>
     <br><br><br>
 </figure>
 
-Once this is done, we must wire up a static web server to serve this content when your users visit the deployed site.
+Una volta fatto questo, dobbiamo collegare un server web statico per servire questo contenuto quando i tuoi utenti visitano il sito distribuito.
 
-NB: a static web server is a web server that serves static content. It essentially serves any files (e.g., HTML, CSS, JS) the client requests.
+NB: un server web statico è un server web che serve contenuti statici. Serve essenzialmente qualsiasi file (ad esempio, HTML, CSS, JS) richiesto dal client.
 
-This breaks down the process of deploying a static website into two:
+Questo suddivide il processo di distribuzione di un sito web statico in due:
 
-(1) Create the static production assets
-(2) Serve the static assets via a static web server
+(1) Crea le risorse di produzione statiche
+(2) Servi le risorse statiche tramite un server web statico
 
-Let’s do these.
+Facciamo questi.
 
-### 1. Create static production assets
+### 1. Crea risorse di produzione statiche
 
-To build our application for production, run the command:
+Per costruire la nostra applicazione per la produzione, esegui il comando:
 
 ```bash
 npm run build
 ```
 
-This will internally run the `astro build` command and build our application production static assets.
+Questo eseguirà internamente il comando `astro build` e costruirà le risorse statiche di produzione della nostra applicazione.
 
-By default, these assets will exist in the `dist` folder.
+Per impostazione predefinita, queste risorse esisteranno nella cartella `dist`.
 
-### 2. Serve the static assets via a static web server
+### 2. Servi le risorse statiche tramite un server web statico
 
-Choosing a web server will come down to your choice. I’ll go ahead and explain how to use Netlify. However, the steps you must take with your web server provider will look similar.
+Scegliere un server web dipenderà dalla tua scelta. Andrò avanti e spiegherò come utilizzare Netlify. Tuttavia, i passaggi che devi seguire con il tuo provider di server web saranno simili.
 
-Go over to Netlify and create an account.
+Vai su Netlify e crea un account.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-01-25%20at%2004.51.46@2x.png" width="70%" alt="The Netlify homepage." align="center">
-    <figcaption><em>The Netlify homepage.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-01-25%20at%2004.51.46@2x.png" width="70%" alt="La homepage di Netlify." align="center">
+    <figcaption><em>La homepage di Netlify.</em></figcaption>
     <br><br><br>
 </figure>
 
-Once you create an account and sign in, you’ll find a manual section to deploy a site.
+Una volta creato un account e effettuato l'accesso, troverai una sezione manuale per distribuire un sito.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-01-25%20at%2004.56.37@2x.png" width="70%" alt="The Netlify dashboard." align="center">
-    <figcaption><em>The Netlify dashboard.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-01-25%20at%2004.56.37@2x.png" width="70%" alt="La dashboard di Netlify." align="center">
+    <figcaption><em>La dashboard di Netlify.</em></figcaption>
     <br><br><br>
 </figure>
 
-Now, click `browse to upload` and upload the `dist` folder containing our static production assets.
+Ora, clicca su `browse to upload` e carica la cartella `dist` contenente le nostre risorse statiche di produzione.
 
-Once the upload is completed, you’ll have your site deployed with a random public URL, as shown below:
+Una volta completato il caricamento, avrai il tuo sito distribuito con un URL pubblico casuale, come mostrato di seguito:
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-01-25%20at%2004.57.57@2x.png" width="70%" alt="Deployed Netlify site URL." align="center">
-    <figcaption><em>Deployed Netlify site URL.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-01-25%20at%2004.57.57@2x.png" width="70%" alt="URL del sito distribuito su Netlify." align="center">
+    <figcaption><em>URL del sito distribuito su Netlify.</em></figcaption>
     <br><br><br>
 </figure>
 
-Visit the URL to view your newly deployed website!
+Visita l'URL per visualizzare il tuo sito web appena distribuito!
 
-## The problem with manual deployments
+## Il problema delle distribuzioni manuali
 
-Manual deployments are great for conceptually breaking down the process of deploying a static website.
+Le distribuzioni manuali sono ottime per suddividere concettualmente il processo di distribuzione di un sito web statico.
 
-However, in the real world, you may find this less optimal.
+Tuttavia, nel mondo reale, potresti trovare questo meno ottimale.
 
-The main challenge here is that every change made to your website requires you to build the application and re-upload it to your server manually.
+La sfida principale qui è che ogni modifica apportata al tuo sito web richiede di costruire l'applicazione e ricaricarla manualmente sul tuo server.
 
 <figure>
-    <img src="images/ch1/manual-redeployment.png" width="70%" alt="Manually redeploying after new changes." align="center">
-    <figcaption><em>Manually redeploying after new changes.</em></figcaption>
+    <img src="images/ch1/manual-redeployment.png" width="70%" alt="Ridistribuire manualmente dopo nuove modifiche." align="center">
+    <figcaption><em>Ridistribuire manualmente dopo nuove modifiche.</em></figcaption>
     <br><br><br>
 </figure>
 
-This is a well-known problem with a standardised solution. The solution
-involves automating the entire process of deploying static websites by connecting your website to a git provider.
+Questo è un problema ben noto con una soluzione standardizzata. La soluzione
+comporta l'automazione dell'intero processo di distribuzione dei siti web statici collegando il tuo sito web a un provider git.
 
-## Automating the deployment of a static website
+## Automatizzare la distribuzione di un sito web statico
 
-Automating the deployment of a static website looks something like this:
+Automatizzare la distribuzione di un sito web statico sembra qualcosa del genere:
 
-**Step 1**: Write and push your code to a Git provider like GitHub.
-**Step 2**: Connect the GitHub project to your static web server provider, e.g., Netlify.
-**Step 3**: You provide your website’s `build` command and the location of the built assets to your web server provider, e.g., Netlify.
-**Step 4**: Your web server provider automatically runs the build command and serves your static assets.
-**Step 5**: Anytime you make changes to the GitHub project, your web server provider picks up the changes and reruns step 4, i.e., automatically deploying your website changes.
+**Passo 1**: Scrivi e spingi il tuo codice a un provider Git come GitHub.
+**Passo 2**: Collega il progetto GitHub al tuo provider di server web statico, ad esempio, Netlify.
+**Passo 3**: Fornisci il comando `build` del tuo sito web e la posizione delle risorse buildate al tuo provider di server web, ad esempio, Netlify.
+**Passo 4**: Il tuo provider di server web esegue automaticamente il comando di build e serve le tue risorse statiche.
+**Passo 5**: Ogni volta che apporti modifiche al progetto GitHub, il tuo provider di server web rileva le modifiche e riesegue il passo 4, cioè distribuendo automaticamente le modifiche del tuo sito web.
 
-To see this process in practice with Netlify, go over [to your dashboard](https://app.netlify.com/start) and connect a Git provider (step 1).
+Per vedere questo processo in pratica con Netlify, vai [alla tua dashboard](https://app.netlify.com/start) e collega un provider Git (passo 1).
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-01-25%20at%2005.46.08@2x.png" width="70%" alt="Netlify: connecting a Git provider." align="center">
-    <figcaption><em>Netlify: connecting a Git provider.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-01-25%20at%2005.46.08@2x.png" width="70%" alt="Netlify: collegare un provider Git." align="center">
+    <figcaption><em>Netlify: collegare un provider Git.</em></figcaption>
     <br><br><br>
 </figure>
 
-I’ll go ahead to select Github, authorise Netlify and select the GitHub project (step 2).
+Andrò avanti a selezionare Github, autorizzare Netlify e selezionare il progetto GitHub (passo 2).
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-01-25%20at%2005.47.23@2x.png" width="70%" alt="Netlify: selecting the Github project." align="center">
-    <figcaption><em>Netlify: selecting the Github project.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-01-25%20at%2005.47.23@2x.png" width="70%" alt="Netlify: selezionare il progetto Github." align="center">
+    <figcaption><em>Netlify: selezionare il progetto Github.</em></figcaption>
     <br><br><br>
 </figure>
 
-Once that’s selected, provide the settings for your application deployment (Step 3). By default, Netlify will suggest the `build` and `publish directory`. Check these to make sure there are no errors.
+Una volta selezionato, fornisci le impostazioni per la distribuzione della tua applicazione (Passo 3). Per impostazione predefinita, Netlify suggerirà il `build` e la `directory di pubblicazione`. Controlla questi per assicurarti che non ci siano errori.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-01-25%20at%2005.49.46@2x.png" width="70%" alt="Netlify: suggested build command and publish directory." align="center">
-    <figcaption><em>Netlify: suggested build command and publish directory.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-01-25%20at%2005.49.46@2x.png" width="70%" alt="Netlify: comando di build suggerito e directory di pubblicazione." align="center">
+    <figcaption><em>Netlify: comando di build suggerito e directory di pubblicazione.</em></figcaption>
     <br><br><br>
 </figure>
 
-Hit deploy, and your site will be live in seconds (step 4).
+Clicca su deploy e il tuo sito sarà live in pochi secondi (passo 4).
 
-To see the redeployment after a new change, push a new change to the connected git repository.
+Per vedere la ridistribuzione dopo una nuova modifica, spingi una nuova modifica al repository git collegato.
 
-## How fast is our Astro website?
+## Quanto è veloce il nostro sito Astro?
 
-Astro boasts of insanely fast websites compared to frameworks like React or Vue.
+Astro vanta siti web incredibilmente veloci rispetto a framework come React o Vue.
 
-Let’s put this to the test by following the steps below:
+Mettiamo questo alla prova seguendo i passaggi di seguito:
 
-- Visit the newly deployed website on Chrome.
-- Open the Chrome developer tools.
-- Go to the Lighthouse tab.
-- Analyse the page load.
+- Visita il sito web appena distribuito su Chrome.
+- Apri gli strumenti di sviluppo di Chrome.
+- Vai alla scheda Lighthouse.
+- Analizza il caricamento della pagina.
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-11%20at%2013.42.45@2x.png" width="70%" alt="Analysing page load via lighthouse." align="center">
-    <figcaption><em>Analysing page load via lighthouse.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-11%20at%2013.42.45@2x.png" width="70%" alt="Analizzare il caricamento della pagina tramite lighthouse." align="center">
+    <figcaption><em>Analizzare il caricamento della pagina tramite lighthouse.</em></figcaption>
     <br><br><br>
 </figure>
 
-Here’s my result running the test:
+Ecco il mio risultato eseguendo il test:
 
 <figure>
-    <img src="images/ch1/CleanShot%202023-05-11%20at%2013.44.24@2x.png" width="70%" alt="Lighthouse 100% scores." align="center">
-    <figcaption><em>Lighthouse 100% scores.</em></figcaption>
+    <img src="images/ch1/CleanShot%202023-05-11%20at%2013.44.24@2x.png" width="70%" alt="Punteggi del 100% di Lighthouse." align="center">
+    <figcaption><em>Punteggi del 100% di Lighthouse.</em></figcaption>
     <br><br><br>
 </figure>
 
-If this were a school examination, we would have just scored A+ on performance without trying!
+Se questo fosse un esame scolastico, avremmo appena ottenuto un A+ in prestazioni senza sforzo!
 
-This is a fast website!
+Questo è un sito web veloce!
 
-Feel free to run the test on other pages!
+Sentiti libero di eseguire il test su altre pagine!
 
-## Conclusion
+## Conclusione
 
-This has been a lengthy discourse on Astro! We’ve delved into building a project and learned a handful of Astro’s capabilities, from installation to project structure to the nuances of inline scripts and, eventually, project deployment.
+Questo è stato un lungo discorso su Astro! Abbiamo approfondito la costruzione di un progetto e abbiamo appreso una manciata delle capacità di Astro, dall'installazione alla struttura del progetto, alle sfumature degli script inline e, infine, alla distribuzione del progetto.
 
-Why stop here? We’ve only just scratched the surface.
+Perché fermarsi qui? Abbiamo appena grattato la superficie.
 
-[^1]: For other editors, please see the official Astro site [https://docs.astro.build/en/editor-setup/](https://docs.astro.build/en/editor-setup/)
-[^2]: What is a “.d.ts” file in Typescript? [https://medium.com/@ohansemmanuel/what-is-a-d-ts-file-in-typescript-2e2d90d58eca](https://medium.com/@ohansemmanuel/what-is-a-d-ts-file-in-typescript-2e2d90d58eca)
-[^3]: As we’ll see later, they can also be used in .mdx files.
-[^4]: Don’t know CSS variables? Read my guide [https://medium.com/free-code-camp/everything-you-need-to-know-about-css-variables-c74d922ea855](https://medium.com/free-code-camp/everything-you-need-to-know-about-css-variables-c74d922ea855)
-[^5]: What is Markdown? [https://en.wikipedia.org/wiki/Markdown](https://en.wikipedia.org/wiki/Markdown)
-[^6]: The markdown syntax cheatsheet [https://www.markdownguide.org/cheat-sheet/](https://www.markdownguide.org/cheat-sheet/)
-[^7]: Markdown layout properties: [https://docs.astro.build/en/core-concepts/layouts/#markdown-layout-props](https://docs.astro.build/en/core-concepts/layouts/#markdown-layout-props)
+[^1]: Per altri editor, consulta il sito ufficiale di Astro [https://docs.astro.build/en/editor-setup/](https://docs.astro.build/en/editor-setup/)
+[^2]: Cos'è un file “.d.ts” in Typescript? [https://medium.com/@ohansemmanuel/what-is-a-d-ts-file-in-typescript-2e2d90d58eca](https://medium.com/@ohansemmanuel/what-is-a-d-ts-file-in-typescript-2e2d90d58eca)
+[^3]: Come vedremo più avanti, possono essere utilizzati anche nei file .mdx.
+[^4]: Non conosci le variabili CSS? Leggi la mia guida [https://medium.com/free-code-camp/everything-you-need-to-know-about-css-variables-c74d922ea855](https://medium.com/free-code-camp/everything-you-need-to-know-about-css-variables-c74d922ea855)
+[^5]: Cos'è il Markdown? [https://en.wikipedia.org/wiki/Markdown](https://en.wikipedia.org/wiki/Markdown)
+[^6]: La cheatsheet della sintassi markdown [https://www.markdownguide.org/cheat-sheet/](https://www.markdownguide.org/cheat-sheet/)
+[^7]: Proprietà del layout markdown: [https://docs.astro.build/en/core-concepts/layouts/#markdown-layout-props](https://docs.astro.build/en/core-concepts/layouts/#markdown-layout-props)
