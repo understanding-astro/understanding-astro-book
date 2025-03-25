@@ -1,12 +1,12 @@
-# 🚀 Understanding Astro
+# 🚀 Capire Astro
 
-By [Ohans Emmanuel](https://www.ohansemmanuel.com/)
+Di [Ohans Emmanuel](https://www.ohansemmanuel.com/)
 
 <br />
 
-## Chapter 6: Server-side Rendering (SSR) in Astro
+## Capitolo 6: Rendering lato server (SSR) in Astro
 
-This chapter will guide you on enabling SSR in an Astro project, and we will also discuss a detailed overview of the extensive features a server-side rendered Astro project offers.
+Questo capitolo ti guiderà nell'abilitare l'SSR in un progetto Astro e discuteremo anche una panoramica dettagliata delle ampie funzionalità offerte da un progetto Astro con rendering lato server.
 
 <br /> 
 <br /> 
@@ -23,29 +23,29 @@ This chapter will guide you on enabling SSR in an Astro project, and we will als
 <br /> 
 <br />
 
-## What you’ll learn
+## Cosa imparerai
 
-- Understand how to enable SSR in an Astro project.
-- Leverage environment variables to store secrets.
-- Provide flexible server routing via dynamic routes.
-- Understand the request-response cycle and its relevant properties.
-- Take advantage of Astro API routes to power robust applications.
+- Comprendere come abilitare l'SSR in un progetto Astro.
+- Utilizzare le variabili d'ambiente per memorizzare segreti.
+- Fornire routing server flessibile tramite rotte dinamiche.
+- Comprendere il ciclo richiesta-risposta e le sue proprietà rilevanti.
+- Sfruttare le rotte API di Astro per alimentare applicazioni robuste.
 
-## When do you need SSR?
+## Quando hai bisogno dell'SSR?
 
-In an earlier chapter, we discussed several rendering techniques for a frontend application. The reason was so we could make effective decisions for when to choose one rendering technique over the other.
+In un capitolo precedente, abbiamo discusso diverse tecniche di rendering per un'applicazione frontend. Il motivo era permetterci di prendere decisioni efficaci su quando scegliere una tecnica di rendering rispetto a un'altra.
 
-I'll briefly summarise why we may need SR in an Astro project. Remember that your mileage may differ - so always refer to the basics discussed in Chapter 3: Build Your Own Component Island.
+Riassumerò brevemente perché potremmo aver bisogno dell'SR in un progetto Astro. Ricorda che la tua esperienza può variare, quindi fai sempre riferimento ai concetti di base discussi nel Capitolo 3: Costruisci la tua isola di componenti.
 
-Now, the following are pointers to when we may need to enable SSR in an Astro project:
+Ora, i seguenti sono i punti in cui potremmo aver bisogno di abilitare l'SSR in un progetto Astro:
 
-- **Content that is subject to frequent changes.**: We may need SSR if a page’s content frequently changes, rather than using a statically built page which would require a rebuild for every new change.
-- **Thee need for API endpoints**: SSR allows us to create API endpoints while keeping sensitive data hidden from clients. We’ll see how to do this later in the chapter.
-- **Creating pages with restricted access**: To limit access to a page, enable server rendering for server-side handling of user privileges.
+- **Contenuto soggetto a frequenti cambiamenti.**: Potremmo aver bisogno dell'SSR se il contenuto di una pagina cambia frequentemente, piuttosto che utilizzare una pagina costruita staticamente che richiederebbe una ricostruzione per ogni nuovo cambiamento.
+- **La necessità di endpoint API**: L'SSR ci consente di creare endpoint API mantenendo i dati sensibili nascosti dai client. Vedremo come fare questo più avanti nel capitolo.
+- **Creazione di pagine con accesso limitato**: Per limitare l'accesso a una pagina, abilita il rendering lato server per la gestione lato server dei privilegi utente.
 
-## How to Enable SSR
+## Come abilitare l'SSR
 
-Okay, here’s how it all begins. To enable SSR in an Astro project, set the `output` configuration option to `server` in the `astro.config.mjs` file.
+Ok, ecco come inizia tutto. Per abilitare l'SSR in un progetto Astro, imposta l'opzione di configurazione `output` su `server` nel file `astro.config.mjs`.
 
 ```ts
 // 📂 astro.config.mjs
@@ -53,40 +53,40 @@ Okay, here’s how it all begins. To enable SSR in an Astro project, set the `ou
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  //This will enable SSR
+  // Questo abiliterà l'SSR
   output: "server",
 });
 ```
 
-And that’s it!
+E questo è tutto!
 
-Let’s see this in action by starting a new project with the following command:
+Vediamo questo in azione avviando un nuovo progetto con il seguente comando:
 
 ```ts
 npm create astro@latest --  --template=minimal --yes --skip-houston ssr
 ```
 
-This will use the `minimal` template, `--skip-houston` will skip the Houston animation, and the `--yes` option will skip all prompts and accept the defaults.
+Questo utilizzerà il template `minimal`, `--skip-houston` salterà l'animazione di Houston e l'opzione `--yes` salterà tutti i prompt e accetterà i valori predefiniti.
 
-Now, change directories into `ssr` and start the project:
+Ora, cambia directory in `ssr` e avvia il progetto:
 
 ```bash
 cd ssr && npm start
 ```
 
-The app should run on a local server with a single `index.astro` page.
+L'app dovrebbe essere eseguita su un server locale con una singola pagina `index.astro`.
 
-If we build the application for production via `npm build`, we should have the single `index.astro` page pre-rendered, i.e., statically built.
+Se costruiamo l'applicazione per la produzione tramite `npm build`, dovremmo avere la singola pagina `index.astro` pre-renderizzata, cioè costruita staticamente.
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-22%20at%2007.13.56.png" width="70%" alt="Statically rendering the index.astro page." align="center">
-    <figcaption><em>Statically rendering the index.astro page.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-22%20at%2007.13.56.png" width="70%" alt="Rendering statico della pagina index.astro." align="center">
+    <figcaption><em>Rendering statico della pagina index.astro.</em></figcaption>
     <br><br><br>
 </figure>
 
-To re-iterate, a pre-rendered application is essentially a static site, i.e., not server-side rendered.
+Per ribadire, un'applicazione pre-renderizzata è essenzialmente un sito statico, cioè non renderizzato lato server.
 
-To initiate server-side rendering, let’s change the configuration to include the `output` property as shown below:
+Per avviare il rendering lato server, cambiamo la configurazione per includere la proprietà `output` come mostrato di seguito:
 
 ```js
 // 📂 src/astro.config.mjs
@@ -98,108 +98,108 @@ export default defineConfig({
 });
 ```
 
-If we rerun the production build, we will have an error in the console.
+Se eseguiamo nuovamente la build di produzione, avremo un errore nella console.
 
 ```She
 [error] Cannot use `output: 'server'` without an adapter. Please install and configure the appropriate server adapter for your final deployment.
 ```
 
-## Deploying an SSR project
+## Distribuire un progetto SSR
 
-The root cause of the error above is that to build your application for server-side rendering; the Astro build command must know what server you’ll eventually be deploying to.
+La causa principale dell'errore sopra è che per costruire la tua applicazione per il rendering lato server, il comando di build di Astro deve sapere su quale server verrà eventualmente distribuito.
 
-SSR requires a server runtime, i.e., the code running within the server that renders our Astro pages. To achieve this, Astro provides adapters that match our deployment runtime.
+L'SSR richiede un runtime del server, cioè il codice che viene eseguito all'interno del server che renderizza le nostre pagine Astro. Per ottenere questo, Astro fornisce adattatori che corrispondono al nostro runtime di distribuzione.
 
-An adapter allows Astro to do two things. First, determine the server runtime environment. Second, output a script that runs the SSR code on the specified runtime.
+Un adattatore consente ad Astro di fare due cose. Innanzitutto, determinare l'ambiente di runtime del server. In secondo luogo, generare uno script che esegue il codice SSR sul runtime specificato.
 
 <figure>
-    <img src="images/ch6/astro_adapter_needs.png" width="70%" alt="The Astro adapter needs.." align="center">
-    <figcaption><em>The Astro adapter needs..</em></figcaption>
+    <img src="images/ch6/astro_adapter_needs.png" width="70%" alt="Le esigenze dell'adattatore Astro.." align="center">
+    <figcaption><em>Le esigenze dell'adattatore Astro..</em></figcaption>
     <br><br><br>
 </figure>
 
-At the time of writing, the available Astro adapters are Cloudfare, Deno, Netlify, NodeJS and Vercel.
+Al momento della scrittura, gli adattatori Astro disponibili sono Cloudfare, Deno, Netlify, NodeJS e Vercel.
 
-We may deploy our SSR project to any of these runtimes with natively supported adapters.
+Possiamo distribuire il nostro progetto SSR su uno qualsiasi di questi runtime con adattatori supportati nativamente.
 
-To install any of these adapters, use the command:
+Per installare uno qualsiasi di questi adattatori, utilizza il comando:
 
 ```bash
 npx astro add [name-of-adapter]
 ```
 
-`[name-of-adapter]` could be `cloudfare`, `deno`, `netlify`, `node` or `vercel`.
+`[name-of-adapter]` potrebbe essere `cloudfare`, `deno`, `netlify`, `node` o `vercel`.
 
-I recommend looking at the [official reference](https://docs.astro.build/en/guides/deploy/) for any adapters you need in your project, as it would be unreasonable to cover all of these in the book. However, we will stick to `netlify` moving on.
+Raccomando di consultare il [riferimento ufficiale](https://docs.astro.build/en/guides/deploy/) per qualsiasi adattatore di cui hai bisogno nel tuo progetto, poiché sarebbe irragionevole coprire tutti questi nel libro. Tuttavia, ci atterremo a `netlify` andando avanti.
 
-To add the `netlify` adapter, go ahead and enter the following command in the terminal:
+Per aggiungere l'adattatore `netlify`, vai avanti ed inserisci il seguente comando nel terminale:
 
 ```bash
 npx astro add netlify
 ```
 
-This will go ahead and install the adapter and update our configuration file to the following:
+Questo installerà l'adattatore e aggiornerà il nostro file di configurazione come segue:
 
 ```js
 import { defineConfig } from "astro/config";
-// 👀 look here
+// 👀 guarda qui
 import netlify from "@astrojs/netlify/functions";
 
 // https://astro.build/config
 export default defineConfig({
   output: "server",
-  // 👀 look here
+  // 👀 guarda qui
   adapter: netlify(),
 });
 ```
 
-Essentially, the adapter is imported in the second line of the config and added to the `adapter` property.
+Essenzialmente, l'adattatore viene importato nella seconda riga della configurazione e aggiunto alla proprietà `adapter`.
 
-Now re-run the build command:
+Ora esegui nuovamente il comando di build:
 
 ```js
 npm run build
 ```
 
-This will successfully build our SSR project for production by outputting `netlify` specific code snippets in the `dist` and `.netlify` directory.
+Questo costruirà con successo il nostro progetto SSR per la produzione generando snippet di codice specifici per `netlify` nelle directory `dist` e `.netlify`.
 
-Now, we’re in business 🚀
+Ora, siamo in affari 🚀
 
-## Use the correct adapter
+## Usa l'adattatore corretto
 
-It goes without saying that after adding an adapter, the project should be deployed to the specified adapter, `netlify`, and not some other provider, e.g., `vercel`.
+È ovvio che dopo aver aggiunto un adattatore, il progetto dovrebbe essere distribuito all'adattatore specificato, `netlify`, e non a qualche altro provider, ad esempio, `vercel`.
 
-Use the correct adapter for your deployment runtime.
+Usa l'adattatore corretto per il tuo runtime di distribuzione.
 
 <figure>
-    <img src="images/ch6/adapter_deploy.png" width="70%" alt="Deploying a Vercel adapter to Netlify is wrong." align="center">
-    <figcaption><em>Deploying a Vercel adapter to Netlify is wrong.</em></figcaption>
+    <img src="images/ch6/adapter_deploy.png" width="70%" alt="Distribuire un adattatore Vercel su Netlify è sbagliato." align="center">
+    <figcaption><em>Distribuire un adattatore Vercel su Netlify è sbagliato.</em></figcaption>
     <br><br><br>
 </figure>
 
-Our actual deployment steps will vary depending on the server runtime being deployed. For example, for Netlify, we may follow the steps described in the deploy a static site in Chapter 1. These steps will be identical for similar runtimes like Vercel.
+I nostri effettivi passaggi di distribuzione varieranno a seconda del runtime del server distribuito. Ad esempio, per Netlify, possiamo seguire i passaggi descritti nella distribuzione di un sito statico nel Capitolo 1. Questi passaggi saranno identici per runtime simili come Vercel.
 
-For other runtimes, the official Astro [deployment guides](https://docs.astro.build/en/guides/deploy/) do an excellent job of explaining the deployment steps required.
+Per altri runtime, le guide di distribuzione ufficiali di Astro [deployment guides](https://docs.astro.build/en/guides/deploy/) fanno un ottimo lavoro nello spiegare i passaggi di distribuzione richiesti.
 
-## SSR with static pages
+## SSR con pagine statiche
 
-With the `output` configuration property set to `server`, every page in our Astro project will be server-side rendered. However, there’s a great chance we may want one or more pages to be statically generated at build time, i.e., some pages server-side rendered and others pre-rendered.
+Con la proprietà di configurazione `output` impostata su `server`, ogni pagina nel nostro progetto Astro sarà renderizzata lato server. Tuttavia, c'è una grande possibilità che potremmo voler generare una o più pagine staticamente al momento della build, cioè alcune pagine renderizzate lato server e altre pre-renderizzate.
 
 <figure>
-    <img src="images/ch6/hybrid_rendering.png" width="50%" alt="Having a mix of server and statically rendered pages." align="center">
-    <figcaption><em>Having a mix of server and statically rendered pages.</em></figcaption>
+    <img src="images/ch6/hybrid_rendering.png" width="50%" alt="Avere un mix di pagine renderizzate lato server e staticamente." align="center">
+    <figcaption><em>Avere un mix di pagine renderizzate lato server e staticamente.</em></figcaption>
     <br><br><br>
 </figure>
 
-In such cases, we can opt-in to pre-rendering by adding `export const prerender = true` to any page that supports exporting variables, e.g., `.astro`, `.mdx` `, .ts` and `.js`.
+In tali casi, possiamo optare per il pre-rendering aggiungendo `export const prerender = true` a qualsiasi pagina che supporta l'esportazione di variabili, ad esempio `.astro`, `.mdx`, `.ts` e `.js`.
 
-Let’s try this out by creating a new `about.astro` page with the following content:
+Proviamo questo creando una nuova pagina `about.astro` con il seguente contenuto:
 
 ```js
 // 📂 src/pages/about.astro
 
 ---
-// 👀 note the prerender export
+// 👀 nota l'esportazione prerender
 export const prerender = true;
 ---
 
@@ -218,28 +218,28 @@ export const prerender = true;
 
 ```
 
-With the `prerender` export, the `about` page will be statically rendered at build time, while the `index` page remains server-side rendered.
+Con l'esportazione `prerender`, la pagina `about` sarà renderizzata staticamente al momento della build, mentre la pagina `index` rimane renderizzata lato server.
 
-Run `npm run build` to see this in action.
+Esegui `npm run build` per vedere questo in azione.
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-22%20at%2008.33.08.png" width="70%" alt="Static and server-side generated pages in the same project." align="center">
-    <figcaption><em>Static and server-side generated pages in the same project.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-22%20at%2008.33.08.png" width="70%" alt="Pagine generate staticamente e lato server nello stesso progetto." align="center">
+    <figcaption><em>Pagine generate staticamente e lato server nello stesso progetto.</em></figcaption>
     <br><br><br>
 </figure>
 
-## From Request to Response
+## Dal Richiesta alla Risposta
 
-The interaction between a client and server may be simplified in two steps:
+L'interazione tra un client e un server può essere semplificata in due passaggi:
 
-- the client makes a **request**.
-- the server sends a **response**.
+- il client effettua una **richiesta**.
+- il server invia una **risposta**.
 
-The two main entities in this simplified interaction are the client request and the server response. Luckily, with server-side rendering, we may access details of the request and response object.
+Le due principali entità in questa interazione semplificata sono la richiesta del client e la risposta del server. Fortunatamente, con il rendering lato server, possiamo accedere ai dettagli dell'oggetto richiesta e risposta.
 
-### The Request object
+### L'oggetto Richiesta
 
-The `request` object may be accessed on the `Astro` global as shown below:
+L'oggetto `request` può essere accesso sul globale `Astro` come mostrato di seguito:
 
 ```js
 ---
@@ -247,7 +247,7 @@ The `request` object may be accessed on the `Astro` global as shown below:
 ---
 ```
 
-The object holds Information about the current request and is represented by the standard [Request](https://developer.mozilla.org/en-US/docs/Web/API/Request) interface of the fetch API.
+L'oggetto contiene informazioni sulla richiesta corrente ed è rappresentato dall'interfaccia standard [Request](https://developer.mozilla.org/en-US/docs/Web/API/Request) dell'API fetch.
 
 ```js
 interface Request extends Body {
@@ -268,30 +268,30 @@ interface Request extends Body {
 }
 ```
 
-For example, we may access the request headers via `Astro.request.headers` and the current request URL as a string via `Astro.request.url`.
+Ad esempio, possiamo accedere alle intestazioni della richiesta tramite `Astro.request.headers` e l'URL della richiesta corrente come stringa tramite `Astro.request.url`.
 
-### The Response object
+### L'oggetto Risposta
 
-The `Response` object is the corresponding interface representing the response to a request. This is also represented by the standard [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) interface of the Fetch API.
+L'oggetto `Response` è l'interfaccia corrispondente che rappresenta la risposta a una richiesta. Questo è anche rappresentato dall'interfaccia standard [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) dell'API Fetch.
 
-As opposed to accessing the object on the `Astro` object, the `Response` object is created using the `Response()` constructor.
+Invece di accedere all'oggetto sul globale `Astro`, l'oggetto `Response` viene creato utilizzando il costruttore `Response()`.
 
-The `Response()` constructor has the following signature:
+Il costruttore `Response()` ha la seguente firma:
 
 ```js
 new Response(body, options);
 ```
 
-Where `body` defines the body for the response and `options` is an object containing custom settings to apply to the response, i.e., `status`, `statusText` and `headers`.
+Dove `body` definisce il corpo della risposta e `options` è un oggetto contenente impostazioni personalizzate da applicare alla risposta, cioè `status`, `statusText` e `headers`.
 
-For example, we could update our `index` page to return a new response if we were presumably in beta - represented by a simple variable.
+Ad esempio, potremmo aggiornare la nostra pagina `index` per restituire una nuova risposta se presumibilmente fossimo in beta - rappresentato da una semplice variabile.
 
 ```js
 ---
 const isBeta = true;
 
 if (isBeta) {
-  return new Response("app not available - check back", {
+  return new Response("app non disponibile - riprova più tardi", {
     status: 200,
     statusText: "OK!",
   });
@@ -307,45 +307,45 @@ if (isBeta) {
     <title>Astro</title>
   </head>
   <body>
-    <h1>We're live!</h1>
+    <h1>Siamo live!</h1>
   </body>
 </html>
 ```
 
-Instead of returning the `HTML` page, we should now have a simple text response sent to the client.
+Invece di restituire la pagina `HTML`, ora dovremmo avere una semplice risposta di testo inviata al client.
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-22%20at%2010.43.19.png" width="70%" alt="Returning a simple text response to the client." align="center">
-    <figcaption><em>Returning a simple text response to the client.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-22%20at%2010.43.19.png" width="70%" alt="Restituire una semplice risposta di testo al client." align="center">
+    <figcaption><em>Restituire una semplice risposta di testo al client.</em></figcaption>
     <br><br><br>
 </figure>
 
-There’s also a `response` object on the `Astro` global. Blimey!
-However, It’s important to note that this is not the same as the `Response` object constructor. So, rewriting our example to use `Astro.response` will fail.
+C'è anche un oggetto `response` sul globale `Astro`. Accidenti!
+Tuttavia, è importante notare che questo non è lo stesso del costruttore dell'oggetto `Response`. Quindi, riscrivere il nostro esempio per utilizzare `Astro.response` fallirà.
 
 ```js
 ---
 const isBeta = true;
 
 if (isBeta) {
-  // ❌ This is wrong and will fail
-  return new Astro.response("app not available - check back", {
+  // ❌ Questo è sbagliato e fallirà
+  return new Astro.response("app non disponibile - riprova più tardi", {
     status: 200,
-    statusText: "Excellent!",
+    statusText: "Eccellente!",
   });
 }
 ---
 ```
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-22%20at%2011.28.52.png" width="70%" alt="Error: Astro.response is not a constructor." align="center">
-    <figcaption><em>Error: Astro.response is not a constructor.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-22%20at%2011.28.52.png" width="70%" alt="Errore: Astro.response non è un costruttore." align="center">
+    <figcaption><em>Errore: Astro.response non è un costruttore.</em></figcaption>
     <br><br><br>
 </figure>
 
-This is because `Astro.response` represents the response object initialiser. It’s used to set the `options` on the server response, i.e., `status`, `statusText` and `headers`.
+Questo perché `Astro.response` rappresenta l'inizializzatore dell'oggetto risposta. Viene utilizzato per impostare le `options` sulla risposta del server, cioè `status`, `statusText` e `headers`.
 
-For example, to set a custom header on the server response, we could do the following:
+Ad esempio, per impostare un'intestazione personalizzata sulla risposta del server, potremmo fare quanto segue:
 
 ```js
 // 📂 src/pages/index.astro
@@ -362,29 +362,29 @@ Astro.response.headers.set("beta_id", "some_header_value");
     <title>Astro</title>
   </head>
   <body>
-    <h1>We're live!</h1>
+    <h1>Siamo live!</h1>
   </body>
 </html>
 
 ```
 
-The server will return the `HTML` page and our custom `beta_id` header.
+Il server restituirà la pagina `HTML` e la nostra intestazione personalizzata `beta_id`.
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-22%20at%2011.31.50.png" width="70%" alt="Setting a custom header on the server response." align="center">
-    <figcaption><em>Setting a custom header on the server response.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-22%20at%2011.31.50.png" width="70%" alt="Impostare un'intestazione personalizzata sulla risposta del server." align="center">
+    <figcaption><em>Impostare un'intestazione personalizzata sulla risposta del server.</em></figcaption>
     <br><br><br>
 </figure>
 
-### Redirect response
+### Risposta di reindirizzamento
 
-It is pretty common to receive a client request and perform a redirect on the server.
+È abbastanza comune ricevere una richiesta del client e eseguire un reindirizzamento sul server.
 
-There are two ways to achieve this in Astro.
+Ci sono due modi per ottenere questo in Astro.
 
-The first is to leverage the standard `Response` object via `Response.redirect`.
+Il primo è sfruttare l'oggetto `Response` standard tramite `Response.redirect`.
 
-Consider a case where we want to redirect a user to another page if they are not logged in, as shown below:
+Considera un caso in cui vogliamo reindirizzare un utente a un'altra pagina se non è loggato, come mostrato di seguito:
 
 ```js
 {/** 📂 src/index.astro **/}
@@ -398,19 +398,19 @@ if (isLoggedOut) {
 ---
 ```
 
-In this example, we call `Response.redirect` while passing it a redirect URL and a status code, i.e.:
+In questo esempio, chiamiamo `Response.redirect` mentre gli passiamo un URL di reindirizzamento e un codice di stato, cioè:
 
 ```js
 Response.redirect(URL, status);
 ```
 
-It’s important to note that the `URL` in this case is an absolute path. Hence constructing from `Astro.request.url` that points to the absolute base path, e.g., `http://localhost:3001/`.
+È importante notare che l'`URL` in questo caso è un percorso assoluto. Quindi costruire da `Astro.request.url` che punta al percorso base assoluto, ad esempio, `http://localhost:3001/`.
 
-When logged out, the user will be redirected to the `about` page and the optional status code `307` indicates a temporary redirect.
+Quando non è loggato, l'utente verrà reindirizzato alla pagina `about` e il codice di stato opzionale `307` indica un reindirizzamento temporaneo.
 
-As we’ve seen above, constructing the absolute URL could get unnecessarily complex. Luckily, there’s an alternative way to perform a redirect.
+Come abbiamo visto sopra, costruire l'URL assoluto potrebbe diventare inutilmente complesso. Fortunatamente, c'è un modo alternativo per eseguire un reindirizzamento.
 
-We may also leverage the `Astro.redirect` method to redirect to another page. For example, we could rewrite our solution to use `Astro.redirect` as shown below:
+Possiamo anche sfruttare il metodo `Astro.redirect` per reindirizzare a un'altra pagina. Ad esempio, potremmo riscrivere la nostra soluzione per utilizzare `Astro.redirect` come mostrato di seguito:
 
 ```js
 ---
@@ -423,51 +423,51 @@ if (isLoggedOut) {
 ---
 ```
 
-We have a much simpler API here. We can redirect by just passing the relative path to redirect to. The status code is also optional here.
+Abbiamo un'API molto più semplice qui. Possiamo reindirizzare semplicemente passando il percorso relativo a cui reindirizzare. Il codice di stato è anche opzionale qui.
 
-> It’s important to note that redirects should be done in page components, I.e., not inside other components, e.g., layouts or base components.
+> È importante notare che i reindirizzamenti dovrebbero essere fatti nei componenti di pagina, cioè non all'interno di altri componenti, ad esempio, layout o componenti di base.
 
-### Utilities for manipulating cookies
+### Utilità per la manipolazione dei cookie
 
-In SSR mode, we may need to read or manipulate cookies. Well, Astro’s got us covered with `Astro.cookies`. This contains utilities for reading and using cookies in SSR mode.
+In modalità SSR, potremmo aver bisogno di leggere o manipolare i cookie. Bene, Astro ci copre con `Astro.cookies`. Questo contiene utilità per leggere e utilizzare i cookie in modalità SSR.
 
-Consider the examples of retrieving a cookie:
+Considera gli esempi di recupero di un cookie:
 
 ```js
-//Get an AstroCookie object
+// Ottieni un oggetto AstroCookie
 const cookieObject = Astro.cookies.get("coooookiee");
 
-// Get the string value of the cookie
+// Ottieni il valore stringa del cookie
 const cookieValue = cookieObject.value;
 
-// Parse the cookie value via JSON.parse. Returns an object if the cookie is a valid JSON. It throws an error otherwise.
+// Analizza il valore del cookie tramite JSON.parse. Restituisce un oggetto se il cookie è un JSON valido. Altrimenti, genera un errore.
 
 const cookieJSON = cookieObject.json();
 
-// Parse the cookie value as a Number
+// Analizza il valore del cookie come Numero
 const cookieNumber = cookieObject.number();
 
-// Parse the cookie as a boolean
+// Analizza il cookie come booleano
 const cookieBoolean = cookieObject.boolean();
 ```
 
-That’s a lot of flexibility!!
+Questa è molta flessibilità!!
 
-We may also check if a cookie exists with the `has` method, as shown below:
+Possiamo anche verificare se un cookie esiste con il metodo `has`, come mostrato di seguito:
 
 ```js
-// check if the "cooooookies" cookie exists. returns a boolean
+// verifica se il cookie "cooooookies" esiste. restituisce un booleano
 const hasCookie = Astro.cookies.has("cooooookies");
 ```
 
-It is also possible to set a cookie as shown below:
+È anche possibile impostare un cookie come mostrato di seguito:
 
 ```js
-// Set a cookie
+// Imposta un cookie
 Astro.cookies.set("cooookiees", "the-cookie-value");
 ```
 
-The signature for `Astro.cookies.set` is shown below:
+La firma per `Astro.cookies.set` è mostrata di seguito:
 
 ```js
 // Astro.set(key, value, options)
@@ -476,37 +476,37 @@ value: string | number | boolean | object,
 options?: CookieOptions) => void
 ```
 
-Note how different cookie value types may be set and additional cookie [options](https://www.npmjs.com/package/cookie#options-1) passed if needed, e.g., `domain`, `encode`, `expires`, `maxAge` or `httpOnly`.
+Nota come possono essere impostati diversi tipi di valore del cookie e passate opzioni di cookie aggiuntive se necessario, ad esempio, `domain`, `encode`, `expires`, `maxAge` o `httpOnly`.
 
-### The request IP address
+### L'indirizzo IP della richiesta
 
-Understanding [IP addresses](https://en.wikipedia.org/wiki/IP_address) is beyond the scope of this book. However, we may gain access to the request’s IP address on the server via the `Astro.clientAddress` property.
+Comprendere gli [indirizzi IP](https://en.wikipedia.org/wiki/IP_address) è al di là dello scopo di questo libro. Tuttavia, possiamo accedere all'indirizzo IP della richiesta sul server tramite la proprietà `Astro.clientAddress`.
 
-Below’s a simple example:
+Di seguito un semplice esempio:
 
 ```js
 ---
 const ip = Astro.clientAddress;
 ---
 
-<div>Your IP address is: {ip}</div>
+<div>Il tuo indirizzo IP è: {ip}</div>
 ```
 
 ---
 
-## Environment variables
+## Variabili d'ambiente
 
-If you’re completely new to environment variables, you might the thinking, _"Oi, what are Environment variables, and why should I care?"_
+Se sei completamente nuovo alle variabili d'ambiente, potresti pensare, _"Ehi, cosa sono le variabili d'ambiente e perché dovrei preoccuparmi?"_
 
-Generally speaking, environment variables help us store important information like API keys or sensitive data without ever having to reveal them to clients accessing your application.
+In generale, le variabili d'ambiente ci aiutano a memorizzare informazioni importanti come chiavi API o dati sensibili senza doverle mai rivelare ai client che accedono alla tua applicazione.
 
-Like any secret, Environment variables can be arguably slightly tricky to handle. You need to know exactly where to find them, how to use them, and most importantly, how to keep them safe from prying eyes.
+Come qualsiasi segreto, le variabili d'ambiente possono essere leggermente complicate da gestire. Devi sapere esattamente dove trovarle, come usarle e, soprattutto, come tenerle al sicuro da occhi indiscreti.
 
-### Retrieving environment variables
+### Recupero delle variabili d'ambiente
 
-In Astro, environment variables are accessed on the `import.meta.env` object.
+In Astro, le variabili d'ambiente sono accessibili sull'oggetto `import.meta.env`.
 
-So, for example, if we had a `CAT_API_TOKEN` value, we would access it as follows:
+Quindi, ad esempio, se avessimo un valore `CAT_API_TOKEN`, lo accederemmo come segue:
 
 ```js
 ---
@@ -514,37 +514,37 @@ import.meta.env.CAT_API_TOKEN
 ---
 ```
 
-If you’re conversant with environment variables in node environments, you’ll notice that this differs from the classic `process.env` object. Astro leverages Vite, which uses the [import.meta](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import.meta) Javascript feature.
+Se sei familiare con le variabili d'ambiente negli ambienti node, noterai che questo differisce dall'oggetto classico `process.env`. Astro sfrutta Vite, che utilizza la funzionalità Javascript [import.meta](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import.meta).
 
-### Default environment variables
+### Variabili d'ambiente predefinite
 
-We all have secrets.
+Tutti abbiamo segreti.
 
-I’m not quite sure of that. Let me rephrase: most people have secrets.
+Non ne sono del tutto sicuro. Lasciami riformulare: la maggior parte delle persone ha segreti.
 
-Similarly, every Astro project has some default secrets, aka environment variables, out of the box. Consider the defaults below:
+Allo stesso modo, ogni progetto Astro ha alcuni segreti predefiniti, alias variabili d'ambiente, pronti all'uso. Considera i valori predefiniti di seguito:
 
 ```js
-// Get the mode the Astro site is running in: "development" | "production"
+// Ottieni la modalità in cui il sito Astro è in esecuzione: "development" | "production"
 import.meta.env.MODE;
 
-// Is the site running in production? returns true or false
+// Il sito è in esecuzione in produzione? restituisce true o false
 import.meta.env.PROD;
 
-// Is the site running in development? returns true or false
+// Il sito è in esecuzione in sviluppo? restituisce true o false
 import.meta.env.DEV;
 
-// The base URL of the Astro site
+// L'URL di base del sito Astro
 import.meta.env.BASE_URL;
 
-// Get the final deployed URL of the Astro site
+// Ottieni l'URL finale distribuito del sito Astro
 import.meta.env.SITE;
 
-// Get prefix for Astro-generated asset links
+// Ottieni il prefisso per i link alle risorse generate da Astro
 import.meta.env.ASSETS_PREFIX;
 ```
 
-For `import.meta.env.BASE_URL`, it’s important to note that this will default to `/` except explicitly stated in the project configuration. e.g.:
+Per `import.meta.env.BASE_URL`, è importante notare che questo predefinito sarà `/` a meno che non sia esplicitamente dichiarato nella configurazione del progetto. ad esempio:
 
 ```js
 import { defineConfig } from "astro/config";
@@ -554,9 +554,9 @@ export default defineConfig({
 });
 ```
 
-Astro will now use `/docs` as the root for our pages and assets in the development and production build.
+Astro utilizzerà ora `/docs` come radice per le nostre pagine e risorse nella build di sviluppo e produzione.
 
-Similarly, `import.meta.env.SITE` relies on the `site` property set in the astro config, e.g.:
+Allo stesso modo, `import.meta.env.SITE` si basa sulla proprietà `site` impostata nella configurazione di astro, ad esempio:
 
 ```js
 import { defineConfig } from "astro/config";
@@ -566,9 +566,9 @@ export default defineConfig({
 });
 ```
 
-Astro will use this full URL to generate the site’s sitemap and canonical URLs where relevant.
+Astro utilizzerà questo URL completo per generare la sitemap del sito e gli URL canonici dove rilevanti.
 
-`import.meta.env.ASSETS_PREFIX` also relies on the `build.assetsPrefix` option set in the project’s config, e.g.:
+`import.meta.env.ASSETS_PREFIX` si basa anche sull'opzione `build.assetsPrefix` impostata nella configurazione del progetto, ad esempio:
 
 ```js
 import defineConfig from "astro/config";
@@ -580,90 +580,90 @@ export default defineConfig({
 });
 ```
 
-This can be used if assets are served from a different domain than the current site, e.g., with the `https://cdn.example.com` prefix, assets will be fetched from `https://cdn.example.com/_astro/...`. This implies the files in the default astro build directory `./dist/astro` must be uploaded to the CDN directory to serve the assets.
+Questo può essere utilizzato se le risorse sono servite da un dominio diverso rispetto al sito corrente, ad esempio, con il prefisso `https://cdn.example.com`, le risorse saranno recuperate da `https://cdn.example.com/_astro/...`. Questo implica che i file nella directory di build predefinita di astro `./dist/astro` devono essere caricati nella directory CDN per servire le risorse.
 
-Phew! Out with the secrets!
+Phew! Fuori con i segreti!
 
-### Creating environment variables
+### Creazione di variabili d'ambiente
 
-It doesn’t do a lot of good if we can’t create our own secrets. Heck, it helps with the mystic.
+Non serve a molto se non possiamo creare i nostri segreti. Accidenti, aiuta con il mistero.
 
-The most common way to create environment variables is to use `.env` files.
+Il modo più comune per creare variabili d'ambiente è utilizzare i file `.env`.
 
-For example, let’s go ahead and create a `.env` file in the root directory of our project directory with the following content:
+Ad esempio, creiamo un file `.env` nella directory principale del nostro progetto con il seguente contenuto:
 
 ```js
 // 📂 src/.env
 CAT_API_TOKEN = "this-is-the-cat-production-token";
 ```
 
-We may then access the secret server-side via `import.meta.env.CAT_API_TOKEN`.
+Possiamo quindi accedere al segreto lato server tramite `import.meta.env.CAT_API_TOKEN`.
 
-I must mention that exposing certain environment variables to the client (browser) is possible. To do this, prefix the environment variable with a `PUBLIC_`, e.g.:
+Devo menzionare che è possibile esporre alcune variabili d'ambiente al client (browser). Per fare questo, prefissa la variabile d'ambiente con un `PUBLIC_`, ad esempio:
 
 ```js
 PUBLIC_INSENSITIVE_TOKEN = "this-is-public";
 ```
 
-`PUBLIC_INSENSITIVE_TOKEN` will now be accessible both on the server and client. That’s an open secret. Anyone, and I mean anyone, can see your dirty laundry here. Only use this for insensitive environment variables.
+`PUBLIC_INSENSITIVE_TOKEN` sarà ora accessibile sia lato server che lato client. Questo è un segreto aperto. Chiunque, e intendo chiunque, può vedere il tuo bucato sporco qui. Usa questo solo per variabili d'ambiente non sensibili.
 
-Remember that environment variables are only available in server-side code by default. Prefix environment variables with `PUBLIC_` to expose them to the client.
+Ricorda che le variabili d'ambiente sono disponibili solo nel codice lato server per impostazione predefinita. Prefissa le variabili d'ambiente con `PUBLIC_` per esporle al client.
 
-It is also possible to run your project and provide environment variables from the CLI, as shown below:
+È anche possibile eseguire il tuo progetto e fornire variabili d'ambiente dalla CLI, come mostrato di seguito:
 
 ```bash
 CAT_API_TOKEN="this-is-the-cat-production-token npm run dev"
 ```
 
-In this case, `CAT_API_TOKEN` will be available both server-side and client-side. Use with caution. We only tell people we trust secrets and never blindly trust a client, e.g., a user browser.
+In questo caso, `CAT_API_TOKEN` sarà disponibile sia lato server che lato client. Usa con cautela. Diciamo i segreti solo alle persone di cui ci fidiamo e non ci fidiamo mai ciecamente di un client, ad esempio, il browser di un utente.
 
-### Typescript IntelliSense
+### IntelliSense di Typescript
 
-We don't get Typescript IntelliSense support if we attempt to access `CAT_API_TOKEN` in `pages/index.astro` after creating the `.env` file.
+Non otteniamo il supporto IntelliSense di Typescript se tentiamo di accedere a `CAT_API_TOKEN` in `pages/index.astro` dopo aver creato il file `.env`.
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-23%20at%2009.44.07.png" width="70%" alt="No Typescript IntelliSense for our custom environment variable." align="center">
-    <figcaption><em>No Typescript IntelliSense for our custom environment variable.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-23%20at%2009.44.07.png" width="70%" alt="Nessun IntelliSense di Typescript per la nostra variabile d'ambiente personalizzata." align="center">
+    <figcaption><em>Nessun IntelliSense di Typescript per la nostra variabile d'ambiente personalizzata.</em></figcaption>
     <br><br><br>
 </figure>
 
-We’re pro developers; come on. Let’s fix this.
+Siamo sviluppatori professionisti; dai. Risolviamo questo problema.
 
-We’ll find a `src/env.d.ts` file with projects started with an Astro template. Otherwise, go ahead and create one.
+Troveremo un file `src/env.d.ts` con progetti avviati con un template Astro. Altrimenti, vai avanti e creane uno.
 
-Here’s the initial content of the file if it already exists:
+Ecco il contenuto iniziale del file se esiste già:
 
 ```ts
 /// <reference types="astro/client" />
 ```
 
-Let’s extend the default `ImportMeta` interface that provides type definitions for `import.meta.env` by adding the following:
+Estendiamo l'interfaccia `ImportMeta` predefinita che fornisce le definizioni dei tipi per `import.meta.env` aggiungendo quanto segue:
 
 ```ts
 interface ImportMetaEnv {
   readonly CAT_API_TOKEN: string;
-  // add other custom env variables...
+  // aggiungi altre variabili d'ambiente personalizzate...
 }
 ```
 
-And voila! Typescript knows our secrets - for the better.
+E voilà! Typescript conosce i nostri segreti - per il meglio.
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-23%20at%2009.50.10.png" width="70%" alt="Typescript IntelliSense activated." align="center">
-    <figcaption><em>Typescript IntelliSense activated.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-23%20at%2009.50.10.png" width="70%" alt="IntelliSense di Typescript attivato." align="center">
+    <figcaption><em>IntelliSense di Typescript attivato.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Dynamic routes
+## Rotte dinamiche
 
-Static routes are arguably easy to reason about. For example, `.astro`, `.md` and `.mdx` files in `src/pages` will automatically become pages on our website.
+Le rotte statiche sono probabilmente facili da ragionare. Ad esempio, i file `.astro`, `.md` e `.mdx` nella directory `src/pages` diventeranno automaticamente pagine sul nostro sito web.
 
-However, sometimes we require dynamic routes to prevent repetition. This typically happens when we have different routes with minimal UI changes between them.
+Tuttavia, a volte abbiamo bisogno di rotte dinamiche per evitare ripetizioni. Questo accade tipicamente quando abbiamo diverse rotte con minimi cambiamenti nell'interfaccia utente.
 
-For example, if we were selling products on our website, we would have a different route for each product.
+Ad esempio, se stessimo vendendo prodotti sul nostro sito web, avremmo una rotta diversa per ogni prodotto.
 
 ```ts
-// example routes for different products
+// esempio di rotte per diversi prodotti
 www.example.com/product/understanding-astro
 www.example.com/product/astro-a-to-z
 www.example.com/product/astro-for-beginners
@@ -671,26 +671,26 @@ www.example.com/product/fullstack-astro
 ```
 
 ```ts
-// ❌ Providing multiple pages for each product
+// ❌ Fornire più pagine per ogni prodotto
 /pages/understanding-astro.astro
 /pages/astro-a-to-z
 /pages/astro-for-beginners
 /pages/fullstack-astro
 ```
 
-The URL structure of the product pages could be represented by `www.example.com/product/${name}` where `name` means the product’s name.
+La struttura URL delle pagine dei prodotti potrebbe essere rappresentata da `www.example.com/product/${name}` dove `name` significa il nome del prodotto.
 
-Instead of creating different pages to represent each product, we may dynamically handle the product routing in one of two ways.
+Invece di creare diverse pagine per rappresentare ogni prodotto, possiamo gestire dinamicamente il routing dei prodotti in uno dei due modi.
 
-### 1. Named parameters
+### 1. Parametri nominati
 
-We could represent the variables in the route path with a named parameter surrounded by square brackets. For example, creating a file in the `pages` directory as follows:
+Possiamo rappresentare le variabili nel percorso della rotta con un parametro nominato circondato da parentesi quadre. Ad esempio, creando un file nella directory `pages` come segue:
 
 ```js
 /pages/products/[product].astro
 ```
 
-We may then grab the `product` path value on the page as follows:
+Possiamo quindi ottenere il valore del percorso `product` sulla pagina come segue:
 
 ```js
 {
@@ -699,7 +699,7 @@ We may then grab the `product` path value on the page as follows:
 <h1>{Astro.params.product}</h1>;
 ```
 
-Alternatively:
+In alternativa:
 
 ```js
 ---
@@ -709,39 +709,39 @@ Alternatively:
 <h1>{product}</h1>
 ```
 
-Now if we visit the `/products/understanding-astro` page, we should have the title of the product displayed.
+Ora, se visitiamo la pagina `/products/understanding-astro`, dovremmo avere il titolo del prodotto visualizzato.
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-24%20at%2010.25.23.png" width="70%" alt="Grabbing dynamic route path values." align="center">
-    <figcaption><em>Grabbing dynamic route path values.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-24%20at%2010.25.23.png" width="70%" alt="Ottenere i valori del percorso della rotta dinamica." align="center">
+    <figcaption><em>Ottenere i valori del percorso della rotta dinamica.</em></figcaption>
     <br><br><br>
 </figure>
 
-In most cases, our variable path parameter will include a unique identifier, e.g., `/pages/products/[id].astro`.
+Nella maggior parte dei casi, il nostro parametro di percorso variabile includerà un identificatore univoco, ad esempio, `/pages/products/[id].astro`.
 
-The same routing works.
+Lo stesso routing funziona.
 
-It is also possible to leverage multiple named parameters in the route path, as shown below:
+È anche possibile sfruttare più parametri nominati nel percorso della rotta, come mostrato di seguito:
 
 ```js
 {/** /products/[product]_[id].astro **/}
-<h1>Product name: {Astro.params.product}</h1>
-<h1>Product id: {Astro.params.id}</h1>
+<h1>Nome del prodotto: {Astro.params.product}</h1>
+<h1>ID del prodotto: {Astro.params.id}</h1>
 ```
 
-This will be matched with a URL similar to `/products/understanding-astro_09u34359534530903453450`
+Questo sarà abbinato a un URL simile a `/products/understanding-astro_09u34359534530903453450`
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-24%20at%2010.31.22.png" width="70%" alt="Matching multiple route named parameters." align="center">
-    <figcaption><em>Matching multiple route named parameters.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-24%20at%2010.31.22.png" width="70%" alt="Abbinare più parametri nominati della rotta." align="center">
+    <figcaption><em>Abbinare più parametri nominati della rotta.</em></figcaption>
     <br><br><br>
 </figure>
 
-### 2. Rest parameters
+### 2. Parametri rest
 
-Rest parameters provide ultimate flexibility in our URL routing. For example, we may use `[...path]` to match file paths of any depth. Where `path` could be represented by any string, e.g., `[...file]` or `[...somestring]`.
+I parametri rest forniscono la massima flessibilità nel nostro routing URL. Ad esempio, possiamo utilizzare `[...path]` per abbinare percorsi di file di qualsiasi profondità. Dove `path` potrebbe essere rappresentato da qualsiasi stringa, ad esempio, `[...file]` o `[...somestring]`.
 
-Consider the following product pages:
+Considera le seguenti pagine dei prodotti:
 
 ```js
 /products/product-id
@@ -749,9 +749,9 @@ Consider the following product pages:
 /products/types/category/product-id
 ```
 
-The routes above will all be matched by the page `pages/products/[...path].astro`, and we can access the full dynamic string path within our code.
+Le rotte sopra saranno tutte abbinate dalla pagina `pages/products/[...path].astro`, e possiamo accedere all'intero percorso stringa dinamico all'interno del nostro codice.
 
-For example, create a file in `/pages/products/[...path].astro` with the following content:
+Ad esempio, crea un file in `/pages/products/[...path].astro` con il seguente contenuto:
 
 ```js
 ---
@@ -759,68 +759,68 @@ const { path } = Astro.params;
 console.log({ path });
 ---
 
-<h1>Hello there</h1>
+<h1>Ciao</h1>
 ```
 
-For the paths above, the `path` variable corresponds to `product-id`, `category/product-id` and `types/category/product-id`.
+Per i percorsi sopra, la variabile `path` corrisponde a `product-id`, `category/product-id` e `types/category/product-id`.
 
-With much power comes much responsibility.
+Con grande potere viene grande responsabilità.
 
-With the increased flexibility rest path parameters provide comes the responsibility of handling the paths in our code. For example, consider how we may handle the multiple product paths below:
+Con l'aumentata flessibilità che i percorsi rest forniscono, viene la responsabilità di gestire i percorsi nel nostro codice. Ad esempio, considera come potremmo gestire i percorsi multipli dei prodotti di seguito:
 
 ```js
 ---
-// Get the dynamic route path
+// Ottieni il percorso della rotta dinamica
 const { path } = Astro.params;
 
-// Hold a list of all expected paths and corresponding data, e.g., title.
+// Tieni un elenco di tutti i percorsi previsti e dei dati corrispondenti, ad esempio, il titolo.
 const page = [
   {
     path: undefined,
-    title: "View all products"
+    title: "Visualizza tutti i prodotti"
   },
   {
     path: "product-id",
-    title: "Some Product",
+    title: "Un prodotto",
   },
   {
     path: "category/product-id",
-    title: "Some Product Category Item",
+    title: "Un elemento di categoria del prodotto",
   },
   {
     path: "types/category/product-id",
-    title: "Some Product Type Category Item",
+    title: "Un elemento di tipo categoria del prodotto",
   },
 ];
 
-//Is this a valid path? i.e., exists in our list?
+// Questo è un percorso valido? cioè, esiste nel nostro elenco?
 const relevantPageDetails = page.find((v) => v.path === path);
 
 if (!relevantPageDetails) {
-  // redirect if the dynamic page isn't valid.
+  // reindirizza se la pagina dinamica non è valida.
   return Astro.redirect("/404");
 }
 ---
 
-// render the title of the page
+// renderizza il titolo della pagina
 <h1>{relevantPageDetails.title}</h1>
 ```
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-24%20at%2012.42.28@2x.png" width="70%" alt="Rendering rest parameter routes." align="center">
-    <figcaption><em>Rendering rest parameter routes.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-24%20at%2012.42.28@2x.png" width="70%" alt="Rendering dei percorsi dei parametri rest." align="center">
+    <figcaption><em>Rendering dei percorsi dei parametri rest.</em></figcaption>
     <br><br><br>
 </figure>
 
-It’s important to note that if the `path` is undefined, the root path will be matched, i.e., corresponds to `pages/product`.
+È importante notare che se il `path` è undefined, il percorso root sarà abbinato, cioè corrisponde a `pages/product`.
 
-While this demonstrates using rest paths in server-side rendered pages, it is a contrived example where we’ve assumed the literal string “product-id”.
+Mentre questo dimostra l'uso dei percorsi rest nelle pagine renderizzate lato server, è un esempio artificiale in cui abbiamo assunto la stringa letterale "product-id".
 
-In the real world, the literal string will be represented by different product id strings rather `product-id`; and we might not know what these are ahead of time!
+Nel mondo reale, la stringa letterale sarà rappresentata da diverse stringhe di ID prodotto piuttosto che `product-id`; e potremmo non sapere quali sono in anticipo!
 
-As we’ve done in the previous solution, keeping a massive list of all product IDs in our application becomes unmaintainable.
+Come abbiamo fatto nella soluzione precedente, mantenere un enorme elenco di tutti gli ID prodotto nella nostra applicazione diventa insostenibile.
 
-For this use case, one way to achieve this would be to update our solution to have sufficiently complex matching logic, e.g., via regular expressions, because we don’t know the product IDs beforehand.
+Per questo caso d'uso, un modo per ottenere questo sarebbe aggiornare la nostra soluzione per avere una logica di abbinamento sufficientemente complessa, ad esempio, tramite espressioni regolari, perché non conosciamo gli ID prodotto in anticipo.
 
 ```js
 ---
@@ -829,19 +829,19 @@ const { path = "index" } = Astro.params;
 const page = [
   {
     match: /some-regex/,
-    title: "View all products",
+    title: "Visualizza tutti i prodotti",
   },
   {
     match: /some-regex/,
-    title: "Some Product",
+    title: "Un prodotto",
   },
   {
     match: /some-regex/,
-    title: "Some Product Category Item",
+    title: "Un elemento di categoria del prodotto",
   },
   {
     match: /some-regex/,
-    title: "Some Product Type Category Item",
+    title: "Un elemento di tipo categoria del prodotto",
   },
 ];
 
@@ -855,46 +855,46 @@ if (!relevantPageDetails) {
 <h1>{relevantPageDetails.title}</h1>
 ```
 
-As a matter of personal preference, I’ve sworn a blood oath to avoid path rest parameters for multiple SSR page paths when I can’t deterministically determine the path variables beforehand.
+Come questione di preferenza personale, ho giurato un giuramento di sangue per evitare i percorsi rest per più percorsi di pagine SSR quando non posso determinare deterministiciamente le variabili di percorso in anticipo.
 
-Simple is sometimes better.
+A volte semplice è meglio.
 
-In this case, I suggest separating the pages, i.e., creating multiple directories and letting the default Astro automatic routing kick in.
+In questo caso, suggerisco di separare le pagine, cioè creare più directory e lasciare che il routing automatico predefinito di Astro entri in gioco.
 
-For example, match the path `category/product-id` by creating a page in `category/[id]` and `types/category/[id]` to match the route `types/category/product-id`.
+Ad esempio, abbina il percorso `category/product-id` creando una pagina in `category/[id]` e `types/category/[id]` per abbinare la rotta `types/category/product-id`.
 
-They can also be composed with a common layout or shared components if they have identical user interfaces.
+Possono anche essere composti con un layout comune o componenti condivisi se hanno interfacce utente identiche.
 
-### Priority order
+### Ordine di priorità
 
-As we’ve discussed, URL paths can be matched in different ways, which begs the question, what happens when different file paths match the same URL path in our project?
+Come abbiamo discusso, i percorsi URL possono essere abbinati in modi diversi, il che solleva la domanda, cosa succede quando diversi percorsi di file abbinano lo stesso percorso URL nel nostro progetto?
 
-Well, Astro needs to make a decision, and that’s following the priority list below:
+Bene, Astro deve prendere una decisione, e questo seguendo l'elenco di priorità di seguito:
 
-1. Static routes, i.e., without path parameters, have the highest priority, e.g., `/pages/products/this-is-a-product`.
-2. Dynamic routes with named parameters have the next priority, e.g., `/pages/products/[id]`.
-3. Dynamic routes with rest parameters have the lowest priority, e.g., `/pages/products/[...path]`.
-4. Following the above, any ties will be resolved alphabetically.
+1. Le rotte statiche, cioè senza parametri di percorso, hanno la massima priorità, ad esempio, `/pages/products/this-is-a-product`.
+2. Le rotte dinamiche con parametri nominati hanno la prossima priorità, ad esempio, `/pages/products/[id]`.
+3. Le rotte dinamiche con parametri rest hanno la priorità più bassa, ad esempio, `/pages/products/[...path]`.
+4. Seguendo quanto sopra, eventuali pareggi saranno risolti in ordine alfabetico.
 
 <figure>
-    <img src="images/ch6/route_priority.png" width="70%" alt="Route priority order from first to last." align="center">
-    <figcaption><em>Route priority order from first to last.</em></figcaption>
+    <img src="images/ch6/route_priority.png" width="70%" alt="Ordine di priorità delle rotte dal primo all'ultimo." align="center">
+    <figcaption><em>Ordine di priorità delle rotte dal primo all'ultimo.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Server endpoints
+## Endpoint del server
 
-Server endpoints are like the secret weapons in our arsenal when running server-side functions.
+Gli endpoint del server sono come le armi segrete nel nostro arsenale quando eseguiamo funzioni lato server.
 
-They can be used as REST API endpoints to run functions such as database access, authentications, and verifications without exposing sensitive data to the client, i.e., we can securely execute code on the server at runtime in these functions.
+Possono essere utilizzati come endpoint API REST per eseguire funzioni come l'accesso al database, autenticazioni e verifiche senza esporre dati sensibili al client, cioè possiamo eseguire in modo sicuro il codice sul server in tempo reale in queste funzioni.
 
-Consider the current state of our project with a `page/products` directory. What if we wanted to create an API route to handle some client requests? How would we do this?
+Considera lo stato attuale del nostro progetto con una directory `page/products`. Cosa succederebbe se volessimo creare una rotta API per gestire alcune richieste del client? Come faremmo questo?
 
-### Creating server endpoints
+### Creazione di endpoint del server
 
-To create an API route in the `server` output mode, create a `.ts` or `.js` file within the `pages` directory. Optionally, you may see endpoints created with the type of data the endpoint returns in the file name, e.g., `.json.ts`
+Per creare una rotta API in modalità `server`, crea un file `.ts` o `.js` all'interno della directory `pages`. Facoltativamente, potresti vedere endpoint creati con il tipo di dati che l'endpoint restituisce nel nome del file, ad esempio, `.json.ts`
 
-I prefer to keep server endpoints simple and omit additional file names. Let’s go ahead and create an `api.ts` file and handle incoming `GET` requests as shown below:
+Preferisco mantenere gli endpoint del server semplici e omettere nomi di file aggiuntivi. Creiamo un file `api.ts` e gestiamo le richieste `GET` in arrivo come mostrato di seguito:
 
 ```js
 // 📂 pages/products/api
@@ -903,15 +903,15 @@ import type { APIRoute } from "astro";
 export const get: APIRoute = (ctx) => {
   return {
     body: JSON.stringify({
-      message: "Hello world",
+      message: "Ciao mondo",
     }),
   };
 };
 ```
 
-- Note the `APIRoute` type used on the `get` function. This represents the API route function type definition.
-- Every API route function receives a context object, e.g., represented by `ctx`. The [context object](https://docs.astro.build/en/reference/api-reference/#endpoint-context) contains relevant properties we’ll take a look at shortly.
-- As shown above, an API route function can return a response with a `body`. The complete response form is shown below:
+- Nota il tipo `APIRoute` utilizzato sulla funzione `get`. Questo rappresenta la definizione del tipo di funzione della rotta API.
+- Ogni funzione di rotta API riceve un oggetto contesto, ad esempio, rappresentato da `ctx`. L'[oggetto contesto](https://docs.astro.build/en/reference/api-reference/#endpoint-context) contiene proprietà rilevanti che esamineremo a breve.
+- Come mostrato sopra, una funzione di rotta API può restituire una risposta con un `body`. La forma completa della risposta è mostrata di seguito:
 
   ```js
   {
@@ -922,7 +922,7 @@ export const get: APIRoute = (ctx) => {
   }
   ```
 
-  We may also return a standard response via the Response object as shown below:
+  Possiamo anche restituire una risposta standard tramite l'oggetto Response come mostrato di seguito:
 
   ```js
   import type { APIRoute } from "astro";
@@ -930,7 +930,7 @@ export const get: APIRoute = (ctx) => {
   export const get: APIRoute = (ctx) => {
     return new Response(
       JSON.stringify({
-        message: "Hello world",
+        message: "Ciao mondo",
       }),
       {
         status: 200,
@@ -939,31 +939,31 @@ export const get: APIRoute = (ctx) => {
   };
   ```
 
-### Request details
+### Dettagli della richiesta
 
-Accessing details of the request object is a breeze with API routes. For example, we may access the request object on the context object to check its headers, as shown below:
+Accedere ai dettagli dell'oggetto richiesta è un gioco da ragazzi con le rotte API. Ad esempio, possiamo accedere all'oggetto richiesta sull'oggetto contesto per controllare le sue intestazioni, come mostrato di seguito:
 
 ```js
 import type { APIRoute } from "astro";
 
 export const get: APIRoute = (ctx) => {
-  // check for an Authorization header on the request
+  // controlla un'intestazione Authorization sulla richiesta
   const auth = ctx.request.headers.get("Authorization");
 
-  // The user is unauthorised to get this resource
+  // L'utente non è autorizzato a ottenere questa risorsa
   if (!auth) {
-    return new Response(JSON.stringify({ message: "Unauthorized" }), {
+    return new Response(JSON.stringify({ message: "Non autorizzato" }), {
       status: 401,
     });
   }
 
-  return new Response(JSON.stringify({ message: "Hello world" }), {
+  return new Response(JSON.stringify({ message: "Ciao mondo" }), {
     status: 200,
   });
 };
 ```
 
-We could also destructure properties of the context object, e.g., the request object, as shown below:
+Potremmo anche destrutturare le proprietà dell'oggetto contesto, ad esempio, l'oggetto richiesta, come mostrato di seguito:
 
 ```js
 export const get: APIRoute = ({ request }) => {
@@ -971,7 +971,7 @@ export const get: APIRoute = ({ request }) => {
 };
 ```
 
-While getting the `request` object is great, consider the complete list of properties available on the endpoint context object:
+Mentre ottenere l'oggetto `request` è fantastico, considera l'elenco completo delle proprietà disponibili sull'oggetto contesto dell'endpoint:
 
 ```js
 export const get: APIRoute = ({
@@ -984,42 +984,42 @@ export const get: APIRoute = ({
   redirect,
   clientAddress,
 }) => {
-  return new Response(JSON.stringify({ message: "Hello world" }), {
+  return new Response(JSON.stringify({ message: "Ciao mondo" }), {
     status: 200,
   });
 };
 ```
 
-Some of these should be familiar from discussing the request and response objects on the `Astro` global; however, here’s a quick breakdown:
+Alcuni di questi dovrebbero essere familiari dalla discussione sugli oggetti richiesta e risposta sul globale `Astro`; tuttavia, ecco una rapida panoramica:
 
 <br />
 
-| Property      | What?                                                                                                      |
-| ------------- | ---------------------------------------------------------------------------------------------------------- |
-| url           | A standard [URL](https://developer.mozilla.org/en-US/docs/Web/API/URL) interface.                          |
-| site          | The site property from the astro configuration file.                                                       |
-| params        | An object containing values of the dynamic path segments matched by the request.                           |
-| request       | A standard [Request](https://developer.mozilla.org/en-US/docs/Web/API/Request) interface of the Fetch API. |
-| cookies       | Similar to Astro.cookies. It contains utilities for reading and manipulating cookies.                      |
-| generator     | Indicates the version of Astro our project is running.                                                     |
-| redirect      | Similar to Astro.redirect.                                                                                 |
-| clientAddress | Specifies the IP address of the request. Similar to Astro.clientAddress                                    |
+| Proprietà     | Cosa?                                                                                                       |
+| ------------- | ----------------------------------------------------------------------------------------------------------- |
+| url           | Un'interfaccia standard [URL](https://developer.mozilla.org/en-US/docs/Web/API/URL).                        |
+| site          | La proprietà site dalla configurazione di astro.                                                            |
+| params        | Un oggetto contenente i valori dei segmenti di percorso dinamici abbinati dalla richiesta.                  |
+| request       | Un'interfaccia standard [Request](https://developer.mozilla.org/en-US/docs/Web/API/Request) dell'API Fetch. |
+| cookies       | Simile a Astro.cookies. Contiene utilità per leggere e manipolare i cookie.                                 |
+| generator     | Indica la versione di Astro che il nostro progetto sta eseguendo.                                           |
+| redirect      | Simile a Astro.redirect.                                                                                    |
+| clientAddress | Specifica l'indirizzo IP della richiesta. Simile a Astro.clientAddress                                      |
 
-The alien properties here are `generator`, `url` and `params`.
+Le proprietà aliene qui sono `generator`, `url` e `params`.
 
-`generator` is easy to reason about, while `url` represents a [URL](https://developer.mozilla.org/en-US/docs/Web/API/URL) object constructed from `request.url` i.e., identical to `new URL(request.url)`. It’s worth mentioning that a similar object may be accessed on the `Astro` global via `Astro.url`. This could come in handy in static pages.
+`generator` è facile da ragionare, mentre `url` rappresenta un oggetto [URL](https://developer.mozilla.org/en-US/docs/Web/API/URL) costruito da `request.url` cioè identico a `new URL(request.url)`. Vale la pena menzionare che un oggetto simile può essere accesso sul globale `Astro` tramite `Astro.url`. Questo potrebbe tornare utile nelle pagine statiche.
 
-What about `params`? Well, that requires a separate section when we discuss dynamic routes.
+Che dire di `params`? Bene, questo richiede una sezione separata quando discutiamo delle rotte dinamiche.
 
-### Dynamic API routes
+### Rotte API dinamiche
 
-The dynamic route fabric on pages works the same magic on API endpoints.
+Il tessuto delle rotte dinamiche sulle pagine funziona la stessa magia sugli endpoint API.
 
-For example, our API endpoint is in the `pages/products/api` file. What if we wanted client requests to be made in the format: `GET /api/products/${id}`?
+Ad esempio, il nostro endpoint API è nel file `pages/products/api`. Cosa succederebbe se volessimo che le richieste del client fossero fatte nel formato: `GET /api/products/${id}`?
 
-Did you notice the variable `id`?
+Hai notato la variabile `id`?
 
-In this case, we may leverage dynamic routes as shown below:
+In questo caso, possiamo sfruttare le rotte dinamiche come mostrato di seguito:
 
 ```js
 // 📂 pages/api/products/[id]
@@ -1027,7 +1027,7 @@ In this case, we may leverage dynamic routes as shown below:
 import type { APIRoute } from "astro";
 
 export const get: APIRoute = async (ctx) => {
-  // Get the product ID
+  // Ottieni l'ID del prodotto
   const productId = ctx.params.id;
 
   try {
@@ -1037,7 +1037,7 @@ export const get: APIRoute = async (ctx) => {
     return new Response(
       JSON.stringify({
         ...data,
-        // Add the ID in the response body
+        // Aggiungi l'ID nel corpo della risposta
         id: productId,
       }),
       {
@@ -1047,7 +1047,7 @@ export const get: APIRoute = async (ctx) => {
   } catch (error) {
     return new Response(
       JSON.stringify({
-        message: "An error occurred.",
+        message: "Si è verificato un errore.",
       }),
       {
         status: 500,
@@ -1057,40 +1057,40 @@ export const get: APIRoute = async (ctx) => {
 };
 ```
 
-I might have sprung a surprise on you in the code block above! However, the main difference here is we’re reaching out to some external API (think fetching data from a database) and sending the response back to the client.
+Potrei averti sorpreso nel blocco di codice sopra! Tuttavia, la principale differenza qui è che stiamo raggiungendo un'API esterna (pensa al recupero dei dati da un database) e inviando la risposta al client.
 
-Another critical point is to notice how the specific id is retrieved from `ctx.params.id`, where `ctx` represents the context object.
+Un altro punto critico è notare come l'ID specifico venga recuperato da `ctx.params.id`, dove `ctx` rappresenta l'oggetto contesto.
 
-If we make a GET request to `api/products/astro-book-001`, we should have some data returned to the client.
+Se facciamo una richiesta GET a `api/products/astro-book-001`, dovremmo avere alcuni dati restituiti al client.
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-25%20at%2008.57.00@2x.png" width="70%" alt="Testing the product API on hopscotch.io" align="center">
-    <figcaption><em>Setting a custom header on the server response.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-25%20at%2008.57.00@2x.png" width="70%" alt="Testare l'API del prodotto su hopscotch.io" align="center">
+    <figcaption><em>Impostare un'intestazione personalizzata sulla risposta del server.</em></figcaption>
     <br><br><br>
 </figure>
 
-Note how whatever “id” is passed in the request path is rightly retrieved, e.g., `astro-book-001`.
+Nota come qualsiasi "id" venga passato nel percorso della richiesta venga recuperato correttamente, ad esempio, `astro-book-001`.
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-25%20at%2008.49.31@2x.png" width="70%" alt="The product ID returned in the JSON response." align="center">
-    <figcaption><em>The product ID returned in the JSON response.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-25%20at%2008.49.31@2x.png" width="70%" alt="L'ID del prodotto restituito nella risposta JSON." align="center">
+    <figcaption><em>L'ID del prodotto restituito nella risposta JSON.</em></figcaption>
     <br><br><br>
 </figure>
 
-To re-iterate, we can get the path segments in the dynamic route pattern via `context.params` and voila! We have our use case resolved.
+Per ribadire, possiamo ottenere i segmenti di percorso nel pattern della rotta dinamica tramite `context.params` e voilà! Abbiamo risolto il nostro caso d'uso.
 
-Passing query parameters to `GET` requests is not unheard of in the real world. Heck, it’s quite an everyday use case!
+Passare parametri di query alle richieste `GET` non è raro nel mondo reale. Accidenti, è un caso d'uso abbastanza comune!
 
-Assuming the following client request `GET api/products/astro-book-001?version=2&publishedDate=2023-06-12`, how would we handle this?
+Supponendo la seguente richiesta del client `GET api/products/astro-book-001?version=2&publishedDate=2023-06-12`, come gestiremmo questo?
 
-It’s important to note that `version` and `publishedDate` will not be present in `context.params`. However, we can grab these from the `URL` object as shown below:
+È importante notare che `version` e `publishedDate` non saranno presenti in `context.params`. Tuttavia, possiamo ottenere questi parametri dall'oggetto `URL` come mostrato di seguito:
 
 ```js
 // 📂 pages/api/products/[id]
 export const get: APIRoute = async (ctx) => {
   const productId = ctx.params.id;
 
-  // retrieve relevant search parameters, aka URL query parameters
+  // recupera i parametri di ricerca rilevanti, alias parametri di query URL
   const searchParams = ctx.url.searchParams;
   const version = searchParams.get("version");
   const publishedDate = searchParams.get("publishedDate");
@@ -1099,8 +1099,8 @@ export const get: APIRoute = async (ctx) => {
     const response = await fetch("https://fakestoreapi.com/products/1");
     const data = await response.json();
 
-    // Return a new response with the retrieved
-    // "version" and "publishedDate"
+    // Restituisci una nuova risposta con i parametri
+    // "version" e "publishedDate" recuperati
     return new Response(
       JSON.stringify({
         ...data,
@@ -1115,7 +1115,7 @@ export const get: APIRoute = async (ctx) => {
   } catch (error) {
     return new Response(
       JSON.stringify({
-        message: "An error occurred",
+        message: "Si è verificato un errore",
       }),
       {
         status: 500,
@@ -1125,51 +1125,51 @@ export const get: APIRoute = async (ctx) => {
 };
 ```
 
-The crux of the solution is the following:
+Il fulcro della soluzione è il seguente:
 
 ```js
-// retrieve relevant search parameters, aka URL query parameters
+// recupera i parametri di ricerca rilevanti, alias parametri di query URL
 const searchParams = ctx.url.searchParams;
 const version = searchParams.get("version");
 const publishedDate = searchParams.get("publishedDate");
 ```
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-25%20at%2009.13.04@2x.png" width="70%" alt="Retrieving query parameters in a server endpoint." align="center">
-    <figcaption><em>Retrieving query parameters in a server endpoint.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-25%20at%2009.13.04@2x.png" width="70%" alt="Recupero dei parametri di query in un endpoint del server." align="center">
+    <figcaption><em>Recupero dei parametri di query in un endpoint del server.</em></figcaption>
     <br><br><br>
 </figure>
 
-### Dedicated api directory
+### Directory API dedicata
 
-At the time of writing, API routes must live in the `pages` directory with appropriate file endings, e.g., `.ts` or `.js`.
+Al momento della scrittura, le rotte API devono risiedere nella directory `pages` con le appropriate estensioni di file, ad esempio, `.ts` o `.js`.
 
-For example, you can have `pages/anyFileName.js` act as a server endpoint.
+Ad esempio, puoi avere `pages/anyFileName.js` che funge da endpoint del server.
 
-However, I find it easier (and better) to have my server API routes in a dedicated `pages/api` directory instead of mixing these in other page routes.
+Tuttavia, trovo più facile (e meglio) avere le mie rotte API del server in una directory `pages/api` dedicata invece di mescolarle in altre rotte di pagina.
 
-One advantage to this is potentially making it easier to redirect a subdomain to a single path for all API routes, e.g., redirect `api.my-website.com/...` to `my-website.com/api/...`.
+Un vantaggio di questo è potenzialmente rendere più facile reindirizzare un sottodominio a un singolo percorso per tutte le rotte API, ad esempio, reindirizzare `api.my-website.com/...` a `my-website.com/api/...`.
 
-On the flip side, an arguable downside is we break the collocation of other routes, e.g., standard pages such as `pages/products/...` will have their associated API route in `api/products/...`. This is a downside and a trade-off I happily make in production applications.
+D'altra parte, uno svantaggio discutibile è che rompiamo la collocazione di altre rotte, ad esempio, le pagine standard come `pages/products/...` avranno la loro rotta API associata in `api/products/...`. Questo è uno svantaggio e un compromesso che accetto felicemente nelle applicazioni di produzione.
 
-### Supporting other HTTP methods
+### Supporto per altri metodi HTTP
 
-All our examples so far have used the `get` method within our API routes. However, Astro does support all the other HTTP methods, such as `post` or `delete`.
+Tutti i nostri esempi finora hanno utilizzato il metodo `get` all'interno delle nostre rotte API. Tuttavia, Astro supporta tutti gli altri metodi HTTP, come `post` o `delete`.
 
-Consider the following example that extends our `api/products/${id}` endpoint to include more methods:
+Considera il seguente esempio che estende il nostro endpoint `api/products/${id}` per includere più metodi:
 
 ```js
 import type { APIRoute } from "astro";
 
-// Handle client GET requests
+// Gestisci le richieste GET del client
 export const get: APIRoute = async (ctx) => {
   const productId = ctx.params.id;
   try {
-    // fetch remote resource
+    // recupera la risorsa remota
     const response = await fetch("https://fakestoreapi.com/products/1");
     const data = await response.json();
 
-    // return data, and the id param
+    // restituisci i dati e l'id param
     return new Response(
       JSON.stringify({
         ...data,
@@ -1182,7 +1182,7 @@ export const get: APIRoute = async (ctx) => {
   } catch (error) {
     return new Response(
       JSON.stringify({
-        message: "An error occurred",
+        message: "Si è verificato un errore",
       }),
       {
         status: 500,
@@ -1192,8 +1192,8 @@ export const get: APIRoute = async (ctx) => {
 };
 
 /**
- * Handle "DELETE" requests
- * "delete" is a reserved word in Javascript. Hence, the function name "del"
+ * Gestisci le richieste "DELETE"
+ * "delete" è una parola riservata in Javascript. Quindi, il nome della funzione "del"
  */
 export const del: APIRoute = async (ctx) => {
   const productId = ctx.params.id;
@@ -1206,7 +1206,7 @@ export const del: APIRoute = async (ctx) => {
     return new Response(
       JSON.stringify({
         id: productId,
-        message: "deleted",
+        message: "eliminato",
         title: data.title,
       }),
       {
@@ -1216,7 +1216,7 @@ export const del: APIRoute = async (ctx) => {
   } catch (error) {
     return new Response(
       JSON.stringify({
-        message: "An error occurred",
+        message: "Si è verificato un errore",
       }),
       {
         status: 500,
@@ -1226,124 +1226,124 @@ export const del: APIRoute = async (ctx) => {
 };
 
 /**
- * Handle "POST" requests
+ * Gestisci le richieste "POST"
  */
 export const post: APIRoute = async (ctx) => {
-  // Get the POST body data
+  // Ottieni i dati del corpo POST
   const data = await ctx.request.json();
 
   return new Response(
     JSON.stringify({
-      message: "Created",
+      message: "Creato",
       data,
     })
   );
 };
 ```
 
-Go ahead and give these a try!
+Vai avanti e prova questi!
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-25%20at%2008.53.33@2x.png" width="70%" alt="Making a POST request to our server endpoint." align="center">
-    <figcaption><em>Making a POST request to our server endpoint.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-25%20at%2008.53.33@2x.png" width="70%" alt="Effettuare una richiesta POST al nostro endpoint del server." align="center">
+    <figcaption><em>Effettuare una richiesta POST al nostro endpoint del server.</em></figcaption>
     <br><br><br>
 </figure>
 
-As a fallback to handle other HTTP methods, we can provide an `all` function to match methods that don’t have a corresponding exported function. Consider the example below:
+Come fallback per gestire altri metodi HTTP, possiamo fornire una funzione `all` per abbinare i metodi che non hanno una funzione esportata corrispondente. Considera l'esempio di seguito:
 
 ```js
 ...
 export const all: APIRoute = async (ctx) => {
-  // Get the request method
+  // Ottieni il metodo della richiesta
   const method = ctx.request.method;
 
-  // Return a response
+  // Restituisci una risposta
   return new Response(
     JSON.stringify({
       method,
-      message: "Unsupported HTTP method",
+      message: "Metodo HTTP non supportato",
     }),
     {
-      status: 501, // unsupported
+      status: 501, // non supportato
     }
   );
 };
 ```
 
-This will match unhandled methods in our implementation, such as `PATCH` requests.
+Questo abbinerà i metodi non gestiti nella nostra implementazione, come le richieste `PATCH`.
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-25%20at%2008.56.25@2x.png" width="70%" alt="Handling unsupported methods in a server endpoint." align="center">
-    <figcaption><em>Handling unsupported methods in a server endpoint.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-25%20at%2008.56.25@2x.png" width="70%" alt="Gestire i metodi non supportati in un endpoint del server." align="center">
+    <figcaption><em>Gestire i metodi non supportati in un endpoint del server.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Streams, oh streams
+## Stream, oh stream
 
-I’ve chosen a playful title for this section as it involves a relatively lesser-known feature of Astro: server streaming.
+Ho scelto un titolo giocoso per questa sezione poiché coinvolge una funzionalità relativamente meno conosciuta di Astro: lo streaming del server.
 
-### What is server streaming?
+### Cos'è lo streaming del server?
 
-Generally speaking, SSR refers to generating HTML on the server and sending that to a browser in response to a request.
+In generale, l'SSR si riferisce alla generazione di HTML sul server e all'invio di questo a un browser in risposta a una richiesta.
 
-In theory, we may break this off into distinct steps:
+In teoria, possiamo suddividere questo in passaggi distinti:
 
-- Browser requests a page
-- The server renders the page (and every associated data)
-- The server returns the **fully formed page** to the browser
-- The browser renders the page
+- Il browser richiede una pagina
+- Il server renderizza la pagina (e tutti i dati associati)
+- Il server restituisce la **pagina completamente formata** al browser
+- Il browser renderizza la pagina
 
 <figure>
-    <img src="images/ch6/send_full_page.png" width="70%" alt="Server sending a fully formed page to the client." align="center">
-    <figcaption><em>Server sending a fully formed page to the client.</em></figcaption>
+    <img src="images/ch6/send_full_page.png" width="70%" alt="Il server invia una pagina completamente formata al client." align="center">
+    <figcaption><em>Il server invia una pagina completamente formata al client.</em></figcaption>
     <br><br><br>
 </figure>
 
-What’s important here is to note that the server generates the page’s full HTML, and only then does it send the HTML to the browser.
+Ciò che è importante notare qui è che il server genera l'intero HTML della pagina e solo allora invia l'HTML al browser.
 
-Now, consider a different approach.
+Ora, considera un approccio diverso.
 
-In most cases, certain parts of the HTML page are static and could be sent from the server immediately, i.e., without relying on fetching all the relevant data.
+Nella maggior parte dei casi, alcune parti della pagina HTML sono statiche e potrebbero essere inviate dal server immediatamente, cioè senza fare affidamento sul recupero di tutti i dati rilevanti.
 
-What if the server could transmit the `HTML` to the browser as it creates the page server side?
+Cosa succederebbe se il server potesse trasmettere l'`HTML` al browser mentre crea la pagina lato server?
 
 <figure>
-    <img src="images/ch6/server_send_chunks.png" width="70%" alt="The server sends partial chunks to the browser." align="center">
-    <figcaption><em>The server sends partial chunks to the browser.</em></figcaption>
+    <img src="images/ch6/server_send_chunks.png" width="70%" alt="Il server invia blocchi parziali al browser." align="center">
+    <figcaption><em>Il server invia blocchi parziali al browser.</em></figcaption>
     <br><br><br>
 </figure>
 
-This is the crux of streaming: stream HTML to a browser as the server generates the HTML.
+Questo è il fulcro dello streaming: trasmettere HTML a un browser mentre il server genera l'HTML.
 
-### Why should we bother?
+### Perché dovremmo preoccuparci?
 
-In theory, browsers can render partial HTML[^1] and support receiving and rendering HTML data in chunks. Users can view and interact with a page as it streams rather than waiting for the full page to be sent as one big chunk.
+In teoria, i browser possono renderizzare HTML parziale[^1] e supportare la ricezione e la renderizzazione dei dati HTML in blocchi. Gli utenti possono visualizzare e interagire con una pagina mentre viene trasmessa piuttosto che aspettare che l'intera pagina venga inviata come un unico grande blocco.
 
-Different applications will need various workarounds. However, streaming improves server overhead. The server doesn’t need as much memory to buffer entire pages. It’ll incrementally send page data to the browser releasing memory to handle more requests and consequently save overhead costs. This is a great argument to convince your boss that streaming is good for the company’s wallets (except your company plays the silly game of _burning as much cash as possible_).
+Diverse applicazioni avranno bisogno di vari workaround. Tuttavia, lo streaming migliora il sovraccarico del server. Il server non ha bisogno di tanta memoria per bufferizzare intere pagine. Invierà incrementi di dati della pagina al browser rilasciando memoria per gestire più richieste e di conseguenza risparmiare sui costi di sovraccarico. Questo è un ottimo argomento per convincere il tuo capo che lo streaming è buono per i portafogli dell'azienda (a meno che la tua azienda non giochi al gioco sciocco di _bruciare quanti più soldi possibile_).
 
-### Streaming is easy yet difficult
+### Lo streaming è facile ma difficile
 
-I’ve sung praises of streaming. It is conceptually easy to reason about. However, in practice is not unlikely to experience some difficult use cases.
+Ho cantato le lodi dello streaming. È concettualmente facile da ragionare. Tuttavia, nella pratica non è improbabile sperimentare alcuni casi d'uso difficili.
 
-A great example is considering the `<title>` of a page that goes in our HTML’s `<head>`. Typically, the `<head>` is one of the first elements we stream to the browser. However, some elements within the `<head>` could very well be dynamic, e.g., we may have a `<title>` in the form `<title>{product name} fetched from the server<title>`.
+Un ottimo esempio è considerare il `<title>` di una pagina che va nel nostro `<head>` HTML. Tipicamente, il `<head>` è uno dei primi elementi che trasmettiamo al browser. Tuttavia, alcuni elementi all'interno del `<head>` potrebbero essere dinamici, ad esempio, potremmo avere un `<title>` nella forma `<title>{nome del prodotto} recuperato dal server<title>`.
 
-What’s likely to happen is we stream a stale `<title>` before we eventually get the product name from the database (assuming the database is the external source of data here).
+Ciò che è probabile che accada è che trasmettiamo un `<title>` obsoleto prima di ottenere il nome del prodotto dal database (supponendo che il database sia la fonte esterna di dati qui).
 
-This out-of-order streaming represents some of the most common issues we may face in practice. In this example, we may provide a generic `<title>` placeholder and continue streaming.
+Questo streaming fuori ordine rappresenta alcuni dei problemi più comuni che potremmo affrontare nella pratica. In questo esempio, possiamo fornire un segnaposto `<title>` generico e continuare a trasmettere.
 
-Once the data becomes available server-side, we may stream a tiny `<script>` that updates the page title to the desired value.
+Una volta che i dati diventano disponibili lato server, possiamo trasmettere un piccolo `<script>` che aggiorna il titolo della pagina al valore desiderato.
 
-Okay, that’s enough backstory! Next, let’s dig into streaming in Astro!
+Ok, questo è abbastanza retroscena! Successivamente, esploriamo lo streaming in Astro!
 
-### Server streaming in Astro
+### Streaming del server in Astro
 
-Now that you’re convinced (not confused) about the importance of server streaming let’s explore how streaming in Astro works.
+Ora che sei convinto (non confuso) dell'importanza dello streaming del server, esploriamo come funziona lo streaming in Astro.
 
-Perhaps the most important thing to know is that Astro supports streaming by default. Yes, you heard that right. Browsers also natively support HTML streaming.
+Forse la cosa più importante da sapere è che Astro supporta lo streaming per impostazione predefinita. Sì, hai sentito bene. I browser supportano anche nativamente lo streaming HTML.
 
-Essentially, within the Astro template, Astro will stream out HTML that occurs before hitting an async boundary.
+Essenzialmente, all'interno del template Astro, Astro trasmetterà l'HTML che si verifica prima di raggiungere un confine asincrono.
 
-For example, consider the basic page with a `<LoadPets/>` component responsible for fetching and rendering some pet data from a database.
+Ad esempio, considera la pagina di base con un componente `<LoadPets/>` responsabile del recupero e della renderizzazione di alcuni dati sugli animali domestici da un database.
 
 ```js
 ---
@@ -1355,18 +1355,18 @@ import LoadPets from '../components/LoadPets.astro'
    <title> Petsssss! </title>
  </head>
  <body>
-   <h1>This is a pet site</h1>
-   <p> Consider how pets are awesome ... </p>
+   <h1>Questo è un sito sugli animali domestici</h1>
+   <p> Considera quanto sono fantastici gli animali domestici ... </p>
    <LoadPets />
  </body>
 </html>
 ```
 
-In this contrived example, Astro will stream out the `<head>`, `<h1>` and `<p>` sections to the browser before stopping to fetch the data in `<LoadPets />` and then stream its result to the browser when ready.
+In questo esempio artificiale, Astro trasmetterà le sezioni `<head>`, `<h1>` e `<p>` al browser prima di fermarsi per recuperare i dati in `<LoadPets />` e quindi trasmettere il suo risultato al browser quando pronto.
 
-Let’s explore a visual example.
+Esploriamo un esempio visivo.
 
-Update the `ssr` project to have a new `streaming.astro` page with the following content:
+Aggiorna il progetto `ssr` per avere una nuova pagina `streaming.astro` con il seguente contenuto:
 
 ```js
 ---
@@ -1388,9 +1388,9 @@ import Block from "../components/Block.astro";
 
 ```
 
-The `<Block/>` component receives a `text` and a `delay` prop. `delay` represents how long to wait before rendering its template, i.e., simulating some network request call.
+Il componente `<Block/>` riceve un `text` e un `delay` prop. `delay` rappresenta quanto tempo aspettare prima di renderizzare il suo template, cioè simulando una chiamata di richiesta di rete.
 
-Here’s the `<Block/>` component:
+Ecco il componente `<Block/>`:
 
 ```js
 {/** 📂 src/components/Block.astro **/}
@@ -1421,7 +1421,7 @@ await sleep(delay);
 </style>
 ```
 
-Where `sleep` is a utility as follows:
+Dove `sleep` è un'utilità come segue:
 
 ```js
 // 📂 src/sleep.ts
@@ -1429,17 +1429,17 @@ export const sleep = (delay: number) =>
   new Promise((r) => setTimeout(r, delay));
 ```
 
-Now, go to the Chrome browser and visit the `/streaming` route to view the wonders of streaming.
+Ora, vai al browser Chrome e visita la rotta `/streaming` per vedere le meraviglie dello streaming.
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-04-26%20at%2011.47.56.png" width="70%" alt="Initial block streamed while awaiting Block #2." align="center">
-    <figcaption><em>Initial block streamed while awaiting Block #2.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-04-26%20at%2011.47.56.png" width="70%" alt="Blocco iniziale trasmesso mentre si attende il Blocco #2." align="center">
+    <figcaption><em>Blocco iniziale trasmesso mentre si attende il Blocco #2.</em></figcaption>
     <br><br><br>
 </figure>
 
-Each block of content comes in one at a time!
+Ogni blocco di contenuto arriva uno alla volta!
 
-It’s important to note that we don’t have to abstract the async bits into components. Streaming equally works with standard promises within the Astro template:
+È importante notare che non dobbiamo astrarre i bit asincroni nei componenti. Lo streaming funziona ugualmente con le promesse standard all'interno del template Astro:
 
 ```js
 ---
@@ -1466,27 +1466,27 @@ const block5Promise = async () => {
 </html>
 ```
 
-An important fact to note here is that Astro initiates the async fetches in parallel when sibling async components are in the component tree.
+Un fatto importante da notare qui è che Astro avvia i recuperi asincroni in parallelo quando i componenti asincroni fratelli sono nell'albero dei componenti.
 
-So in our example, `Block #1` through `Block #5` start fetching data in parallel and don’t block one another.
+Quindi nel nostro esempio, `Block #1` fino a `Block #5` iniziano a recuperare i dati in parallelo e non si bloccano a vicenda.
 
-When `Block #4` is rendered, `block5Promise` is already fetched as it takes one second compared to `Block #4`’s four seconds. Hence, the result of `block5` is streamed alongside `Block #4`.
+Quando `Block #4` viene renderizzato, `block5Promise` è già recuperato poiché impiega un secondo rispetto ai quattro secondi di `Block #4`. Quindi, il risultato di `block5` viene trasmesso insieme a `Block #4`.
 
-This can be difficult to grasp via text descriptions.
+Questo può essere difficile da comprendere tramite descrizioni testuali.
 
 <figure>
-    <img src="images/ch6/CleanShot%202023-05-25%20at%2013.44.47@2x.png" width="70%" alt="Describing the parallelized rendering of each block." align="center">
-    <figcaption><em>Describing the parallelized rendering of each block.</em></figcaption>
+    <img src="images/ch6/CleanShot%202023-05-25%20at%2013.44.47@2x.png" width="70%" alt="Descrivere il rendering parallelizzato di ogni blocco." align="center">
+    <figcaption><em>Descrivere il rendering parallelizzato di ogni blocco.</em></figcaption>
     <br><br><br>
 </figure>
 
-Give this a look in your Chrome browser.
+Dai un'occhiata a questo nel tuo browser Chrome.
 
-### Taking advantage of streaming
+### Sfruttare lo streaming
 
-Since Astro supports streaming by default, understanding and applying it is the first step to taking advantage of streaming.
+Poiché Astro supporta lo streaming per impostazione predefinita, comprendere e applicarlo è il primo passo per sfruttare lo streaming.
 
-Consider the following example:
+Considera il seguente esempio:
 
 ```js
 ---
@@ -1511,17 +1511,17 @@ const otherData = await getSomeOtherData();
     <title>Product</title>
   </head>
   <body>
-    <h2>A name</h2>
+    <h2>Un nome</h2>
     <p>{data}</p>
-    <h2>A fact</h2>
+    <h2>Un fatto</h2>
     <p>{otherData}</p>
   </body>
 </html>
 ```
 
-In the example above, we presumably need to fetch two resources, `data` and `otherData`. However, our solution blocks streaming. We wait for `await getSomeData()` and `await getSomeOtherData()` before sending the full page to the browser.
+Nell'esempio sopra, presumibilmente dobbiamo recuperare due risorse, `data` e `otherData`. Tuttavia, la nostra soluzione blocca lo streaming. Aspettiamo `await getSomeData()` e `await getSomeOtherData()` prima di inviare l'intera pagina al browser.
 
-If we wanted to take advantage of server streaming, we could either render the promises directly within the markup:
+Se volessimo sfruttare lo streaming del server, potremmo renderizzare direttamente le promesse all'interno del markup:
 
 ```js
 ---
@@ -1543,15 +1543,15 @@ const getSomeOtherData = async () => {
     <title>Product</title>
   </head>
   <body>
-    <h2>A name</h2>
+    <h2>Un nome</h2>
     <p>{getSomeData}</p>
-    <h2>A fact</h2>
+    <h2>Un fatto</h2>
     <p>{getSomeOtherData}</p>
   </body>
 </html>
 ```
 
-Or extract the data fetching to child components:
+Oppure estrarre il recupero dei dati nei componenti figli:
 
 ```js
 ---
@@ -1564,20 +1564,20 @@ import OtherData from '../components/OtherData.astro'
     <title>Product</title>
   </head>
   <body>
-    <h2>A name</h2>
-    <!-- Handle fetch of data in <Data /> -->
+    <h2>Un nome</h2>
+    <!-- Gestisci il recupero dei dati in <Data /> -->
     <Data />
-    <h2>A fact</h2>
-    <!-- Handle other data fetch in <OtherData /> -->
+    <h2>Un fatto</h2>
+    <!-- Gestisci il recupero degli altri dati in <OtherData /> -->
     <OtherData />
   </body>
 </html>
 ```
 
-Excellent!
+Eccellente!
 
-## Conclusion
+## Conclusione
 
-Server-side rendering is powerful and opens up many opportunities in our application. However, with much power comes responsibility. So, before considering making every page in your application server-rendered, consider the PROs and CONs (e.g., as discussed in Chapter 3). Then, make the right decision for your application — that’s where true responsibility lies. And do not forget to leverage hybrid rendering where possible.
+Il rendering lato server è potente e apre molte opportunità nella nostra applicazione. Tuttavia, con grande potere viene grande responsabilità. Quindi, prima di considerare di rendere ogni pagina della tua applicazione renderizzata lato server, considera i PRO e i CONTRO (ad esempio, come discusso nel Capitolo 3). Quindi, prendi la decisione giusta per la tua applicazione — è lì che risiede la vera responsabilità. E non dimenticare di sfruttare il rendering ibrido dove possibile.
 
 [^1]: [https://en.wikipedia.org/wiki/Incremental_rendering](https://en.wikipedia.org/wiki/Incremental_rendering)
