@@ -1,14 +1,14 @@
-# 🚀 Understanding Astro
+# 🚀 Capire Astro
 
-By [Ohans Emmanuel](https://www.ohansemmanuel.com/)
+Di [Ohans Emmanuel](https://www.ohansemmanuel.com/)
 
 <br />
 
-## Chapter 3: Build Your Own Component Island
+## Capitolo 3: Costruisci la tua Component Island
 
-> “What I cannot create, I do not understand” — Richard Feynman
+> “Quello che non posso creare, non lo capisco” — Richard Feynman
 
-Astro’s fast narrative relies on component islands, which allow using other framework components like React, Vue, or Svelte in our Astro applications. This chapter will guide us in creating our own component island from the ground up.
+La narrativa veloce di Astro si basa sulle component islands, che permettono di utilizzare componenti di altri framework come React, Vue o Svelte nelle nostre applicazioni Astro. Questo capitolo ci guiderà nella creazione della nostra component island da zero.
 
 <br /> 
 <br />
@@ -23,298 +23,298 @@ Astro’s fast narrative relies on component islands, which allow using other fr
 <br /> 
 <br />
 
-## What you’ll learn
+## Cosa imparerai
 
-- An overview of different web application rendering techniques.
-- Build your own component islands implementation from scratch.
-- Comprehend the island architecture.
-
----
-
-## A brief history of how we got here
-
-To ensure the coming technical implementation is built on a solid understanding, let’s peep into the past and explore the several application rendering techniques we may employ on a frontend application.
-
-It is essential to note that this isn’t an exhaustive guide to front-end application rendering. However, we’ll learn enough to understand and appreciate the component islands architecture.
-
-### Where it all begins
-
-In simple terms, there are two main actors in serving an application to a user:
-
-1. The user client, e.g., a web browser
-2. The application server
-
-To display a website, a user requests a resource from an application server.
-
-<figure>
-    <img src="images/ch3/a.png" width="70%" alt="The web browser requesting article.html from an application server." align="center">
-    <figcaption><em>The web browser requesting article.html from an application server.</em></figcaption>
-    <br><br><br>
-</figure>
-
-With these two actors at play, a significant architectural decision you’ll make when building any decent frontend application is whether to render an application on the client or server[^1].
-
-Let’s briefly explore both options.
+- Una panoramica delle diverse tecniche di rendering delle applicazioni web.
+- Costruire la tua implementazione di component islands da zero.
+- Comprendere l'architettura delle islands.
 
 ---
 
-### Client-side rendering (CSR)
+## Una breve storia di come siamo arrivati qui
+
+Per garantire che la prossima implementazione tecnica sia costruita su una solida comprensione, diamo uno sguardo al passato ed esploriamo le diverse tecniche di rendering delle applicazioni che possiamo utilizzare in un'applicazione frontend.
+
+È essenziale notare che questa non è una guida esaustiva al rendering delle applicazioni frontend. Tuttavia, impareremo abbastanza per comprendere e apprezzare l'architettura delle component islands.
+
+### Dove tutto inizia
+
+In termini semplici, ci sono due attori principali nel servire un'applicazione a un utente:
+
+1. Il client utente, ad esempio, un browser web
+2. Il server dell'applicazione
+
+Per visualizzare un sito web, un utente richiede una risorsa da un server dell'applicazione.
 
 <figure>
-    <img src="images/ch3/1.png" width="80%" alt="Choosing client side rendering." align="center">
-    <figcaption><em>Choosing client side rendering.</em></figcaption>
+    <img src="images/ch3/a.png" width="70%" alt="Il browser web richiede article.html da un server dell'applicazione." align="center">
+    <figcaption><em>Il browser web richiede article.html da un server dell'applicazione.</em></figcaption>
     <br><br><br>
 </figure>
 
-By definition, a client-side rendered application renders pages directly in the browser using Javascript. All logic, data-fetching, templating and routing are handled on the client (the user’s browser).
+Con questi due attori in gioco, una decisione architettonica significativa che prenderai quando costruisci qualsiasi applicazione frontend decente è se renderizzare un'applicazione sul client o sul server[^1].
 
-<figure>
-    <img src="images/ch3/a-1.png" width="70%" alt="An overview of a client-side rendered application." align="center">
-    <figcaption><em>An overview of a client-side rendered application.</em></figcaption>
-    <br><br><br>
-</figure>
-
-The past years saw the rise of client-side rendering, particularly among single-page applications. You’ve likely seen this in action if you’ve worked with libraries like React or Vue.
-
-For a practical overview, consider the webpage for a blog article with a like count and a comment section below the initial viewport.
-
-<figure>
-    <img src="images/ch3/a-2.png" width="70%" alt="A blog article with a dynamic sidebar and a comment section below the article." align="center">
-    <figcaption><em>A blog article with a dynamic sidebar and a comment section below the article.</em></figcaption>
-    <br><br><br>
-</figure>
-
-If this application was entirely client-side rendered, the simplified rendering flow would look like this:
-
-1. The user visits your website.
-2. Your static server returns a near-empty `HTML` page to the browser.
-3. The browser fetches the linked script file in the `HTML` page.
-4. The Javascript is loaded and parsed.
-5. The data for the article, number of comments and comments are fetched.
-6. A fully interactive page is shown to the user.
-
-<figure>
-    <img src="images/ch3/a-3.png" width="70%" alt="Visualising the rendering process from a user's perspective." align="center">
-    <figcaption><em>Visualising the rendering process from a user's perspective.</em></figcaption>
-    <br><br><br>
-</figure>
-
-#### The pros of client-side rendering (CSR)
-
-- The user gets back the resource from the server quickly. In our case, a near-empty `HTML` page, but on the bright side, the user receives that quickly! In technical terms, client-side rendering yields a high time to first byte (**TTFB**)[^2]
-- Arguably accessible to reason about. All logic, data-fetching, templating and routing are handled in one place - the client.
-
-#### The cons of client-side rendering
-
-- It potentially takes the user a long time to see anything tangible on our page, i.e., they’re initially met with an empty screen. Even if we change the initial `HTML` page sent to the browser to be an empty application shell, it still potentially takes time for the user to see eventual data, i.e., after the Javascript is parsed and the data fetched from the server.
-
-- As the application grows, the amount of Javascript parsed and executed before displaying data increases. This can impact mobile performance negatively.
-
-- The page's time to interactivity (**TTI**)[^3] suffers, e.g., it takes long before our users can interact with the comments. All Javascript must be parsed, and all associated data must be fetched first.
-
-- Detrimental SEO if not implemented correctly.
+Esploriamo brevemente entrambe le opzioni.
 
 ---
 
-### Server-side rendering
+### Rendering lato client (CSR)
 
 <figure>
-    <img src="images/ch3/choosing-ssr.png" width="70%" alt="Choosing server-side rendering." align="center">
-    <figcaption><em>Choosing server-side rendering.</em></figcaption>
+    <img src="images/ch3/1.png" width="80%" alt="Scegliere il rendering lato client." align="center">
+    <figcaption><em>Scegliere il rendering lato client.</em></figcaption>
     <br><br><br>
 </figure>
 
-Let’s assume we’re unhappy with client-side rendering and decide to do the opposite.
-
-On the opposing end of the rendering pole lies server-side rendering.
-
-In a server-side rendered application, a user navigates to our site, and the server generates the full `HTML` for the page and sends it back to the user.
-
-In our example, here’s what a simplified flow would look like:
-
-1. The user visits our website.
-2. The data for the article, user profile and comments are fetched on the server.
-3. The server renders the `HTML` page with the article, the number of comments and other required assets.
-4. The server sends the client a fully formed `HTML` page.
+Per definizione, un'applicazione renderizzata lato client renderizza le pagine direttamente nel browser utilizzando Javascript. Tutta la logica, il recupero dei dati, il templating e il routing sono gestiti sul client (il browser dell'utente).
 
 <figure>
-    <img src="images/ch3/aa.png" width="70%" alt="Visualising the rendering process from a user's perspective." align="center">
-    <figcaption><em>Visualising the rendering process from a user's perspective.</em></figcaption>
+    <img src="images/ch3/a-1.png" width="70%" alt="Una panoramica di un'applicazione renderizzata lato client." align="center">
+    <figcaption><em>Una panoramica di un'applicazione renderizzata lato client.</em></figcaption>
     <br><br><br>
 </figure>
 
-NB: it is assumed that the server sends a mostly static `HTML` page with minimal Javascript needed for interactivity.
+Gli ultimi anni hanno visto l'ascesa del rendering lato client, in particolare tra le applicazioni a pagina singola. Probabilmente hai visto questo in azione se hai lavorato con librerie come React o Vue.
 
-#### The pros of server-side rendering
+Per una panoramica pratica, considera la pagina web di un articolo di blog con un conteggio dei like e una sezione dei commenti sotto la visualizzazione iniziale.
 
-- As soon as the user browser receives our fully formed `HTML` page, they can almost immediately interact with it, e.g., the rendered comments. There’s no need to wait for more Javascript to be loaded and parsed. In performance lingo, the time to interactivity (**TTI**) equals the first contentful paint (**FCP**).[^4]
-- Great SEO benefits as search engines can index your pages and crawl them just fine.
+<figure>
+    <img src="images/ch3/a-2.png" width="70%" alt="Un articolo di blog con una barra laterale dinamica e una sezione dei commenti sotto l'articolo." align="center">
+    <figcaption><em>Un articolo di blog con una barra laterale dinamica e una sezione dei commenti sotto l'articolo.</em></figcaption>
+    <br><br><br>
+</figure>
 
-#### The cons of server-side rendering
+Se questa applicazione fosse interamente renderizzata lato client, il flusso di rendering semplificato sarebbe il seguente:
 
-- Generating pages on the server takes time. In our case, we must wait for all the relevant data to be fetched on the server. As such, the time to first byte(**TTFB**)[^5] is slow.
-- Resource intensive: the server takes on the burden of rendering content for users and bots. As a result, associated server costs increase as rendering needs to be done on the server.
-- Full page reloads for every requested server resource.
+1. L'utente visita il tuo sito web.
+2. Il tuo server statico restituisce una pagina `HTML` quasi vuota al browser.
+3. Il browser recupera il file di script collegato nella pagina `HTML`.
+4. Il Javascript viene caricato e analizzato.
+5. I dati per l'articolo, il numero di commenti e i commenti vengono recuperati.
+6. Una pagina completamente interattiva viene mostrata all'utente.
+
+<figure>
+    <img src="images/ch3/a-3.png" width="70%" alt="Visualizzare il processo di rendering dal punto di vista dell'utente." align="center">
+    <figcaption><em>Visualizzare il processo di rendering dal punto di vista dell'utente.</em></figcaption>
+    <br><br><br>
+</figure>
+
+#### I pro del rendering lato client (CSR)
+
+- L'utente riceve rapidamente la risorsa dal server. Nel nostro caso, una pagina `HTML` quasi vuota, ma d'altra parte, l'utente la riceve rapidamente! In termini tecnici, il rendering lato client produce un alto tempo al primo byte (**TTFB**)[^2]
+- Arguabilmente accessibile da ragionare. Tutta la logica, il recupero dei dati, il templating e il routing sono gestiti in un unico posto - il client.
+
+#### I contro del rendering lato client
+
+- Potenzialmente richiede molto tempo all'utente per vedere qualcosa di tangibile sulla nostra pagina, cioè inizialmente si trovano di fronte a uno schermo vuoto. Anche se cambiamo la pagina `HTML` iniziale inviata al browser per essere un guscio di applicazione vuoto, richiede comunque tempo per l'utente vedere i dati finali, cioè dopo che il Javascript è stato analizzato e i dati recuperati dal server.
+
+- Man mano che l'applicazione cresce, la quantità di Javascript analizzata ed eseguita prima di visualizzare i dati aumenta. Questo può influire negativamente sulle prestazioni mobili.
+
+- Il tempo di interattività della pagina (**TTI**)[^3] ne risente, ad esempio, richiede molto tempo prima che i nostri utenti possano interagire con i commenti. Tutto il Javascript deve essere analizzato e tutti i dati associati devono essere recuperati prima.
+
+- SEO dannoso se non implementato correttamente.
 
 ---
 
-### Server-side rendering with client-side hydration
-
-We’ve explored rendering on both sides of the application rendering pole. However, what if there was a way to use server and client-side rendering? Some strategy right in the middle of the hypothetic rendering pole?
+### Rendering lato server
 
 <figure>
-    <img src="images/ch3/ssr-with-client-rehydration.png" width="70%" alt="Choosing SSR with client-side hydration." align="center">
-    <figcaption><em>Choosing SSR with client-side hydration.</em></figcaption>
+    <img src="images/ch3/choosing-ssr.png" width="70%" alt="Scegliere il rendering lato server." align="center">
+    <figcaption><em>Scegliere il rendering lato server.</em></figcaption>
     <br><br><br>
 </figure>
 
-If we were building an interactive application and working with a framework like React or Vue, a widely common approach is to render on the server and hydrate on the client.
+Supponiamo di non essere soddisfatti del rendering lato client e decidiamo di fare il contrario.
 
-Hydration, in layperson’s terms, means re-rendering the entire application again on the client to attach event handlers to the DOM and support interactivity.
+All'estremità opposta del polo di rendering si trova il rendering lato server.
 
-In theory, this is supposed to give us the wins of server-side rendering plus the interactivity we get with rich client-side rendered applications.
+In un'applicazione renderizzata lato server, un utente naviga sul nostro sito e il server genera l'intera `HTML` per la pagina e la invia all'utente.
 
-In our example, here’s what a simplified flow would look like:
+Nel nostro esempio, ecco come sarebbe un flusso semplificato:
 
-1. The user visits our website.
-2. The data for the article, user profile and comments are fetched on the server.
-3. The server renders the `HTML` page with the article, the number of comments and other required assets.
-4. The server sends the client a fully formed `HTML` page alongside the Javascript client runtime.
-5. The client then “boots up” Javascript to make the page interactive.
-
-Making an otherwise static page interactive (e.g., attaching event listeners) is called hydration.
+1. L'utente visita il nostro sito web.
+2. I dati per l'articolo, il profilo utente e i commenti vengono recuperati sul server.
+3. Il server renderizza la pagina `HTML` con l'articolo, il numero di commenti e altre risorse necessarie.
+4. Il server invia al client una pagina `HTML` completamente formata.
 
 <figure>
-    <img src="images/ch3/ssr-csr-hydrate-flow.png" width="70%" alt="Visualising the rendering process from a user's perspective." align="center">
-    <figcaption><em>Visualising the rendering process from a user's perspective.</em></figcaption>
+    <img src="images/ch3/aa.png" width="70%" alt="Visualizzare il processo di rendering dal punto di vista dell'utente." align="center">
+    <figcaption><em>Visualizzare il processo di rendering dal punto di vista dell'utente.</em></figcaption>
     <br><br><br>
 </figure>
 
-#### The pros of server-side rendering with client-side hydration
+NB: si presume che il server invii una pagina `HTML` per lo più statica con Javascript minimo necessario per l'interattività.
 
-- Benefits of SSR, e.g., quick FP and FMP
-- Can power highly interactive applications.
-- Supported rendering style in most frontend frameworks such as React and Vue.
+#### I pro del rendering lato server
 
-#### The cons of server-side rendering with client-side hydration
+- Non appena il browser dell'utente riceve la nostra pagina `HTML` completamente formata, possono quasi immediatamente interagire con essa, ad esempio, i commenti renderizzati. Non c'è bisogno di aspettare che altro Javascript venga caricato e analizzato. In termini di prestazioni, il tempo di interattività (**TTI**) è uguale al primo paint contentful (**FCP**).[^4]
+- Grandi benefici SEO poiché i motori di ricerca possono indicizzare le tue pagine e scansionarle senza problemi.
 
-- Slow time to first byte — similar to standard SSR.
-- It can delay time to Interactivity (TTI) by making the user interface look ready before completing client-side processing. The period where the UI looks ready but is unresponsive (not hydrated) is what’s been — quite hilariously — dubbed the uncanny valley.
+#### I contro del rendering lato server
 
-NB: this assumes certain parts of our application, such as the likes and comments, can be interacted with, e.g., clicked to perform further action.
+- Generare pagine sul server richiede tempo. Nel nostro caso, dobbiamo aspettare che tutti i dati rilevanti vengano recuperati sul server. Di conseguenza, il tempo al primo byte (**TTFB**)[^5] è lento.
+- Richiede molte risorse: il server si assume l'onere di renderizzare i contenuti per utenti e bot. Di conseguenza, i costi associati al server aumentano poiché il rendering deve essere fatto sul server.
+- Ricaricamenti completi della pagina per ogni risorsa richiesta dal server.
 
 ---
 
-### Partial hydration for the win
+### Rendering lato server con idratazione lato client
 
-Combining server-side rendering with client-side hydration has the potential to offer the best of both worlds. However, it is not without its demerits.
-
-One way to tackle the heavy delay in time to interactivity (TTI) seems obvious. Instead of hydrating the entire application, why not hydrate only the interactive bits?
+Abbiamo esplorato il rendering su entrambi i lati del polo di rendering dell'applicazione. Tuttavia, cosa succederebbe se ci fosse un modo per utilizzare il rendering lato server e lato client? Una strategia proprio nel mezzo del polo di rendering ipotetico?
 
 <figure>
-    <img src="images/ch3/p-hydration.png" width="70%" alt="Partial hydration vs full-page hydration." align="center">
-    <figcaption><em>Partial hydration vs full-page hydration.</em></figcaption>
+    <img src="images/ch3/ssr-with-client-rehydration.png" width="70%" alt="Scegliere SSR con idratazione lato client." align="center">
+    <figcaption><em>Scegliere SSR con idratazione lato client.</em></figcaption>
     <br><br><br>
 </figure>
 
-As opposed to hydrating the entire application client side, partial hydration refers to hydrating specific parts of an application while leaving the rest static.
+Se stessimo costruendo un'applicazione interattiva e lavorando con un framework come React o Vue, un approccio ampiamente comune è renderizzare sul server e idratare sul client.
 
-For example, in our application, we’d leave the rest of the page static while hydrating just the like button and comment section.
+L'idratazione, in termini semplici, significa renderizzare nuovamente l'intera applicazione sul client per collegare i gestori di eventi al DOM e supportare l'interattività.
 
-We may also take partial hydration further and implement what’s known as lazy hydration. For example, our application has a comment section below the initial viewport.
+In teoria, questo dovrebbe darci i vantaggi del rendering lato server più l'interattività che otteniamo con applicazioni ricche di rendering lato client.
 
-In this case, we may hydrate the like button when the page is loaded and hydrate the comment section only when the user scrolls below the initial viewport.
+Nel nostro esempio, ecco come sarebbe un flusso semplificato:
+
+1. L'utente visita il nostro sito web.
+2. I dati per l'articolo, il profilo utente e i commenti vengono recuperati sul server.
+3. Il server renderizza la pagina `HTML` con l'articolo, il numero di commenti e altre risorse necessarie.
+4. Il server invia al client una pagina `HTML` completamente formata insieme al runtime Javascript del client.
+5. Il client quindi "avvia" il Javascript per rendere la pagina interattiva.
+
+Rendere interattiva una pagina altrimenti statica (ad esempio, collegare i listener degli eventi) è chiamato idratazione.
 
 <figure>
-    <img src="images/ch3/a-4.png" width="70%" alt="Hydrate the comment section at a later time." align="center">
-    <figcaption><em>Hydrate the comment section at a later time.</em></figcaption>
+    <img src="images/ch3/ssr-csr-hydrate-flow.png" width="70%" alt="Visualizzare il processo di rendering dal punto di vista dell'utente." align="center">
+    <figcaption><em>Visualizzare il processo di rendering dal punto di vista dell'utente.</em></figcaption>
     <br><br><br>
 </figure>
 
-Talk about flexibility!
+#### I pro del rendering lato server con idratazione lato client
 
-#### The pros of partial hydration
+- Benefici del SSR, ad esempio, FP e FMP rapidi
+- Può alimentare applicazioni altamente interattive.
+- Stile di rendering supportato nella maggior parte dei framework frontend come React e Vue.
 
-- The same benefits of server-side rendering with client-side hydration.
-- Faster time to interactivity as the entire application isn’t hydrated.
+#### I contro del rendering lato server con idratazione lato client
 
-#### The cons of partial hydration
+- Tempo al primo byte lento - simile al SSR standard.
+- Può ritardare il tempo di interattività (TTI) facendo sembrare l'interfaccia utente pronta prima di completare l'elaborazione lato client. Il periodo in cui l'interfaccia utente sembra pronta ma non è reattiva (non idratata) è stato - piuttosto ironicamente - soprannominato la valle dell'inquietudine.
 
-- If most of the parts of the application are interactive and have a high priority, the advantage of partial hydration could be arguably minimal, i.e., the entire application would take just as long to be hydrated.
-
-### Where does the island architecture come from?
-
-The island architecture is built upon the foundation of partial hydration. Essentially, the islands architecture refers to having “islands of interactivity” on an otherwise static `HTML` page.
-
-<figure>
-    <img src="images/ch3/independent-islands.png" width="70%" alt="Islands of interactivity on an otherwise static webpage." align="center">
-    <figcaption><em>Islands of interactivity on an otherwise static webpage.</em></figcaption>
-    <br><br><br>
-</figure>
-
-To make sense of this, think of these islands as partially hydrated components. So our entire page isn’t hydrated, but rather these islands.
+NB: questo presuppone che alcune parti della nostra applicazione, come i like e i commenti, possano essere interagite, ad esempio, cliccate per eseguire ulteriori azioni.
 
 ---
 
-## A partial hydration islands architecture implementation
+### Idratazione parziale per la vittoria
 
-It’s game time, mate.
+Combinare il rendering lato server con l'idratazione lato client ha il potenziale per offrire il meglio di entrambi i mondi. Tuttavia, non è privo di demeriti.
 
-This section might seem challenging, but I suggest taking your time and coding along if possible. But, of course, you’ll probably be fine if you’re a more experienced engineer!
+Un modo per affrontare il pesante ritardo nel tempo di interattività (TTI) sembra ovvio. Invece di idratare l'intera applicazione, perché non idratare solo le parti interattive?
 
-We will begin building our own island architecture implementation from the ground up. In more technical terms, we will implement a framework-independent partial hydration islands architecture implementation.
+<figure>
+    <img src="images/ch3/p-hydration.png" width="70%" alt="Idratazione parziale vs idratazione dell'intera pagina." align="center">
+    <figcaption><em>Idratazione parziale vs idratazione dell'intera pagina.</em></figcaption>
+    <br><br><br>
+</figure>
 
-Phew! That’s a mouth full.
+A differenza dell'idratazione dell'intera applicazione lato client, l'idratazione parziale si riferisce all'idratazione di parti specifiche di un'applicazione lasciando il resto statico.
 
-Let’s break that down.
+Ad esempio, nella nostra applicazione, lasceremmo il resto della pagina statico mentre idratiamo solo il pulsante like e la sezione dei commenti.
 
-### Objectives
+Possiamo anche portare l'idratazione parziale oltre e implementare ciò che è noto come idratazione pigra. Ad esempio, la nostra applicazione ha una sezione dei commenti sotto la visualizzazione iniziale.
 
-The goal of this exercise is not to build a full-blown library or to create an exact clone of the Astro Island implementation. No!
+In questo caso, possiamo idratare il pulsante like quando la pagina viene caricata e idratare la sezione dei commenti solo quando l'utente scorre sotto la visualizzazione iniziale.
 
-Our objective is to peel back the perceived layer of complexity and strip down component islands to a fundamental digestible unit.
+<figure>
+    <img src="images/ch3/a-4.png" width="70%" alt="Idratare la sezione dei commenti in un secondo momento." align="center">
+    <figcaption><em>Idratare la sezione dei commenti in un secondo momento.</em></figcaption>
+    <br><br><br>
+</figure>
 
-Here are the functional requirements for our island implementation:
+Parliamo di flessibilità!
 
-1. Framework-independent: our solution must work across multiple frameworks, e.g., `Preact`, `Vue`, `Petite-Vue` and `React`.
-2. A partial hydration islands architecture implementation: we will strip away Javascript by default and only hydrate on an as-needed basis.
-3. No frontend build step: for simplicity, our implementation will disregard a frontend build step, e.g., using `babel.`
-4. Support lazy hydration: this is a form of partial hydration where we can trigger hydration later and not immediately after loading the site. e.g., if an island is off-screen (not in the viewport), we will not load the Javascript for the island. We will only do so when the island is in view.
+#### I pro dell'idratazione parziale
 
-### Installation
+- Gli stessi benefici del rendering lato server con idratazione lato client.
+- Tempo di interattività più rapido poiché l'intera applicazione non viene idratata.
 
-Let’s call our island module `mini-island`.
+#### I contro dell'idratazione parziale
 
-To install `mini-island`, a developer will import our _soon-to-be-built_ module as shown below:
+- Se la maggior parte delle parti dell'applicazione sono interattive e hanno un'alta priorità, il vantaggio dell'idratazione parziale potrebbe essere discutibilmente minimo, cioè l'intera applicazione richiederebbe lo stesso tempo per essere idratata.
+
+### Da dove proviene l'architettura delle islands?
+
+L'architettura delle islands si basa sulla fondazione dell'idratazione parziale. Essenzialmente, l'architettura delle islands si riferisce all'avere "isole di interattività" su una pagina `HTML` altrimenti statica.
+
+<figure>
+    <img src="images/ch3/independent-islands.png" width="70%" alt="Isole di interattività su una pagina web altrimenti statica." align="center">
+    <figcaption><em>Isole di interattività su una pagina web altrimenti statica.</em></figcaption>
+    <br><br><br>
+</figure>
+
+Per dare un senso a questo, pensa a queste islands come a componenti parzialmente idratati. Quindi, l'intera pagina non viene idratata, ma piuttosto queste islands.
+
+---
+
+## Un'implementazione dell'architettura delle islands con idratazione parziale
+
+È il momento del gioco, amico.
+
+Questa sezione potrebbe sembrare impegnativa, ma ti suggerisco di prenderti il tuo tempo e di codificare insieme se possibile. Ma, naturalmente, probabilmente andrà bene se sei un ingegnere più esperto!
+
+Inizieremo a costruire la nostra implementazione dell'architettura delle islands da zero. In termini più tecnici, implementeremo un'implementazione dell'architettura delle islands con idratazione parziale indipendente dal framework.
+
+Phew! È un boccone.
+
+Scomponiamolo.
+
+### Obiettivi
+
+L'obiettivo di questo esercizio non è costruire una libreria completa o creare un clone esatto dell'implementazione di Astro Island. No!
+
+Il nostro obiettivo è svelare lo strato percepito di complessità e ridurre le component islands a un'unità fondamentale digeribile.
+
+Ecco i requisiti funzionali per la nostra implementazione delle islands:
+
+1. Indipendente dal framework: la nostra soluzione deve funzionare su più framework, ad esempio, `Preact`, `Vue`, `Petite-Vue` e `React`.
+2. Un'implementazione dell'architettura delle islands con idratazione parziale: rimuoveremo il Javascript per impostazione predefinita e idrateremo solo quando necessario.
+3. Nessun passaggio di build frontend: per semplicità, la nostra implementazione non considererà un passaggio di build frontend, ad esempio, utilizzando `babel.`
+4. Supportare l'idratazione pigra: questa è una forma di idratazione parziale in cui possiamo attivare l'idratazione in un secondo momento e non immediatamente dopo il caricamento del sito. Ad esempio, se un'island è fuori schermo (non nella viewport), non caricheremo il Javascript per l'island. Lo faremo solo quando l'island è in vista.
+
+### Installazione
+
+Chiamiamo il nostro modulo island `mini-island`.
+
+Per installare `mini-island`, uno sviluppatore importerà il nostro modulo _presto da costruire_ come mostrato di seguito:
 
 ```js
 <script type="module">
-  {/** import a mini-island.js module **/}
+  {/** importa un modulo mini-island.js **/}
   import "/mini-island.js"
 </script>
 ```
 
-To enjoy the benefits of partial hydration, developers will add `mini-island.js` to their page with the promise of having a small JS footprint — a small price to pay to get partially hydrated islands of interactivity.
+Per godere dei benefici dell'idratazione parziale, gli sviluppatori aggiungeranno `mini-island.js` alla loro pagina con la promessa di avere una piccola impronta JS - un piccolo prezzo da pagare per ottenere isole di interattività parzialmente idratate.
 
-### API design
+### Progettazione dell'API
 
-Our first objective is to make sure our solution is framework agnostic. An excellent native solution for framework-agnostic implementations is **web components**[^6].
+Il nostro primo obiettivo è assicurarci che la nostra soluzione sia indipendente dal framework. Una soluzione nativa eccellente per implementazioni indipendenti dal framework sono i **web components**[^6].
 
-By definition, web components are a suite of technologies that allows us to create reusable custom elements.
+Per definizione, i web components sono un insieme di tecnologie che ci permettono di creare elementi personalizzati riutilizzabili.
 
-If you’re new to web components, instead of rendering a standard HTML element, e.g., a `div`, we will create our custom HTML element, `mini-island`.
+Se sei nuovo ai web components, invece di renderizzare un elemento HTML standard, ad esempio, un `div`, creeremo il nostro elemento HTML personalizzato, `mini-island`.
 
-`mini-island.js` will expose a custom element with the following basic usage:
+`mini-island.js` esporrà un elemento personalizzato con il seguente utilizzo di base:
 
 ```js
-<mini-island>This is an island</mini-island>
+<mini-island>Questa è un'island</mini-island>
 ```
 
-Within `<mini-island>`, a developer will be able to leverage an island of interactivity on an otherwise static page.
+All'interno di `<mini-island>`, uno sviluppatore sarà in grado di sfruttare un'isola di interattività su una pagina altrimenti statica.
 
-We will support three different `<mini-island>` attributes to handle partial and lazy hydration: `client:idle`, `client:visible` and `client:media={QUERY}`.
+Supporteremo tre diversi attributi `<mini-island>` per gestire l'idratazione parziale e pigra: `client:idle`, `client:visible` e `client:media={QUERY}`.
 
-Here’s an example of how they’d be used on `<mini-island>`:
+Ecco un esempio di come verrebbero utilizzati su `<mini-island>`:
 
 ```js
 <mini-island client:idle />
@@ -322,101 +322,99 @@ Here’s an example of how they’d be used on `<mini-island>`:
 <mini-island client:media="(max-width: 400px)" />
 ```
 
-These attributes will affect how the island is hydrated.
+Questi attributi influenzeranno il modo in cui l'island viene idratata.
 
-- `client:idle`: load and hydrate javascript when the whole page is loaded[^7] and the browser is idle.[^8]
-- `client:visible`: we will load and hydrate the island javascript once the island is visible, e.g., entered the user’s viewport.
-- `client:media`: we will load and hydrate the island once the query is satisfied, e.g., `client:media="(max-width: 400px)"`.
+- `client:idle`: carica e idrata il javascript quando l'intera pagina è caricata[^7] e il browser è inattivo.[^8]
+- `client:visible`: caricheremo e idrateremo il javascript dell'island una volta che l'island è visibile, ad esempio, è entrata nella viewport dell'utente.
+- `client:media`: caricheremo e idrateremo l'island una volta che la query è soddisfatta, ad esempio, `client:media="(max-width: 400px)"`.
 
-There’s one final piece to our API design. How will developers define the scripts or markup to be hydrated?
+C'è un ultimo pezzo per la nostra progettazione dell'API. Come definiranno gli sviluppatori gli script o il markup da idratare?
 
-We will use the `<template>` ￼ HTML element, the content template element.
+Utilizzeremo l'elemento `<template>` ￼ HTML, l'elemento template di contenuto.
 
 ```html
-<!-- ❌ incorrect usage: -->
+<!-- ❌ utilizzo errato: -->
 <mini-island client:idle>
   <script>
-    console.log("this should be partially hydrated");
+    console.log("questo dovrebbe essere parzialmente idratato");
   </script>
 </mini-island>
 
-<!-- ✅ correct usage: -->
+<!-- ✅ utilizzo corretto: -->
 <mini-island client:idle>
-  <!-- use the <template> element -->
+  <!-- utilizza l'elemento <template> -->
   <template>
     <script>
-      console.log("this should be partially hydrated");
+      console.log("questo dovrebbe essere parzialmente idratato");
     </script>
   </template>
 </mini-island>
 ```
 
-`<template>` is generally used for holding `HTML` that shouldn’t be rendered immediately on page load. However, the `HTML` may be instantiated via Javascript.
+`<template>` è generalmente utilizzato per contenere `HTML` che non dovrebbe essere renderizzato immediatamente al caricamento della pagina. Tuttavia, l'`HTML` può essere istanziato tramite Javascript.
 
-For example, assuming a user wanted to log a warning to the console but wanted to use our island implementation, they’d do the following:
+Ad esempio, supponendo che un utente volesse registrare un avviso nella console ma volesse utilizzare la nostra implementazione dell'island, farebbero quanto segue:
 
 ```js
 <mini-island>
-  <h2> Warning, something may be wrong </h2>
+  <h2> Avviso, qualcosa potrebbe essere sbagliato </h2>
   <template data-island>
      <script type="module">
-		console.error("something has gone wrong")
+		console.error("qualcosa è andato storto")
      </script>
   </template>
 <mini-island>
 ```
 
-When the above is rendered, the `<h2> Warning, something may be wrong </h2>` message will be displayed. However, child elements of the `template` will not be rendered by default, i.e., the `script` will never be executed.
+Quando quanto sopra viene renderizzato, il messaggio `<h2> Avviso, qualcosa potrebbe essere sbagliato </h2>` verrà visualizzato. Tuttavia, gli elementi figli del `template` non verranno renderizzati per impostazione predefinita, cioè lo `script` non verrà mai eseguito.
 
-Our `mini-island` implementation will grab the content of the `template` and initialise the `<script>` when desired.
+La nostra implementazione `mini-island` prenderà il contenuto del `template` e inizializzerà lo `<script>` quando desiderato.
 
-For example, if the user passes a `client:visible` attribute, we will ensure the script only runs when the island is visible.
+Ad esempio, se l'utente passa un attributo `client:visible`, ci assicureremo che lo script venga eseguito solo quando l'island è visibile.
 
 ```js
 <mini-island client:visible>
-  <h2> Warning, something may be wrong </h2>
+  <h2> Avviso, qualcosa potrebbe essere sbagliato </h2>
   <template data-island>
      <script type="module">
-		console.error("something has gone wrong")
+		console.error("qualcosa è andato storto")
      </script>
   </template>
 <mini-island>
 ```
 
-It’s important to note that we expect the developer to pass a `data-island` attribute to the `template`. We will only hydrate templates with the `data-island` attribute to avoid interfering with other potential user-defined templates.
+È importante notare che ci aspettiamo che lo sviluppatore passi un attributo `data-island` al `template`. Idrateremo solo i template con l'attributo `data-island` per evitare di interferire con altri potenziali template definiti dall'utente.
 
-Don’t worry if these seem fuzzy right now; we will implement and test these with examples that’ll solidify your understanding.
+Non preoccuparti se questi concetti sembrano confusi in questo momento; li implementeremo e testeremo con esempi che solidificheranno la tua comprensione.
 
-### Getting started
+### Iniziare
 
-Ready?
+Pronto?
 
-Start by creating a `mini-island.js` file in whatever directory you want.
+Inizia creando un file `mini-island.js` in qualsiasi directory desideri.
 
-In `mini-island`, create a barebones custom component as annotated below:
+In `mini-island`, crea un componente personalizzato di base come annotato di seguito:
 
 ```js
 // 📂 mini-island.js
 
 /**
- * Define a MiniIsland class to encapsulate the behaviour of 
-our custom element, <mini-island>
- * This class extends HTMLElement where the HTMLElement 
-interface represents any HTML element.
+ * Definisci una classe MiniIsland per incapsulare il comportamento del 
+nostro elemento personalizzato, <mini-island>
+ * Questa classe estende HTMLElement dove l'interfaccia HTMLElement 
+rappresenta qualsiasi elemento HTML.
  */
 class MiniIsland extends HTMLElement {
   /**
-   * Define the name for the custom element as a static class 
-property.
-   * Custom element names require a dash to be used in them 
-(kebab-case).
-   * The name can't be a single word. ✅ mini-island ❌ 
+   * Definisci il nome per l'elemento personalizzato come proprietà di classe statica.
+   * I nomi degli elementi personalizzati richiedono l'uso di un trattino (kebab-case).
+   * Il nome non può essere una singola parola. ✅ mini-island ❌ 
 miniIsland
    */
   static tagName = "mini-island";
   /**
-   * Define the island element attributes
-   *, e.g., <mini-island data-island>
+   * Definisci gli attributi dell'elemento island
+   *, ad esempio, <mini-island data-island>
    */
   static attributes = {
     dataIsland: "data-island",
@@ -424,35 +422,35 @@ miniIsland
 }
 
 /**
- * Our solution relies heavily on web components. Check that the
- * browser supports web components via the 'customElements' property
+ * La nostra soluzione si basa fortemente sui web components. Verifica che il
+ * browser supporti i web components tramite la proprietà 'customElements'
  */
 
 if ("customElements" in window) {
   /**
-   * Register our custom element on the CustomElementRegistry object using the define method.
+   * Registra il nostro elemento personalizzato sull'oggetto CustomElementRegistry utilizzando il metodo define.
    *
-   * NB: The CustomElementRegistry interface provides methods for registering custom elements and querying registered elements.
+   * NB: L'interfaccia CustomElementRegistry fornisce metodi per registrare elementi personalizzati e interrogare elementi registrati.
    *
-   * NB: The arguments to the define method are the name of the custom element (mini-island)
-   * and the class (MiniIsland) that defines the behaviour of the custom element.
+   * NB: Gli argomenti del metodo define sono il nome dell'elemento personalizzato (mini-island)
+   * e la classe (MiniIsland) che definisce il comportamento dell'elemento personalizzato.
    *
-   * NB: "MiniIsland.tagName" below represents the static class property, i.e., "static tagName".
+   * NB: "MiniIsland.tagName" di seguito rappresenta la proprietà di classe statica, cioè "static tagName".
    */
   window.customElements.define(MiniIsland.tagName, MiniIsland);
 } else {
   /**
-   * custom elements not supported, log an error to the console
+   * elementi personalizzati non supportati, registra un errore nella console
    */
   console.error(
-    "Island cannot be initiated because Window.customElements is unavailable."
+    "Island non può essere avviata perché Window.customElements non è disponibile."
   );
 }
 ```
 
-Let’s get some basic manual testing to nudge us in the right direction.
+Facciamo alcuni test manuali di base per orientarci nella giusta direzione.
 
-Create a new `demos/initial.html` file with the following content:
+Crea un nuovo file `demos/initial.html` con il seguente contenuto:
 
 ```js
 <!DOCTYPE html>
@@ -461,126 +459,126 @@ Create a new `demos/initial.html` file with the following content:
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Initial island demo</title>
+    <title>Demo iniziale dell'island</title>
 
     <script type="module">
       import "../mini-island.js";
     </script>
   </head>
   <body>
-    <h1>Initial island demo</h1>
+    <h1>Demo iniziale dell'island</h1>
   </body>
 </html>
 
 ```
 
-To view this via a local web server, run the following command from the project directory:
+Per visualizzare questo tramite un server web locale, esegui il seguente comando dalla directory del progetto:
 
 ```bash
  npx local-web-server
 ```
 
-By default, this should start a local static web server on port `8000`. We may now view the initial demo page on `http://localhost:8000/demos/initial.html`
+Per impostazione predefinita, questo dovrebbe avviare un server web statico locale sulla porta `8000`. Ora possiamo visualizzare la pagina demo iniziale su `http://localhost:8000/demos/initial.html`
 
 <figure>
-    <img src="images/ch3/CleanShot%202023-05-14%20at%2007.29.14.png" width="70%" alt="The initial demo page." align="center">
-    <figcaption><em>The initial demo page.</em></figcaption>
+    <img src="images/ch3/CleanShot%202023-05-14%20at%2007.29.14.png" width="70%" alt="La pagina demo iniziale." align="center">
+    <figcaption><em>La pagina demo iniziale.</em></figcaption>
     <br><br><br>
 </figure>
 
-Let’s confirm that our custom element `mini-island` is registered rendering the custom element with a simple paragraph child element:
+Confermiamo che il nostro elemento personalizzato `mini-island` è registrato rendendo l'elemento personalizzato con un semplice elemento figlio paragrafo:
 
 ```html
 <!-- 📂 demos/initial.html -->
 ...
 <body>
-  <h1>Initial island demo</h1>
+  <h1>Demo iniziale dell'island</h1>
   <mini-island>
-    <p>Hello future island</p>
+    <p>Ciao futura island</p>
   </mini-island>
 </body>
 ```
 
-This will render the custom element and the `Hello future island` paragraph as expected:
+Questo renderizzerà l'elemento personalizzato e il paragrafo `Ciao futura island` come previsto:
 
 <figure>
-    <img src="images/ch3/CleanShot%202023-05-14%20at%2007.27.26.png" width="70%" alt="Rendering the custom element with a child element." align="center">
-    <figcaption><em>Rendering the custom element with a child element.</em></figcaption>
+    <img src="images/ch3/CleanShot%202023-05-14%20at%2007.27.26.png" width="70%" alt="Rendering dell'elemento personalizzato con un elemento figlio." align="center">
+    <figcaption><em>Rendering dell'elemento personalizzato con un elemento figlio.</em></figcaption>
     <br><br><br>
 </figure>
 
-Now, let’s go ahead and add some Javascript within `<mini-island>` as shown below:
+Ora, andiamo avanti e aggiungiamo del Javascript all'interno di `<mini-island>` come mostrato di seguito:
 
 ```html
 <!-- 📂 demos/initial.html -->
 ...
 <mini-island>
-  <p>Hello future island</p>
+  <p>Ciao futura island</p>
   <script type="module">
-    console.warn("THIS IS A WARNING FROM AN ISLAND");
+    console.warn("QUESTO È UN AVVISO DA UN'ISLAND");
   </script>
 </mini-island>
 ```
 
-If you refresh the page and check the browser console, we should see the warning logged.
+Se aggiorni la pagina e controlli la console del browser, dovremmo vedere l'avviso registrato.
 
 <figure>
-    <img src="images/ch3/CleanShot%202023-05-14%20at%2007.32.44.png" width="70%" alt="Console warning from the island." align="center">
-    <figcaption><em>Console warning from the island.</em></figcaption>
+    <img src="images/ch3/CleanShot%202023-05-14%20at%2007.32.44.png" width="70%" alt="Avviso della console dall'island." align="center">
+    <figcaption><em>Avviso della console dall'island.</em></figcaption>
     <br><br><br>
 </figure>
 
-This means the script was fired almost immediately. Not our ideal solution.
+Questo significa che lo script è stato eseguito quasi immediatamente. Non è la nostra soluzione ideale.
 
-While images and video account for over 70% of the bytes downloaded for the average website, byte per byte, JavaScript has a more significant negative impact on performance.
+Mentre immagini e video rappresentano oltre il 70% dei byte scaricati per il sito web medio, byte per byte, JavaScript ha un impatto negativo più significativo sulle prestazioni.
 
-So, our goal is to ensure Javascript doesn’t run by default. We will render any relevant markup in the island (HTML and CSS) but defer the loading of Javascript.
+Quindi, il nostro obiettivo è garantire che il Javascript non venga eseguito per impostazione predefinita. Renderizzeremo qualsiasi markup rilevante nell'island (HTML e CSS) ma differiremo il caricamento del Javascript.
 
-### Leveraging the content template element
+### Sfruttare l'elemento template di contenuto
 
-`<template>` is a native HTML element that’s near perfect for our use case.
+`<template>` è un elemento HTML nativo quasi perfetto per il nostro caso d'uso.
 
-The contents within a `<template>` element are parsed for correctness by the browser but not rendered.
+I contenuti all'interno di un elemento `<template>` vengono analizzati per correttezza dal browser ma non renderizzati.
 
-For example, let’s go ahead and wrap the script from the previous example in a `<template>` element as shown below:
+Ad esempio, andiamo avanti e avvolgiamo lo script dell'esempio precedente in un elemento `<template>` come mostrato di seguito:
 
 ```html
 <!-- 📂 demos/initial.html -->
 ...
 <mini-island>
-  <p>Hello future island</p>
+  <p>Ciao futura island</p>
   <template>
     <script type="module">
-      console.warn("THIS IS A WARNING FROM AN ISLAND");
+      console.warn("QUESTO È UN AVVISO DA UN'ISLAND");
     </script>
   </template>
 </mini-island>
 ```
 
-If you refresh the page, you’ll notice that the `Hello future island` paragraph is rendered, but the `script` within `<template>` isn’t, i.e., no log to the console.
+Se aggiorni la pagina, noterai che il paragrafo `Ciao futura island` viene renderizzato, ma lo `script` all'interno di `<template>` no, cioè nessun log nella console.
 
-This is step one: isolate javascript from being loaded right away.
+Questo è il primo passo: isolare il javascript dal caricamento immediato.
 
-However, the eventual goal here is to ensure the developer can decide when to run the `script` within our island `template`.
+Tuttavia, l'obiettivo finale qui è garantire che lo sviluppatore possa decidere quando eseguire lo `script` all'interno del nostro template dell'island.
 
-As discussed in the proposed API implementation, consider the following:
+Come discusso nella proposta di implementazione dell'API, considera quanto segue:
 
 ```html
 <mini-island client:visible>
-  <p>Hello future island</p>
+  <p>Ciao futura island</p>
   <template>
     <script type="module">
-      console.warn("THIS IS A WARNING FROM AN ISLAND");
+      console.warn("QUESTO È UN AVVISO DA UN'ISLAND");
     </script>
   </template>
 </mini-island>
 ```
 
-With the `client:visible` attribute, we will only initialise the script when the island is visible (within the user viewport).
+Con l'attributo `client:visible`, inizializzeremo il script solo quando l'island è visibile (all'interno della viewport dell'utente).
 
-Without taking the `client:` attributes into question, let’s go ahead and initialise any template content as soon as the `<mini-island>` element is attached to the DOM.
+Senza considerare gli attributi `client:`, andiamo avanti e inizializziamo qualsiasi contenuto del template non appena l'elemento `<mini-island>` è collegato al DOM.
 
-Consider the annotated code below:
+Considera il codice annotato di seguito:
 
 ```js
 // 📂 mini-island.js
@@ -588,30 +586,30 @@ class MiniIsland extends HTMLElement {
   // ...
 
   /**
-   * The connectedCallback is a part of the custom elements lifecycle callback.
-   * It is invoked anytime the custom element is attached to the DOM
+   * Il connectedCallback fa parte del callback del ciclo di vita degli elementi personalizzati.
+   * Viene invocato ogni volta che l'elemento personalizzato è collegato al DOM
    */
   async connectedCallback() {
     /**
-     * As soon as the island is connected, we will go ahead and hydrate the island
+     * Non appena l'island è collegata, andremo avanti e idrateremo l'island
      */
     await this.hydrate();
   }
 
   hydrate() {
     /**
-     * Retrieve the relevant <template> child elements of the island
+     * Recupera gli elementi figlio <template> rilevanti dell'island
      */
     const relevantChildTemplates = this.getTemplates();
   }
 }
 ```
 
-Now, we will turn our attention to `getTemplates()`.
+Ora, ci concentreremo su `getTemplates()`.
 
-Since `<mini-island>` is a custom element extending a standard `HTMLElement`, we can access traditional DOM querying methods such as `querySelectorAll`[^9].
+Poiché `<mini-island>` è un elemento personalizzato che estende un `HTMLElement` standard, possiamo accedere ai metodi di interrogazione del DOM tradizionali come `querySelectorAll`[^9].
 
-So, let’s use `querySelectorAll` to retrieve a list of all child template elements with a `data-island` attribute.
+Quindi, utilizziamo `querySelectorAll` per recuperare un elenco di tutti gli elementi figlio template con un attributo `data-island`.
 
 ```js
 // 📂 mini-island.js
@@ -619,9 +617,9 @@ So, let’s use `querySelectorAll` to retrieve a list of all child template elem
 
 getTemplates() {
   /**
-   * querySelectorAll() returns a list of the document's elements that match the specified group of selectors.
-   * The selector, in this case, is of the form "template[data-island]."
-   *, i.e., this.querySelectorAll("template[data-island]")
+   * querySelectorAll() restituisce un elenco degli elementi del documento che corrispondono al gruppo specificato di selettori.
+   * Il selettore, in questo caso, è della forma "template[data-island]."
+   *, cioè this.querySelectorAll("template[data-island]")
   */
   return this.querySelectorAll(
     `template[${MiniIsland.attributes.dataIsland}]`
@@ -629,115 +627,115 @@ getTemplates() {
 }
 ```
 
-Note that the `data-island` attribute is retrieved in the code above via `MiniIsland.attributes.dataIsland`.
+Nota che l'attributo `data-island` viene recuperato nel codice sopra tramite `MiniIsland.attributes.dataIsland`.
 
-Also, do you remember why we’re using the `data-island` attribute?
+Inoltre, ricordi perché stiamo utilizzando l'attributo `data-island`?
 
-This is because we want to give developers the flexibility to use standard `<template>` elements within our island. So, our island will only concern itself with `<template data-island>` elements.
+Questo perché vogliamo dare agli sviluppatori la flessibilità di utilizzare elementi `<template>` standard all'interno della nostra island. Quindi, la nostra island si preoccuperà solo degli elementi `<template data-island>`.
 
-Now that we’ve retrieved the template node via `getTemplates()`, we will grab its content and hydrate it.
+Ora che abbiamo recuperato il nodo template tramite `getTemplates()`, prenderemo il suo contenuto e lo idrateremo.
 
-Let’s update the `hydrate` method as shown below:
+Aggiorniamo il metodo `hydrate` come mostrato di seguito:
 
 ```js
 // 📂 mini-island.js
 // ...
 hydrate() {
     /**
-     * Retrieve the relevant <template> child elements of the island
+     * Recupera gli elementi figlio <template> rilevanti dell'island
      */
     const relevantChildTemplates = this.getTemplates();
     /**
-     * Grab the DOM subtree within the template and replace the template with live content
+     * Prendi il sottoalbero del DOM all'interno del template e sostituisci il template con il contenuto live
      */
     this.replaceTemplates(relevantChildTemplates);
 }
 ```
 
-The `replaceTemplates` method is as shown below:
+Il metodo `replaceTemplates` è mostrato di seguito:
 
 ```js
 // 📂 mini-island.js
 // ...
  replaceTemplates(templates) {
     /**
-     * Iterate over all nodes in the template list.
-     * templates refer to a NodeList of templates
-     * node refers to a single <template>
+     * Itera su tutti i nodi nell'elenco dei template.
+     * templates si riferisce a un NodeList di template
+     * node si riferisce a un singolo <template>
      */
     for (const node of templates) {
       /**
-       * replace the <template> with its HTML content
-       * e.g., <template><p>Hello</p></template> becomes <p>Hello</p>
+       * sostituisci il <template> con il suo contenuto HTML
+       * ad esempio, <template><p>Ciao</p></template> diventa <p>Ciao</p>
        */
       node.replaceWith(node.content);
     }
   }
 ```
 
-Do you see what we’re doing here?
+Vedi cosa stiamo facendo qui?
 
-We’re grabbing the template DOM subtree, accessing its content and removing the `<template>` element.
+Stiamo prendendo il sottoalbero del DOM del template, accedendo al suo contenuto e rimuovendo l'elemento `<template>`.
 
 ```html
-<!-- 👀 before -->
+<!-- 👀 prima -->
 <mini-island>
   <template>
-    <p>Hello</p>
+    <p>Ciao</p>
   </template>
   <mini-island>
-    <!-- ✅ after -->
+    <!-- ✅ dopo -->
     <mini-island>
-      <p>Hello</p>
+      <p>Ciao</p>
       <mini-island></mini-island></mini-island></mini-island
 ></mini-island>
 ```
 
-This will attach the content to the DOM and kick off rendering and script loading.
+Questo allegherà il contenuto al DOM e avvierà il rendering e il caricamento dello script.
 
-With the templates now replaced, let’s go ahead and change the initial demo file to hold a more tangible example, as shown below:
+Con i template ora sostituiti, andiamo avanti e modifichiamo il file demo iniziale per contenere un esempio più tangibile, come mostrato di seguito:
 
 ```js
 <!-- 📂 demos/initial.html -->
 <mini-island>
-  <p>Hello future island</p>
+  <p>Ciao futura island</p>
   <template data-island>
     <script type="module">
-      console.warn("THIS IS A WARNING FROM AN ISLAND");
+      console.warn("QUESTO È UN AVVISO DA UN'ISLAND");
     </script>
   </template>
 </mini-island>
 ```
 
-Note that the `<template>` element has the `data-island` attribute. This is how we signal to the island to hydrate the template content.
+Nota che l'elemento `<template>` ha l'attributo `data-island`. Questo è il modo in cui segnaliamo all'island di idratare il contenuto del template.
 
-Now, refresh your browser and notice how the `console.warn` is triggered.
+Ora, aggiorna il browser e nota come viene attivato il `console.warn`.
 
 <figure>
-    <img src="images/ch3/CleanShot%202023-05-15%20at%2007.10.42.png" width="70%" alt="Hydrated island script." align="center">
-    <figcaption><em>Hydrated island script.</em></figcaption>
+    <img src="images/ch3/CleanShot%202023-05-15%20at%2007.10.42.png" width="70%" alt="Script dell'island idratato." align="center">
+    <figcaption><em>Script dell'island idratato.</em></figcaption>
     <br><br><br>
 </figure>
 
-If you also inspect the elements, you’ll notice that the `<template>` has been replaced with its live child content.
+Se ispezioni anche gli elementi, noterai che il `<template>` è stato sostituito con il suo contenuto live.
 
 <figure>
-    <img src="images/ch3/CleanShot%202023-05-15%20at%2007.11.54.png" width="70%" alt="Replaced island <template> element." align="center">
-    <figcaption><em>Replaced island template element.</em></figcaption>
+    <img src="images/ch3/CleanShot%202023-05-15%20at%2007.11.54.png" width="70%" alt="Elemento template dell'island sostituito." align="center">
+    <figcaption><em>Elemento template dell'island sostituito.</em></figcaption>
     <br><br><br>
 </figure>
 
-We’re officially hydrating our island!
+Stiamo ufficialmente idratando la nostra island!
 
-### Handling lazy hydration via “client:” attributes
+### Gestire l'idratazione pigra tramite attributi "client:"
 
-Our current solution isn’t going to win us any awards. As soon as the island is attached to the DOM, we hydrate the island. Let’s make it better by introducing lazy hydration.
+La nostra soluzione attuale non ci farà vincere premi. Non appena l'island è collegata al DOM, idratiamo l'island. Rendiamola migliore introducendo l'idratazione pigra.
 
-Lazy hydration is a form of partial hydration where we hydration later — not immediately after page load.
+L'idratazione pigra è una forma di idratazione parziale in cui idratiamo in un secondo momento - non immediatamente dopo il caricamento della pagina.
 
-Lazy hydration is powerful because we can determine what’s essential or priority for our site, i.e., we can choose to delay the execution of unimportant Javascript.
+L'idratazione pigra è potente perché possiamo determinare cosa è essenziale o prioritario per il nostro sito, cioè possiamo scegliere di ritardare l'esecuzione del Javascript non importante.
 
-Update the `initial.html` document to consider our first use case. Here’s the updated code:
+Aggiorna il documento `initial.html` per considerare il nostro primo caso d'uso. Ecco il codice aggiornato:
 
 ```html
 <!-- 📂 demos/initial.html -->
@@ -747,23 +745,23 @@ Update the `initial.html` document to consider our first use case. Here’s the 
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Initial island demo</title>
+    <title>Demo iniziale dell'island</title>
 
     <script type="module">
       import "../mini-island.js";
     </script>
   </head>
   <body>
-    <h1>Initial island demo</h1>
-    <!-- 👀 look here  -->
-    <p style="padding-bottom: 100vh">Scroll down</p>
-    <!-- 👀 look here  -->
+    <h1>Demo iniziale dell'island</h1>
+    <!-- 👀 guarda qui  -->
+    <p style="padding-bottom: 100vh">Scorri verso il basso</p>
+    <!-- 👀 guarda qui  -->
     <mini-island client:visible>
-      <p>Hello island</p>
+      <p>Ciao island</p>
 
       <template data-island>
         <script type="module">
-          console.warn("THIS IS A WARNING FROM AN ISLAND");
+          console.warn("QUESTO È UN AVVISO DA UN'ISLAND");
         </script>
       </template>
     </mini-island>
@@ -772,28 +770,28 @@ Update the `initial.html` document to consider our first use case. Here’s the 
 ```
 
 <figure>
-    <img src="images/ch3/CleanShot%202023-05-15%20at%2007.18.38.png" width="70%" alt="The client:visible demo." align="center">
-    <figcaption><em>The client:visible demo.</em></figcaption>
+    <img src="images/ch3/CleanShot%202023-05-15%20at%2007.18.38.png" width="70%" alt="Il demo client:visible." align="center">
+    <figcaption><em>Il demo client:visible.</em></figcaption>
     <br><br><br>
 </figure>
 
-We now have a paragraph that reads `scroll down`, which has a large enough bottom padding to push the island off the viewport.
+Ora abbiamo un paragrafo che dice `scorri verso il basso`, che ha un padding inferiore sufficiente per spingere l'island fuori dalla viewport.
 
-With the `client:visible` attribute on the `<mini-island>`, we should not hydrate the island except when it’s visible, i.e., the user scrolls to view the island.
+Con l'attributo `client:visible` su `<mini-island>`, non dovremmo idratare l'island tranne quando è visibile, cioè l'utente scorre per visualizzare l'island.
 
-However, test this in your browser.
+Tuttavia, prova questo nel tuo browser.
 
 <figure>
-    <img src="images/ch3/CleanShot%202023-05-15%20at%2007.20.43.png" width="70%" alt="The island is hydrated before being in view" align="center">
-    <figcaption><em>The island is hydrated before being in view.</em></figcaption>
+    <img src="images/ch3/CleanShot%202023-05-15%20at%2007.20.43.png" width="70%" alt="L'island viene idratata prima di essere in vista" align="center">
+    <figcaption><em>L'island viene idratata prima di essere in vista.</em></figcaption>
     <br><br><br>
 </figure>
 
-The script is hydrated before we scroll (as soon as the page loads), and the `THIS IS A WARNING FROM AN ISLAND` message is logged.
+Lo script viene idratato prima che scorriamo (non appena la pagina viene caricata) e viene registrato il messaggio `QUESTO È UN AVVISO DA UN'ISLAND`.
 
-Let’s prevent this from happening.
+Impediamo che ciò accada.
 
-To achieve this, take a second look at the island hydrate method:
+Per ottenere questo, dai un'occhiata al metodo hydrate dell'island:
 
 ```js
   hydrate() {
@@ -802,20 +800,20 @@ To achieve this, take a second look at the island hydrate method:
   }
 ```
 
-Conceptually, we aim to wait for specific loading conditions to be met before we replace the island templates. In this case, we want to wait until the island is visible.
+Concettualmente, miriamo ad aspettare che determinate condizioni di caricamento siano soddisfatte prima di sostituire i template dell'island. In questo caso, vogliamo aspettare fino a quando l'island è visibile.
 
-In pseudo-code:
+In pseudo-codice:
 
 ```js
   hydrate() {
-     // Get island conditions, e.g., client:visible, client:idle
-    // If these exist, wait for the conditions to be met before the next steps
+     // Ottieni le condizioni dell'island, ad esempio, client:visible, client:idle
+    // Se queste esistono, aspetta che le condizioni siano soddisfatte prima dei passaggi successivi
     const relevantChildTemplates = this.getTemplates();
     this.replaceTemplates(relevantChildTemplates);
   }
 ```
 
-To manage our island loading conditions, let’s introduce a new `Conditions` class as shown below:
+Per gestire le condizioni di caricamento della nostra island, introduciamo una nuova classe `Conditions` come mostrato di seguito:
 
 ```js
 // 📂 mini-island.js
@@ -823,34 +821,34 @@ To manage our island loading conditions, let’s introduce a new `Conditions` cl
 // ...
 class Conditions {}
 
-// same existing code ...
+// stesso codice esistente ...
 if ("customElements" in window) {
   window.customElements.define(MiniIsland.tagName, MiniIsland);
 } else {
   console.error(
-    "Island cannot be initiated because Window.customElements is unavailable."
+    "Island non può essere avviata perché Window.customElements non è disponibile."
   );
 }
 ```
 
-Within `Conditions`, we will introduce a static property that’s a key-value representation of the `client:` attribute and async methods.
+All'interno di `Conditions`, introdurremo una proprietà statica che è una rappresentazione chiave-valore dell'attributo `client:` e dei metodi asincroni.
 
 <figure>
-    <img src="images/ch3/attr-promise.png" width="80%" alt="An object with key-value corresponding to attribute and promise condition." align="center">
-    <figcaption><em>An object with key-value corresponding to attribute and promise condition.</em></figcaption>
+    <img src="images/ch3/attr-promise.png" width="80%" alt="Un oggetto con chiave-valore corrispondente all'attributo e alla condizione della promessa." align="center">
+    <figcaption><em>Un oggetto con chiave-valore corrispondente all'attributo e alla condizione della promessa.</em></figcaption>
     <br><br><br>
 </figure>
 
-Our conditions will be fulfilled at a later unknown time. So, we will represent these with async functions. These async functions will return promises that are resolved when the associated condition is met.
+Le nostre condizioni saranno soddisfatte in un momento successivo sconosciuto. Quindi, le rappresenteremo con funzioni asincrone. Queste funzioni asincrone restituiranno promesse che verranno risolte quando la condizione associata sarà soddisfatta.
 
-Here’s the representation of this in code:
+Ecco la rappresentazione di questo in codice:
 
 ```js
 // // 📂 mini-island.js
 // ...
 class Conditions {
   /**
-   * A map of loading conditions and their respective async methods
+   * Una mappa delle condizioni di caricamento e dei rispettivi metodi asincroni
    */
   static map = {
     idle: Conditions.waitForIdle,
@@ -872,11 +870,11 @@ class Conditions {
 }
 ```
 
-At the moment, the promises resolve immediately. However, let’s go ahead and flesh out our use case for `client:visible`.
+Al momento, le promesse si risolvono immediatamente. Tuttavia, andiamo avanti e sviluppiamo il nostro caso d'uso per `client:visible`.
 
-First, we will expose a `getConditions` method on the `Conditions` class. The method will check if a certain DOM node (in our case, our `mini-island`) has an attribute in the form of `client:${condition}`.
+Innanzitutto, esporremo un metodo `getConditions` sulla classe `Conditions`. Il metodo controllerà se un determinato nodo DOM (nel nostro caso, la nostra `mini-island`) ha un attributo nella forma di `client:${condition}`.
 
-Below’s the annotated implementation:
+Ecco l'implementazione annotata:
 
 ```js
 // 📂 mini-island.js
@@ -885,40 +883,40 @@ class Conditions {
   // ...
   static getConditions(node) {
     /**
-     * The result variable will hold the
-     * key:value representing condition:attribute.
-     * e.g., For <mini-island client:visible>
-     * result should be { visible: "" }
-     * and for <mini-island client:media="(max-width: 400px)" />
-     * result should be { media: "(max-width: 400px)" }
+     * La variabile result conterrà il
+     * chiave:valore che rappresenta condition:attribute.
+     * ad esempio, per <mini-island client:visible>
+     * result dovrebbe essere { visible: "" }
+     * e per <mini-island client:media="(max-width: 400px)" />
+     * result dovrebbe essere { media: "(max-width: 400px)" }
      */
     let result = {};
 
     /**
-     * Loop over all keys of the static map,
-     *, i.e., ["idle", "visible", "media"]
+     * Cicla su tutte le chiavi della mappa statica,
+     *, cioè ["idle", "visible", "media"]
      */
     for (const condition of Object.keys(Conditions.map)) {
       /**
-       * Check if the node has the attribute
-       * of the form "client:${key}".
+       * Controlla se il nodo ha l'attributo
+       * della forma "client:${key}".
        */
       if (node.hasAttribute(`client:${condition}`)) {
         /**
-         * If the node has the attribute...
-         * save the condition (key) - attribute (value)
-         * to the result object
+         * Se il nodo ha l'attributo...
+         * salva la condizione (chiave) - attributo (valore)
+         * nell'oggetto result
          */
         result[condition] = node.getAttribute(`client:${condition}`);
       }
     }
-    /** return the result */
+    /** restituisci il result */
     return result;
   }
 }
 ```
 
-Next, we will expose a `hasConditions` method responsible for checking if an island has one or more conditions:
+Successivamente, esporremo un metodo `hasConditions` responsabile di controllare se un'island ha una o più condizioni:
 
 ```js
 // 📂 mini-island.js
@@ -927,23 +925,23 @@ class Conditions {
   // ...
   static hasConditions(node) {
     /**
-     * Using the "getConditions" static class method, retrieve
-     * a conditions attributes map
+     * Utilizzando il metodo di classe statica "getConditions", recupera
+     * una mappa degli attributi delle condizioni
      */
     const conditionAttributesMap = Conditions.getConditions(node);
 
     /**
-     * Check the length of the result keys to determine if there are
-     * any loading conditions on the node
+     * Controlla la lunghezza delle chiavi del result per determinare se ci sono
+     * condizioni di caricamento sul nodo
      */
     return Object.keys(conditionAttributesMap).length > 0;
   }
 }
 ```
 
-With `hasConditions` and `getConditions` ready, let’s go ahead and use these within the `MiniIsland` hydrate method.
+Con `hasConditions` e `getConditions` pronti, andiamo avanti e utilizziamoli all'interno del metodo `hydrate` di `MiniIsland`.
 
-First, here’s the current state of the `hydrate` method.
+Innanzitutto, ecco lo stato attuale del metodo `hydrate`.
 
 ```js
 // 📂 mini-island.js
@@ -958,7 +956,7 @@ class MiniIsland extends HTMLElement {
 }
 ```
 
-Now, update the method with the following. I have provided annotations to make it easier to understand.
+Ora, aggiorna il metodo con quanto segue. Ho fornito annotazioni per renderlo più facile da capire.
 
 ```js
 // 📂 mini-island.js
@@ -967,41 +965,41 @@ class MiniIsland extends HTMLElement {
   // ...
   async hydrate() {
     /**
-     * conditions will hold an array of potential
-     * promises to be resolved before hydration
+     * conditions conterrà un array di potenziali
+     * promesse da risolvere prima dell'idratazione
      */
     const conditions = [];
 
     /**
-     * Get the condition - attribute value map
-     * NB: the argument passed to
-     * `Conditions.getConditions` is the island node
+     * Ottieni la mappa delle condizioni - valore dell'attributo
+     * NB: l'argomento passato a
+     * `Conditions.getConditions` è il nodo dell'island
      */
     let conditionAttributesMap = Conditions.getConditions(this);
 
     /**
-     * Loop over the conditionAttributesMap variable
+     * Cicla sulla variabile conditionAttributesMap
      */
     for (const condition in conditionAttributesMap) {
       /**
-       * Grab the condition async function from the static map
-       * Remember that the function that returns a promise when invoked
+       * Prendi la funzione asincrona della condizione dalla mappa statica
+       * Ricorda che la funzione restituisce una promessa quando invocata
        */
       const conditionFn = Conditions.map[condition];
 
       /**
-       * Check if the condition function exists
+       * Controlla se la funzione della condizione esiste
        */
       if (conditionFn) {
         /**
-         * Invoke the condition function with two arguments:
-         * (1) The value of the condition attribute set on the node
-         * For example:
-         * for <mini-island client:visible /> this is an empty string ""
-         * for <mini-island client:media="(max-width: 400px)" />
-         * This is the string "(max-width: 400px)"
+         * Invoca la funzione della condizione con due argomenti:
+         * (1) Il valore dell'attributo della condizione impostato sul nodo
+         * Ad esempio:
+         * per <mini-island client:visible /> questo è una stringa vuota ""
+         * per <mini-island client:media="(max-width: 400px)" />
+         * Questa è la stringa "(max-width: 400px)"
          *
-         * (2) The node, i.e., the island DOM node
+         * (2) Il nodo, cioè il nodo DOM dell'island
          */
         const conditionPromise = conditionFn(
           conditionAttributesMap[condition],
@@ -1009,24 +1007,24 @@ class MiniIsland extends HTMLElement {
         );
 
         /**
-         * append the promise to the conditions array
+         * aggiungi la promessa all'array delle conditions
          */
 
         conditions.push(conditionPromise);
       }
 
       /**
-       * Await all promise conditions to be
-       * resolved before replacing the template nodes
+       * Attendi che tutte le promesse delle condizioni siano
+       * risolte prima di sostituire i nodi del template
        */
       await Promise.all(conditions);
       /**
-       * Retrieve the relevant <template> child elements of the island
+       * Recupera gli elementi figlio <template> rilevanti dell'island
        */
       const relevantChildTemplates = this.getTemplates();
       /**
-       * Grab the DOM subtree in the template
-       * and replace the template with live content
+       * Prendi il sottoalbero del DOM nel template
+       * e sostituisci il template con il contenuto live
        */
       this.replaceTemplates(relevantChildTemplates);
     }
@@ -1034,13 +1032,13 @@ class MiniIsland extends HTMLElement {
 }
 ```
 
-At the moment, remember that our condition promises in `Conditions` resolve immediately.
+Al momento, ricorda che le nostre promesse delle condizioni in `Conditions` si risolvono immediatamente.
 
-Before we test our solution, we must satisfy the condition for the `client:visible` attribute.
+Prima di testare la nostra soluzione, dobbiamo soddisfare la condizione per l'attributo `client:visible`.
 
-How do we ensure that the island is visible?
+Come facciamo a garantire che l'island sia visibile?
 
-The best solution here is to use the `IntersectionObserver` API[^10]. Let’s take advantage of that as shown below:
+La soluzione migliore qui è utilizzare l'API `IntersectionObserver`[^10]. Sfruttiamola come mostrato di seguito:
 
 ```js
 // 📂 mini-island.js
@@ -1049,50 +1047,50 @@ class Conditions {
   // ...
   /**
    *
-   * @param noop - the value of the condition attribute.
-   * This is named "noop" as it is not relevant in this condition, i.e.,
-   * as per our API, client:visible always has a falsy attribute value, e.g.,
+   * @param noop - il valore dell'attributo della condizione.
+   * Questo è chiamato "noop" poiché non è rilevante in questa condizione, cioè,
+   * come per la nostra API, client:visible ha sempre un valore di attributo falso, ad esempio,
    * ✅ <mini-island client:visible />
    * ❌ <mini-island client:visible={some-value} />
-   * @param el - the node element.
-   * This represents our island DOM node passed during hydration
-   * @returns - a Promise that resolves when "el" is visible
-   * NB: relies on the Intersection Observer API
+   * @param el - l'elemento nodo.
+   * Questo rappresenta il nostro nodo DOM dell'island passato durante l'idratazione
+   * @returns - una Promessa che si risolve quando "el" è visibile
+   * NB: si basa sull'API Intersection Observer
    */
   static waitForVisible(noop, el) {
     /**
-     * If the Intersection Observer API is not available,
-     * go ahead and exit immediately.
+     * Se l'API Intersection Observer non è disponibile,
+     * vai avanti ed esci immediatamente.
      */
     if (!("IntersectionObserver" in window)) {
       return;
     }
 
     /**
-     * Otherwise, set up a new Promise that is resolved when the
-     * node parameter (our island DOM node) is visible
+     * Altrimenti, imposta una nuova Promessa che si risolve quando il
+     * parametro nodo (il nostro nodo DOM dell'island) è visibile
      */
     return new Promise((resolve) => {
       let observer = new IntersectionObserver((entries) => {
         let [entry] = entries;
 
         /**
-         * is it visible?
+         * è visibile?
          */
         if (entry.isIntersecting) {
           /**
-           * remove observer
+           * rimuovi l'osservatore
            */
           observer.unobserve(entry.target);
           /**
-           * resolve promise
+           * risolvi la promessa
            */
           resolve();
         }
       });
 
       /**
-       * set up the observer on the "el" argument
+       * imposta l'osservatore sull'argomento "el"
        */
       observer.observe(el);
     });
@@ -1100,40 +1098,40 @@ class Conditions {
 }
 ```
 
-This is excellent work!
+Questo è un ottimo lavoro!
 
-Return to the demo `initial.html` application running in your browser, refresh, and notice how the island behaves.
+Torna all'applicazione demo `initial.html` in esecuzione nel tuo browser, aggiorna e nota come si comporta l'island.
 
-The island is no longer hydrated until we scroll down and the island is visible 🎉
+L'island non viene più idratata fino a quando non scorriamo verso il basso e l'island è visibile 🎉
 
-Well done, mate! Give yourself a round of applause and a cuppa tea. We’ve smashed it! Take a pause if you need one, and let’s get on the next set of requirements when you’re ready.
+Ben fatto, amico! Datti una pacca sulla spalla e prenditi una tazza di tè. Abbiamo fatto un ottimo lavoro! Fai una pausa se ne hai bisogno e passiamo al prossimo set di requisiti quando sei pronto.
 
-### Supporting the client:idle and client:media conditions
+### Supportare le condizioni client:idle e client:media
 
-We have a pretty robust solution within the `hydrate` method. So, to support more loading conditions, we have to flesh out the other condition promises.
+Abbiamo una soluzione abbastanza robusta all'interno del metodo `hydrate`. Quindi, per supportare più condizioni di caricamento, dobbiamo sviluppare le altre promesse delle condizioni.
 
 #### waitForIdle
 
-Take a pause and consider how we should do this. For example, what heuristic do we rely on the determine when the browser is “idle”?
+Fai una pausa e considera come dovremmo fare questo. Ad esempio, su quale euristica ci basiamo per determinare quando il browser è "idle"?
 
-It begs the question, what’s “idle” in this case?
+Sorge la domanda, cos'è "idle" in questo caso?
 
-Well, for our implementation, the definition of idle is when the browser is not actively loading any resources, and no latency-critical events, such as animation and input responses, are in progress.
+Bene, per la nostra implementazione, la definizione di idle è quando il browser non sta caricando attivamente risorse e non sono in corso eventi critici per la latenza, come animazioni e risposte agli input.
 
-To achieve this, we will rely on two properties
-(i) The `document.readyState` event [^11]
+Per ottenere questo, ci baseremo su due proprietà
+(i) L'evento `document.readyState` [^11]
 
-If the value of this event is `complete`, the document and all sub-resources have finished loading. This includes all dependent resources such as stylesheets, scripts, iframes, and images.
+Se il valore di questo evento è `complete`, il documento e tutte le sotto-risorse hanno terminato il caricamento. Questo include tutte le risorse dipendenti come fogli di stile, script, iframe e immagini.
 
-Listening to this event ensures we hydrate the island when all other essential assets have been downloaded.
+Ascoltare questo evento garantisce che idratiamo l'island quando tutte le altre risorse essenziali sono state scaricate.
 
-(ii) The `window.requestIdleCallback()` method [^12]
+(ii) Il metodo `window.requestIdleCallback()` [^12]
 
-By definition, the `window.requestIdleCallback()` method will queue a function to be called when a browser is idle. This ensures the function is only executed when the browser handles no latency-critical event.
+Per definizione, il metodo `window.requestIdleCallback()` metterà in coda una funzione da chiamare quando un browser è inattivo. Questo garantisce che la funzione venga eseguita solo quando il browser non gestisce eventi critici per la latenza.
 
-Let’s put these together and create a promise that resolves when the `document.readyState` event is `complete`, and no latency-critical events are being handled.
+Mettiamo insieme questi elementi e creiamo una promessa che si risolve quando l'evento `document.readyState` è `complete` e non sono in corso eventi critici per la latenza.
 
-Here’s the implementation below:
+Ecco l'implementazione annotata:
 
 ```js
 // 📂 mini-island.js
@@ -1143,28 +1141,28 @@ class Conditions {
   static waitForIdle() {
     const onLoad = new Promise((resolve) => {
       /**
-       * The document.readyState property
-       * describes the loading state of the document.
+       * La proprietà document.readyState
+       * descrive lo stato di caricamento del documento.
        */
       if (document.readyState !== "complete") {
         /**
-         * Set up an event listener for the "load" event.
-         * The load event is fired when the whole page
-         * has loaded, including all dependent resources
-         * such as stylesheets, scripts, iframes, and
-         * images.
+         * Imposta un listener per l'evento "load".
+         * L'evento load viene attivato quando l'intera pagina
+         * è stata caricata, comprese tutte le risorse dipendenti
+         * come fogli di stile, script, iframe e
+         * immagini.
          */
         window.addEventListener(
           "load",
           () => {
             /**
-             * resolve this promise once the "load" event is fired.
+             * risolvi questa promessa una volta che l'evento "load" è stato attivato.
              */
             resolve();
           },
           /**
-           * Remove the listener after the first
-           * invocation of the "load" event.
+           * Rimuovi il listener dopo la prima
+           * invocazione dell'evento "load".
            */
           { once: true }
         );
@@ -1174,63 +1172,63 @@ class Conditions {
     });
 
     /**
-     * The window.requestIdleCallback() method queues a
-     * function to be called during a browser's idle periods.
-     * This enables developers to perform background
-     * and low-priority work on the main event loop
+     * Il metodo window.requestIdleCallback() mette in coda una
+     * funzione da chiamare durante i periodi di inattività di un browser.
+     * Questo consente agli sviluppatori di eseguire lavori in background
+     * e a bassa priorità sul ciclo principale degli eventi
      */
 
     const onIdle = new Promise((resolve) => {
       /**
-       * Check for "requestIdleCallback" support
+       * Controlla il supporto per "requestIdleCallback"
        */
       if ("requestIdleCallback" in window) {
         requestIdleCallback(() => {
           /**
-           * pass the promise resolve function
-           * as the operation to be queued
+           * passa la funzione di risoluzione della promessa
+           * come operazione da mettere in coda
            */
           resolve();
         });
       } else {
         /**
-         * resolve the promise immediately
-         * if requestIdleCallback isn't supported
+         * risolvi la promessa immediatamente
+         * se requestIdleCallback non è supportato
          */
         resolve();
       }
     });
 
     /**
-     * waitForIdle will wait for both
-     * promises to be resolved, i.e., onIdle and onLoad
+     * waitForIdle attenderà che entrambe le
+     * promesse siano risolte, cioè onIdle e onLoad
      */
     return Promise.all([onIdle, onLoad]);
   }
 }
 ```
 
-Now, go to the `initial.html` demo file and update the file as shown below:
+Ora, vai al file demo `initial.html` e aggiorna il file come mostrato di seguito:
 
 ```html
 <!-- 📂 demos/initial.html -->
 <!DOCTYPE html>
 <html lang="en">
   <!-- ... -->
-  <!-- content unchanged -->
+  <!-- contenuto invariato -->
   <body>
-    <h1>Initial island demo</h1>
+    <h1>Demo iniziale dell'island</h1>
     <img
       src="https://raw.githubusercontent.com/ohansemmanuel/larder/main/large_image.jpeg"
-      alt="34MB large satellite image from Effigis."
+      alt="Immagine satellitare grande da 34MB di Effigis."
     />
 
     <mini-island client:idle>
-      <p>Hello island</p>
+      <p>Ciao island</p>
 
       <template data-island>
         <script type="module">
-          console.warn("THIS IS A WARNING FROM AN ISLAND");
+          console.warn("QUESTO È UN AVVISO DA UN'ISLAND");
         </script>
       </template>
     </mini-island>
@@ -1238,31 +1236,31 @@ Now, go to the `initial.html` demo file and update the file as shown below:
 </html>
 ```
 
-Note that we’ve introduced a large `34MB` image from [Effigis](https://effigis.com/en/solutions/satellite-images/satellite-image-samples/) and passed a `client:idle` attribute to `<mini-island>`.
+Nota che abbiamo introdotto una grande immagine da `34MB` da [Effigis](https://effigis.com/en/solutions/satellite-images/satellite-image-samples/) e passato un attributo `client:idle` a `<mini-island>`.
 
-> Consider downloading the large image and referencing it locally instead of hitting the GitHub servers repeatedly.
+> Considera di scaricare l'immagine grande e di farvi riferimento localmente invece di colpire ripetutamente i server di GitHub.
 
-The large image will keep the browser busy for some time. Before testing this in the browser, I suggest disabling the browser cache via developer tools.
+La grande immagine terrà occupato il browser per un po' di tempo. Prima di testare questo nel browser, ti suggerisco di disabilitare la cache del browser tramite gli strumenti per sviluppatori.
 
 <figure>
-    <img src="images/ch3/CleanShot%202023-05-15%20at%2011.43.31.png" width="70%" alt="The disable cache property in Firefox." align="center">
-    <figcaption><em>The disable cache property in Firefox.</em></figcaption>
+    <img src="images/ch3/CleanShot%202023-05-15%20at%2011.43.31.png" width="70%" alt="La proprietà di disabilitazione della cache in Firefox." align="center">
+    <figcaption><em>La proprietà di disabilitazione della cache in Firefox.</em></figcaption>
     <br><br><br>
 </figure>
 
-Open the page in the browser and notice how the script is not invoked until the browser has finished loading the large image and is in an idle state.
+Apri la pagina nel browser e nota come lo script non viene inizializzato fino a quando il browser non ha terminato il caricamento della grande immagine ed è in uno stato di inattività.
 
-This is great!
+Questo è fantastico!
 
-Instead of potentially allowing non-priority Javascript code to compete for the browser resources, we’ve shelved that to be initialised later during the browser’s idle period.
+Invece di potenzialmente consentire al codice Javascript non prioritario di competere per le risorse del browser, lo abbiamo messo da parte per essere inizializzato in seguito durante il periodo di inattività del browser.
 
 #### waitForMedia
 
-The media condition is fascinating. The island is only hydrated when a CSS media query is met. This is useful for mobile toggles or other elements only visible on specific screen sizes.
+La condizione media è affascinante. L'island viene idratata solo quando una query media CSS è soddisfatta. Questo è utile per i toggle mobili o altri elementi visibili solo su dimensioni dello schermo specifiche.
 
-We will leverage the `window.matchMedia()` to determine if the document matches the media query string.
+Sfrutteremo `window.matchMedia()` per determinare se il documento corrisponde alla stringa della query media.
 
-Here’s the annotated implementation:
+Ecco l'implementazione annotata:
 
 ```js
 // 📂 mini-island.js
@@ -1270,20 +1268,20 @@ Here’s the annotated implementation:
 class Conditions {
   /**
    *
-   * @param {*} query - the query string
-   * passed to the client:media attribute
-   * @returns Promise that resolves when
-   * the document matches the passed CSS media query
+   * @param {*} query - la stringa della query
+   * passata all'attributo client:media
+   * @returns Promessa che si risolve quando
+   * il documento corrisponde alla query media CSS passata
    */
   static waitForMedia(query) {
     /**
-     * window.matchMedia(query) returns A MediaQueryList object.
-     * This object stores information on a media query
-     * applied to a document and one of the properties
-     * on this object is "matches" - a boolean for
-     * whether the document matches the media query or not.
-     * Create a new simple object of similar form, i.e.,
-     * with a "matches" property
+     * window.matchMedia(query) restituisce un oggetto MediaQueryList.
+     * Questo oggetto memorizza informazioni su una query media
+     * applicata a un documento e una delle proprietà
+     * su questo oggetto è "matches" - un booleano per
+     * se il documento corrisponde alla query media o meno.
+     * Crea un nuovo oggetto semplice di forma simile, cioè,
+     * con una proprietà "matches"
      */
     let queryList = {
       matches: true,
@@ -1291,15 +1289,15 @@ class Conditions {
 
     if (query && "matchMedia" in window) {
       /** 
-       Override our stub with the actual query list
+       Sovrascrivi il nostro stub con l'elenco delle query effettive
      */
       queryList = window.matchMedia(query);
     }
 
     /**
-     * If matchMedia isn't supported or the
-     * query is truthy, return immediately
-     * e.g., truthy if matchMedia isn't in the window object
+     * Se matchMedia non è supportato o la
+     * query è veritiera, restituisci immediatamente
+     * ad esempio, veritiera se matchMedia non è nell'oggetto window
      */
     if (queryList.matches) {
       return;
@@ -1307,8 +1305,8 @@ class Conditions {
 
     return new Promise((resolve) => {
       /**
-       * Set a new listener on the queryList object
-       * and resolve the promise when there's a match
+       * Imposta un nuovo listener sull'oggetto queryList
+       * e risolvi la promessa quando c'è una corrispondenza
        */
       queryList.addListener((e) => {
         if (e.matches) {
@@ -1320,21 +1318,21 @@ class Conditions {
 }
 ```
 
-With this in place, we may update the `initial.html` demo file to the following:
+Con questo in atto, possiamo aggiornare il file demo `initial.html` al seguente:
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
-  <!-- content remains the same -->
+  <!-- contenuto invariato -->
   <body>
-    <h1>Initial island demo</h1>
+    <h1>Demo iniziale dell'island</h1>
 
     <mini-island client:media="(max-width: 400px)">
-      <p>Hello island</p>
+      <p>Ciao island</p>
 
       <template data-island>
         <script type="module">
-          console.warn("THIS IS A WARNING FROM AN ISLAND");
+          console.warn("QUESTO È UN AVVISO DA UN'ISLAND");
         </script>
       </template>
     </mini-island>
@@ -1342,21 +1340,21 @@ With this in place, we may update the `initial.html` demo file to the following:
 </html>
 ```
 
-Now refresh the page in your browser and notice how the script is never initialised until you resize your browser window to match the css query, i.e., a maximum width of `400px`.
+Ora aggiorna la pagina nel tuo browser e nota come lo script non viene mai inizializzato fino a quando non ridimensioni la finestra del browser per soddisfare la query CSS, cioè una larghezza massima di `400px`.
 
-### Supporting frameworks: Vue, Petite-vue and Preact
+### Supportare i framework: Vue, Petite-vue e Preact
 
-Our `<mini-island>` implementation is simple yet effective. However, you may not appreciate it until you’ve seen it used with other frameworks. Coincidentally, this is also a part of our objectives, i.e., to develop a framework-agnostic solution.
+La nostra implementazione `<mini-island>` è semplice ma efficace. Tuttavia, potresti non apprezzarla fino a quando non l'hai vista utilizzata con altri framework. Coincidentalmente, questo è anche uno dei nostri obiettivi, cioè sviluppare una soluzione indipendente dal framework.
 
-The following sections show framework examples utilising `<mini-island>`. To do this, we will build out the same framework user interface in the form of a simple counter.
+Le seguenti sezioni mostrano esempi di framework che utilizzano `<mini-island>`. Per fare questo, costruiremo la stessa interfaccia utente del framework sotto forma di un semplice contatore.
 
 #### Vue
 
-Vue is a Javascript framework for building user interfaces. Vue’s mental model builds on top of standard HTML, CSS and Javascript, making it easy to understand for most people.
+Vue è un framework Javascript per la costruzione di interfacce utente. Il modello mentale di Vue si basa su HTML, CSS e Javascript standard, rendendolo facile da capire per la maggior parte delle persone.
 
-As expected of a modern UI framework, Vue is declarative and reactive.
+Come previsto da un moderno framework UI, Vue è dichiarativo e reattivo.
 
-Let’s go ahead and build a counter application leveraging Vue and `<mini-island>` as shown below:
+Andiamo avanti e costruiamo un'applicazione contatore sfruttando Vue e `<mini-island>` come mostrato di seguito:
 
 ```html
 <!-- 📂 demos/vue.html -->
@@ -1367,7 +1365,7 @@ Let’s go ahead and build a counter application leveraging Vue and `<mini-islan
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vue mini-island demo</title>
+    <title>Demo mini-island Vue</title>
 
     <script type="module">
       import "../mini-island.js";
@@ -1375,15 +1373,16 @@ Let’s go ahead and build a counter application leveraging Vue and `<mini-islan
   </head>
   <body>
     <h1>Vue</h1>
-    <mark>This is a vue counter </mark>
+    <mark>Questo è un contatore Vue </mark>
 
     <p>
-      By default, this button does not load any Javascript and isn't hydrated.
+      Per impostazione predefinita, questo pulsante non carica alcun Javascript
+      e non è idratato.
     </p>
 
     <p>
-      Resize your browser to match the media query:
-      <code>(max-width: 400px)</code> to hydrate the island
+      Ridimensiona il tuo browser per soddisfare la query media:
+      <code>(max-width: 400px)</code> per idratare l'island
     </p>
 
     <mini-island client:media="(max-width: 400px)">
@@ -1396,7 +1395,7 @@ Let’s go ahead and build a counter application leveraging Vue and `<mini-islan
             <div>
               <span v-html="count">0</span>
               <span>-</span>
-              <span>clicks</span>
+              <span>clic</span>
             </div>
           </div>
         </button>
@@ -1416,10 +1415,10 @@ Let’s go ahead and build a counter application leveraging Vue and `<mini-islan
 </html>
 ```
 
-It’s okay if you do not understand the Vue code snippets. What’s important is the following:
+Va bene se non capisci i frammenti di codice Vue. Ciò che è importante è il seguente:
 
-- The HTML markup is rendered as soon as the HTML page is loaded and parsed.
-- This includes the static counter markup within `mini-island`, i.e.,
+- Il markup HTML viene renderizzato non appena la pagina HTML viene caricata e analizzata.
+- Questo include il markup del contatore statico all'interno di `mini-island`, cioè
 
   ```html
   <div id="vue-app">
@@ -1431,17 +1430,17 @@ It’s okay if you do not understand the Vue code snippets. What’s important i
         <div>
           <span v-html="count">0</span>
           <span>-</span>
-          <span>clicks</span>
+          <span>clic</span>
         </div>
       </div>
     </button>
   </div>
   ```
 
-- However, the counter is not hydrated at this point. So, clicking the counter will not increase the count. This is because Vue hasn’t been loaded, and the counter button is not yet hydrated.
-- Consider the loading condition set on the island, i.e., `client:media="(max-width: 400px)"`.
-- Now, resize your browser (use the developer tools) to a width less than `400px` to hydrate the island.
-- This will import Vue and hydrate the counter. Here’s the code responsible for within the island `template`:
+- Tuttavia, il contatore non è idratato a questo punto. Quindi, cliccando sul contatore non aumenterà il conteggio. Questo perché Vue non è stato caricato e il pulsante del contatore non è ancora idratato.
+- Considera la condizione di caricamento impostata sull'island, cioè `client:media="(max-width: 400px)"`
+- Ora, ridimensiona il tuo browser (usa gli strumenti per sviluppatori) a una larghezza inferiore a `400px` per idratare l'island.
+- Questo importerà Vue e idraterà il contatore. Ecco il codice responsabile all'interno del template dell'island:
 
   ```html
   <template data-island>
@@ -1455,15 +1454,15 @@ It’s okay if you do not understand the Vue code snippets. What’s important i
   </template>
   ```
 
-- The counter should now be hydrated; we may now click to our heart’s content.
+- Il contatore dovrebbe ora essere idratato; possiamo ora cliccare a nostro piacimento.
 
 #### Petite-vue
 
-From the official Vue [documentation](https://vuejs.org/guide/extras/ways-of-using-vue.html#standalone-script), Vue also provides an alternative distribution called petite-vue that is optimised for progressively enhancing existing HTML.
+Dalla documentazione ufficiale di Vue [documentazione](https://vuejs.org/guide/extras/ways-of-using-vue.html#standalone-script), Vue fornisce anche una distribuzione alternativa chiamata petite-vue che è ottimizzata per migliorare progressivamente l'HTML esistente.
 
-This is perfect for our use case.
+Questo è perfetto per il nostro caso d'uso.
 
-Let’s go ahead and create a similar demo using `petite-vue` as shown below:
+Andiamo avanti e creiamo una demo simile utilizzando `petite-vue` come mostrato di seguito:
 
 ```html
 <!-- 📂 demos/petite-vue.html -->
@@ -1474,7 +1473,7 @@ Let’s go ahead and create a similar demo using `petite-vue` as shown below:
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vue mini-island demo</title>
+    <title>Demo mini-island Vue</title>
 
     <script type="module">
       import "../mini-island.js";
@@ -1482,15 +1481,16 @@ Let’s go ahead and create a similar demo using `petite-vue` as shown below:
   </head>
   <body>
     <h1>Petite-vue</h1>
-    <mark>This is a petite-vue counter </mark>
+    <mark>Questo è un contatore petite-vue </mark>
 
     <p>
-      By default, this button does not load any Javascript and isn't hydrated.
+      Per impostazione predefinita, questo pulsante non carica alcun Javascript
+      e non è idratato.
     </p>
 
     <p>
-      Resize your browser to match the media query:
-      <code>(max-width: 400px)</code> to hydrate the island
+      Ridimensiona il tuo browser per soddisfare la query media:
+      <code>(max-width: 400px)</code> per idratare l'island
     </p>
 
     <mini-island client:media="(max-width: 400px)">
@@ -1503,7 +1503,7 @@ Let’s go ahead and create a similar demo using `petite-vue` as shown below:
             <div>
               <span v-html="count">0</span>
               <span>-</span>
-              <span>clicks</span>
+              <span>clic</span>
             </div>
           </div>
         </button>
@@ -1521,11 +1521,11 @@ Let’s go ahead and create a similar demo using `petite-vue` as shown below:
 </html>
 ```
 
-Apart from a few changes, the code above is identical to the standard Vue API.
-Here’s how this works:
+A parte alcune modifiche, il codice sopra è identico all'API Vue standard.
+Ecco come funziona:
 
-- The HTML markup is rendered as soon as the HTML page is loaded and parsed.
-- This includes the static counter markup within `mini-island`, i.e.,
+- Il markup HTML viene renderizzato non appena la pagina HTML viene caricata e analizzata.
+- Questo include il markup del contatore statico all'interno di `mini-island`, cioè
 
   ```html
   <div id="vue-app" v-scope="{ count: 0 }">
@@ -1537,18 +1537,18 @@ Here’s how this works:
         <div>
           <span v-html="count">0</span>
           <span>-</span>
-          <span>clicks</span>
+          <span>clic</span>
         </div>
       </div>
     </button>
   </div>
   ```
 
-- NB: the significant difference in the code above is the introduction of the `v-scope` attribute to hold our count data variable.
-- The counter, however, is not hydrated at this point. So, clicking the counter will not increase the count. This is because petite-vue hasn’t been loaded, and the counter button is not yet hydrated.
-- Consider the loading condition set on the island, i.e., `client:media="(max-width: 400px)"`
-- Now, resize your browser (take advantage of the developer tools) to a width less than `400px` to hydrate the island.
-- This will import Petite-vue and hydrate the counter. Here’s the code responsible for within the island `template`:
+- NB: la differenza significativa nel codice sopra è l'introduzione dell'attributo `v-scope` per contenere la nostra variabile di dati count.
+- Tuttavia, il contatore non è idratato a questo punto. Quindi, cliccando sul contatore non aumenterà il conteggio. Questo perché petite-vue non è stato caricato e il pulsante del contatore non è ancora idratato.
+- Considera la condizione di caricamento impostata sull'island, cioè `client:media="(max-width: 400px)"`
+- Ora, ridimensiona il tuo browser (sfrutta gli strumenti per sviluppatori) a una larghezza inferiore a `400px` per idratare l'island.
+- Questo importerà Petite-vue e idraterà il contatore. Ecco il codice responsabile all'interno del template dell'island:
 
   ```html
   <template data-island>
@@ -1560,13 +1560,13 @@ Here’s how this works:
   </template>
   ```
 
-- The counter should now be hydrated; we may now click to our heart’s content.
+- Il contatore dovrebbe ora essere idratato; possiamo ora cliccare a nostro piacimento.
 
 #### Preact
 
-Preact is a fast 3kB alternative to React with the same modern API, and it can be used in the browser without any transpiration steps.
+Preact è un'alternativa veloce da 3kB a React con la stessa API moderna e può essere utilizzato nel browser senza passaggi di trascrizione.
 
-Let’s go ahead and create a similar demo using Preact, as shown below:
+Andiamo avanti e creiamo una demo simile utilizzando Preact, come mostrato di seguito:
 
 ```html
 <!-- 📂 demos/preact.html -->
@@ -1577,7 +1577,7 @@ Let’s go ahead and create a similar demo using Preact, as shown below:
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Preact mini-island demo</title>
+    <title>Demo mini-island Preact</title>
 
     <script type="module">
       import "../mini-island.js";
@@ -1586,15 +1586,18 @@ Let’s go ahead and create a similar demo using Preact, as shown below:
 
   <body>
     <h1>Preact</h1>
-    <p>This is a preact counter</p>
+    <p>Questo è un contatore preact</p>
 
-    <p>By default, this button is not rendered or hydrated</p>
+    <p>
+      Per impostazione predefinita, questo pulsante non viene renderizzato o
+      idratato
+    </p>
 
     <mini-island client:idle>
       <div id="preact-app">
         <mark
-          >The counter island will be rendered and hydrated just above this mark
-          when the browser is idle</mark
+          >Il contatore island verrà renderizzato e idratato appena sopra questo
+          mark quando il browser è inattivo</mark
         >
       </div>
 
@@ -1604,7 +1607,7 @@ Let’s go ahead and create a similar demo using Preact, as shown below:
           import { useState } from "https://esm.sh/preact/hooks";
           import htm from "https://esm.sh/htm";
 
-          // Initialize htm with Preact
+          // Inizializza htm con Preact
           const html = htm.bind(h);
 
           function App(props) {
@@ -1622,7 +1625,7 @@ Let’s go ahead and create a similar demo using Preact, as shown below:
                   <div>
                     <span>${count}</span>
                     <span>-</span>
-                    <span>clicks</span>
+                    <span>clic</span>
                   </div>
                 </div>
               </button>
@@ -1635,45 +1638,45 @@ Let’s go ahead and create a similar demo using Preact, as shown below:
     </mini-island>
 
     <ul>
-      <li>The document must be completely loaded</li>
-      <li>The large image below must complete loading</li>
+      <li>Il documento deve essere completamente caricato</li>
+      <li>La grande immagine sottostante deve completare il caricamento</li>
     </ul>
 
     <img
       src="https://raw.githubusercontent.com/ohansemmanuel/larder/main/large_image.jpeg"
-      alt="34MB large satellite image from Effigis."
+      alt="Immagine satellitare grande da 34MB di Effigis."
     />
   </body>
 </html>
 ```
 
-The code above behaves differently from the previous framework examples.
+Il codice sopra si comporta diversamente dagli esempi di framework precedenti.
 
-Here’s how this works:
+Ecco come funziona:
 
-- The HTML markup is rendered after loading and parsing the HTML.
-- The counter, however, is not rendered or hydrated. This is because `mini-island` has a `client: idle` loading condition.
-- The counter will be rendered and hydrated when the browser is idle. For this to be the case, the large image in the document must complete loading.
-- Once this is loaded (including other associated document resources), Preact renders and hydrates the counter when the browser is idle.
-- The counter should now be hydrated; we may now click to our heart’s content.
+- Il markup HTML viene renderizzato dopo il caricamento e l'analisi dell'HTML.
+- Tuttavia, il contatore non viene renderizzato o idratato. Questo perché `mini-island` ha una condizione di caricamento `client: idle`.
+- Il contatore verrà renderizzato e idratato quando il browser è inattivo. Perché questo sia il caso, la grande immagine nel documento deve completare il caricamento.
+- Una volta che questo è stato caricato (comprese altre risorse del documento associate), Preact renderizza e idrata il contatore quando il browser è inattivo.
+- Il contatore dovrebbe ora essere idratato; possiamo ora cliccare a nostro piacimento.
 
-### Conclusion
+### Conclusione
 
-When it comes to performance and deciding what rendering solution works for your application, no single solution fits all applications. Depending on the application, we always have to make tradeoffs. However, the island architecture provides very performant client applications without sacrificing rich interactivity.
+Quando si tratta di prestazioni e di decidere quale soluzione di rendering funziona per la tua applicazione, non esiste una soluzione unica per tutte le applicazioni. A seconda dell'applicazione, dobbiamo sempre fare compromessi. Tuttavia, l'architettura delle islands fornisce applicazioni client molto performanti senza sacrificare l'interattività ricca.
 
-The main goal of this chapter was to peel back the perceived layer of complexity and strip down component islands to a fundamental digestible unit with `<mini-island>`.
+L'obiettivo principale di questo capitolo era svelare lo strato percepito di complessità e ridurre le component islands a un'unità fondamentale digeribile con `<mini-island>`.
 
-Now, we will take this knowledge into exploring component islands in Astro, and (almost) nothing will surprise you. That’s the definition of proper understanding!
+Ora, porteremo questa conoscenza nell'esplorazione delle component islands in Astro, e (quasi) nulla ti sorprenderà. Questa è la definizione di una comprensione adeguata!
 
-[^1]: There are other rendering techniques in between rendering on the client or server.
-[^2]: Time to first byte refers to the time between navigation to the site and when the first bytes of are received.
-[^3]: The TTI measure the duration it takes for a webpage to achieve complete interactivity.
-[^4]: When a browser displays the initial content from the DOM, it is known as the First Contentful Paint (FCP). This is the first indication to the user that the page is loading.
-[^5]: Time to first byte (TTFB): the time from when the user navigates the page to when the first bit of content comes in.
-[^6]: Web components on MDN: [https://developer.mozilla.org/en-US/docs/Web/API/Web_components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components)
-[^7]: The whole page is loaded when dependent resources such as stylesheets, scripts, iframes, and images have been fetched.
-[^8]: Leverage window.requestIdleCallback for idle state: [https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback)
-[^9]: querySelectorAll on MDN: [https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll)
-[^10]: The IntersectionObserver API on MDN [https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)
+[^1]: Esistono altre tecniche di rendering tra il rendering sul client o sul server.
+[^2]: Il tempo al primo byte si riferisce al tempo tra la navigazione al sito e quando vengono ricevuti i primi byte.
+[^3]: Il TTI misura la durata necessaria affinché una pagina web raggiunga la completa interattività.
+[^4]: Quando un browser visualizza il contenuto iniziale dal DOM, è noto come il primo paint contentful (FCP). Questo è il primo segnale per l'utente che la pagina si sta caricando.
+[^5]: Tempo al primo byte (TTFB): il tempo dalla navigazione dell'utente alla pagina fino a quando arriva il primo bit di contenuto.
+[^6]: Web components su MDN: [https://developer.mozilla.org/en-US/docs/Web/API/Web_components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components)
+[^7]: L'intera pagina è caricata quando le risorse dipendenti come fogli di stile, script, iframe e immagini sono state recuperate.
+[^8]: Sfrutta window.requestIdleCallback per lo stato di inattività: [https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback)
+[^9]: querySelectorAll su MDN: [https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll)
+[^10]: L'API IntersectionObserver su MDN [https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)
 [^11]: [https://developer.mozilla.org/en-US/docs/Web/API/Document/readyState](https://developer.mozilla.org/en-US/docs/Web/API/Document/readyState "readyState")
 [^12]: [https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback "requestIdleCallback")
