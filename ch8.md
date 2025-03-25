@@ -1,50 +1,50 @@
-# 🚀 Understanding Astro
+# 🚀 Capire Astro
 
-By [Ohans Emmanuel](https://www.ohansemmanuel.com/)
+Di [Ohans Emmanuel](https://www.ohansemmanuel.com/)
 
 <br />
 
-## Chapter 8: Build Your Own Astro Integrations
+## Capitolo 8: Crea le tue integrazioni Astro
 
-At the end of this chapter, you’ll join the order of mages who wield great power to bend Astro to their will with new functionality and behaviour.
+Alla fine di questo capitolo, entrerai nell'ordine dei maghi che possiedono un grande potere per piegare Astro alla loro volontà con nuove funzionalità e comportamenti.
 
-## What you’ll learn
+## Cosa imparerai
 
-- The relationship between Astro and the Vite module bundler
-- The different types of integrations available in Astro
-- Build your first Astro integration
-- Understand the Astro hooks lifecycle
-- Deepen your knowledge of building custom Astro feature integrations
+- La relazione tra Astro e il bundler di moduli Vite
+- I diversi tipi di integrazioni disponibili in Astro
+- Costruire la tua prima integrazione Astro
+- Comprendere il ciclo di vita degli hook di Astro
+- Approfondire la conoscenza della creazione di integrazioni di funzionalità personalizzate in Astro
 
-## Astro and Vite
+## Astro e Vite
 
-Before we dive into the beautiful world of Astro integrations, we need to know who’s powering the Astro build ship - and that’s [Vite](https://vitejs.dev/), the build tool all about speed, efficiency and flexibility. Think of Vite as our trusty co-pilot, helping us bundle our web pages and creating a lightning-fast development environment.
+Prima di immergerci nel meraviglioso mondo delle integrazioni Astro, dobbiamo sapere chi alimenta la nave di costruzione di Astro - ed è [Vite](https://vitejs.dev/), lo strumento di build tutto incentrato su velocità, efficienza e flessibilità. Pensa a Vite come al nostro fidato co-pilota, che ci aiuta a impacchettare le nostre pagine web e a creare un ambiente di sviluppo fulmineo.
 
 <figure>
-    <img src="images/ch8/astro-vite-relationship.png" width="70%" alt="The Astro Vite relationship" align="center">
-    <figcaption><em>The Astro Vite relationship.</em></figcaption>
+    <img src="images/ch8/astro-vite-relationship.png" width="70%" alt="La relazione Astro Vite" align="center">
+    <figcaption><em>La relazione Astro Vite.</em></figcaption>
     <br><br><br>
 </figure>
 
-To build the custom integrations we’re dreaming of, we may need to go beyond Astro and venture deep into Vite territory, e.g., customising the build step with Vite plugins.
+Per costruire le integrazioni personalizzate che sogniamo, potremmo dover andare oltre Astro e avventurarci nel territorio di Vite, ad esempio personalizzando la fase di build con i plugin di Vite.
 
-Now, I know this might not be very clear, especially when we start talking about Vite in the upcoming sections of this chapter. But fear not - you now know why Vite is essential to the build process, and I’ll explain with examples in the coming sections of this chapter.
+Ora, so che questo potrebbe non essere molto chiaro, soprattutto quando inizieremo a parlare di Vite nelle sezioni successive di questo capitolo. Ma non temere - ora sai perché Vite è essenziale per il processo di build, e te lo spiegherò con esempi nelle prossime sezioni di questo capitolo.
 
-## What are Astro integrations
+## Cosa sono le integrazioni Astro
 
-By definition, Astro integrations extend Astro with new functionality and behaviour within your project.
+Per definizione, le integrazioni Astro estendono Astro con nuove funzionalità e comportamenti all'interno del tuo progetto.
 
-We’ll find ourselves building three types of Astro integrations, namely:
+Ci troveremo a costruire tre tipi di integrazioni Astro, ovvero:
 
-1. **Renderers**: these integrations enable a framework component’s rendering (typically server-side rendering and client-side hydration). Examples of this include the official React, Preact and Vue Astro integrations.
-2. **Libraries**: these integrations enable external library support within Astro. Examples of this include the official Tailwind and Partytown integrations.
-3. **Features**: these are integrations that extend the behaviour of Astro in a specific way, usually to support a user-defined feature set. Examples include the official [sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/) integration that generates a sitemap[^1] when you build your Astro project.
+1. **Renderers**: queste integrazioni abilitano il rendering dei componenti di un framework (tipicamente rendering lato server e idratazione lato client). Esempi di questo includono le integrazioni ufficiali di React, Preact e Vue per Astro.
+2. **Librerie**: queste integrazioni abilitano il supporto di librerie esterne all'interno di Astro. Esempi di questo includono le integrazioni ufficiali di Tailwind e Partytown.
+3. **Funzionalità**: queste sono integrazioni che estendono il comportamento di Astro in un modo specifico, di solito per supportare un set di funzionalità definito dall'utente. Esempi includono l'integrazione ufficiale [sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/) che genera una sitemap[^1] quando costruisci il tuo progetto Astro.
 
-For most people, the majority of integration you build will be to support a particular feature, i.e., feature integrations. This will be the sole focus of this chapter. Once you have sufficient knowledge of building feature integrations, you can transfer the knowledge to library or renderer integrations.
+Per la maggior parte delle persone, la maggior parte delle integrazioni che costruirai sarà per supportare una particolare funzionalità, cioè integrazioni di funzionalità. Questo sarà l'unico focus di questo capitolo. Una volta che avrai una conoscenza sufficiente della costruzione di integrazioni di funzionalità, potrai trasferire la conoscenza alle integrazioni di librerie o renderers.
 
-Let’s get started with a contrived Astro integration.
+Iniziamo con una integrazione Astro fittizia.
 
-## Hello world. Sorry, Hello, Integration
+## Ciao mondo. Scusa, Ciao, Integrazione
 
 <br /> 
 <br />
@@ -55,41 +55,41 @@ Let’s get started with a contrived Astro integration.
 
 [![](/images/ch7/view-project.png)](https://github.com/understanding-astro/hello-astro-integration)
 
-Let’s get you acquainted with a basic hello world Astro integration. Even though we will be wielding swords and slaying dragons soon, before that, you must get introduced to the tools of the trade.
+Facciamo in modo che tu ti familiarizzi con una semplice integrazione Astro di ciao mondo. Anche se presto brandiremo spade e uccideremo draghi, prima di tutto, devi essere introdotto agli strumenti del mestiere.
 
-### Project objective
+### Obiettivo del progetto
 
-The goal for our first Astro integration is arguably straightforward: we will write a custom Astro integration that automatically logs a hello world message to the browser console on every application page.
+L'obiettivo della nostra prima integrazione Astro è probabilmente semplice: scriveremo una integrazione Astro personalizzata che registra automaticamente un messaggio di ciao mondo nella console del browser su ogni pagina dell'applicazione.
 
-Have you got it?
+Hai capito?
 
-I heard a yes!
+Ho sentito un sì!
 
-### Your first custom integration
+### La tua prima integrazione personalizzata
 
-We will approach this solution by injecting a script on every application page.
+Affronteremo questa soluzione iniettando uno script su ogni pagina dell'applicazione.
 
-How?
+Come?
 
-Where?
+Dove?
 
-When?
+Quando?
 
-Hold your horses, mate!
+Tieni i cavalli, amico!
 
-Start by beginning a new Astro project with the familiar command:
+Inizia avviando un nuovo progetto Astro con il comando familiare:
 
 ```js
 npm create astro@latest hello-astro-integration
 ```
 
-Now that you’re a pro at this name the project whatever you like, e.g., `hello-astro-integration` and use a minimal (empty) template.
+Ora che sei un professionista in questo, dai al progetto il nome che preferisci, ad esempio `hello-astro-integration` e usa un modello minimale (vuoto).
 
-Open the application directory in your favourite director and head over to the `astro.config.mjs` file.
+Apri la directory dell'applicazione nel tuo editor preferito e vai al file `astro.config.mjs`.
 
-The `astro.config.mjs` file includes configuration options for our Astro project. This is where we define integrations for our project, i.e., this is where the magic happens.
+Il file `astro.config.mjs` include le opzioni di configurazione per il nostro progetto Astro. Qui è dove definiamo le integrazioni per il nostro progetto, cioè qui è dove avviene la magia.
 
-At the moment, our `astro.config.mjs` file should be in the default empty state, as shown below:
+Al momento, il nostro file `astro.config.mjs` dovrebbe essere nello stato vuoto predefinito, come mostrato di seguito:
 
 ```js
 // 📂 astro.config.mjs
@@ -98,18 +98,18 @@ import { defineConfig } from "astro/config";
 export default defineConfig({});
 ```
 
-Let’s change that by adding an empty `integrations` list to the configuration:
+Cambiamolo aggiungendo un elenco vuoto di `integrations` alla configurazione:
 
 ```js
 // 📂 astro.config.mjs
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  integrations: [], // 👀 look here
+  integrations: [], // 👀 guarda qui
 });
 ```
 
-In a nutshell, an Astro integration is represented by an object with `name` and `hooks` properties, as shown below:
+In poche parole, una integrazione Astro è rappresentata da un oggetto con le proprietà `name` e `hooks`, come mostrato di seguito:
 
 ```js
 // 📂 astro.config.mjs
@@ -117,7 +117,7 @@ import { defineConfig } from "astro/config";
 
 // https://astro.build/config
 export default defineConfig({
-  // 👀 look here
+  // 👀 guarda qui
   integrations: [
     {
       name: "astro-hello",
@@ -127,15 +127,15 @@ export default defineConfig({
 });
 ```
 
-In the code block above, we’ve outlined the object in the `integrations` array.
+Nel blocco di codice sopra, abbiamo delineato l'oggetto nell'array `integrations`.
 
-The name of the integration is `astro-hello`. We’ll discuss hooks in the coming section, but it represents extendable “hook” points within the Astro build lifecycle process.
+Il nome dell'integrazione è `astro-hello`. Discuteremo degli hook nella sezione successiva, ma rappresenta punti di "hook" estendibili all'interno del processo di ciclo di vita della build di Astro.
 
-For example, let’s leverage the first hook in the lifecycle process called `astro:config:setup`.
+Ad esempio, sfruttiamo il primo hook nel processo di ciclo di vita chiamato `astro:config:setup`.
 
-This hook is the starting point for the entire build lifecycle. It is triggered on initialisation before Astro has resolved the project configuration. It’s the perfect place to inject scripts onto a new page or extend the project configuration before it’s resolved.
+Questo hook è il punto di partenza per l'intero ciclo di vita della build. Viene attivato all'inizializzazione prima che Astro abbia risolto la configurazione del progetto. È il luogo perfetto per iniettare script su una nuova pagina o estendere la configurazione del progetto prima che venga risolta.
 
-Let’s take advantage of that by passing it into the hooks object and pointing it to a function invoked when the hook is triggered.
+Approfittiamone passando l'hook nell'oggetto hooks e puntandolo a una funzione invocata quando l'hook viene attivato.
 
 ```js
 // 📂 astro.config.mjs
@@ -154,7 +154,7 @@ export default defineConfig({
 });
 ```
 
-Note the `options` parameter in the hook callback. It is an object with the following type definition:
+Nota il parametro `options` nel callback dell'hook. È un oggetto con la seguente definizione di tipo:
 
 ```js
 {
@@ -169,21 +169,21 @@ Note the `options` parameter in the hook callback. It is an object with the foll
 }
 ```
 
-Luckily it contains the `injectScript` method we’re interested in:
+Fortunatamente contiene il metodo `injectScript` che ci interessa:
 
 ```js
   injectScript: (stage: InjectedScriptStage, content: string) => void;
 ```
 
-`stage` denotes how the script `content` should be injected into the page, and there are four possible values [^2]: `head-inline`, `before-hydration`, `page`, and `page-ssr`.
+`stage` indica come il contenuto dello script `content` dovrebbe essere iniettato nella pagina, e ci sono quattro possibili valori [^2]: `head-inline`, `before-hydration`, `page`, e `page-ssr`.
 
-The `page` option will bundle and inject the script with other `<script>` tags defined in any Astro components on the page. The final output will eventually load this with a `<script type="module>`.
+L'opzione `page` impacchetterà e inietterà lo script con altri tag `<script>` definiti in qualsiasi componente Astro sulla pagina. L'output finale caricherà eventualmente questo con un `<script type="module>`.
 
-When I started tinkering with the integrations API, I tried silly things to get `injectScript` to work. I can confidently tell you these won’t work:
+Quando ho iniziato a sperimentare con l'API delle integrazioni, ho provato cose sciocche per far funzionare `injectScript`. Posso dirti con sicurezza che queste non funzioneranno:
 
 ```js
-// 👀 Error: Failed to parse source for import analysis
-// because the content contains invalid JS syntax.
+// 👀 Errore: Impossibile analizzare la sorgente per l'analisi dell'importazione
+// perché il contenuto contiene una sintassi JS non valida.
 injectScript("page", "console.log('Hello World')");
 
 const log = () => console.log("me");
@@ -191,9 +191,9 @@ const log = () => console.log("me");
 options.injectScript("page", "log()");
 ```
 
-This saves you the futility I experienced until I looked in the Astro source code.
+Questo ti risparmia l'inutilità che ho sperimentato fino a quando non ho guardato nel codice sorgente di Astro.
 
-The `content` string parameter in `injectScript` refers to an import path. This is as shown below:
+Il parametro `content` stringa in `injectScript` si riferisce a un percorso di importazione. Questo è mostrato di seguito:
 
 ```js
 import { defineConfig } from "astro/config";
@@ -205,7 +205,7 @@ export default defineConfig({
       name: "astro-hello",
       hooks: {
         "astro:config:setup": (options) => {
-          //  👀 "page" option with an import path
+          //  👀 opzione "page" con un percorso di importazione
           options.injectScript(
             "page",
             `import '/src/scripts/
@@ -218,9 +218,9 @@ export default defineConfig({
 });
 ```
 
-Since we’re passing an import path to the script, let’s ensure the script exists.
+Poiché stiamo passando un percorso di importazione allo script, assicuriamoci che lo script esista.
 
-Create a new script with the following content in `src/scripts/globalLog.js`:
+Crea un nuovo script con il seguente contenuto in `src/scripts/globalLog.js`:
 
 ```js
 // 📂 src/scripts/globalLog.js
@@ -232,37 +232,37 @@ const logger = () => {
 logger();
 ```
 
-The `logger` method calls the `console.log` method with a `Hello integrations` string while adding some colour[^3] to the message.
+Il metodo `logger` chiama il metodo `console.log` con una stringa `Hello integrations` aggiungendo un po' di colore[^3] al messaggio.
 
-And voila!
+E voilà!
 
-We have our first integration running as expected.
+Abbiamo la nostra prima integrazione che funziona come previsto.
 
 <figure>
-    <img src="images/ch8/CleanShot%202023-04-06%20at%2005.29.53.png" width="70%" alt="Working integration log printed in the browser console" align="center">
-    <figcaption><em>Working integration log printed in the browser console.</em></figcaption>
+    <img src="images/ch8/CleanShot%202023-04-06%20at%2005.29.53.png" width="70%" alt="Log di integrazione funzionante stampato nella console del browser" align="center">
+    <figcaption><em>Log di integrazione funzionante stampato nella console del browser.</em></figcaption>
     <br><br><br>
 </figure>
 
-We may create more pages, and the console message will be logged on every page in the application.
+Possiamo creare più pagine e il messaggio della console verrà registrato su ogni pagina dell'applicazione.
 
-### Printing a message to the server console
+### Stampa di un messaggio nella console del server
 
-Since we have hook points into the Astro build process, it is also possible to output logs to the server console.
+Poiché abbiamo punti di hook nel processo di build di Astro, è anche possibile stampare log nella console del server.
 
-This may be useful for usability or ascertaining that our custom integration works as expected.
+Questo può essere utile per l'usabilità o per accertarsi che la nostra integrazione personalizzata funzioni come previsto.
 
-At the moment, here’s the mess my server logs look like:
+Al momento, ecco come appare il disordine dei miei log del server:
 
 <figure>
-    <img src="images/ch8/CleanShot%202023-04-06%20at%2005.33.46.png" width="70%" alt="The (messy) Astro server logs" align="center">
-    <figcaption><em>The (messy) Astro server logs.</em></figcaption>
+    <img src="images/ch8/CleanShot%202023-04-06%20at%2005.33.46.png" width="70%" alt="I (disordinati) log del server Astro" align="center">
+    <figcaption><em>I (disordinati) log del server Astro.</em></figcaption>
     <br><br><br>
 </figure>
 
-Yours should look familiar. This is from the incremental process of building our first integration.
+I tuoi dovrebbero sembrare familiari. Questo è il risultato del processo incrementale di costruzione della nostra prima integrazione.
 
-Let’s go ahead and print something to the logs once we’ve successfully injected our script onto the page.
+Andiamo avanti e stampiamo qualcosa nei log una volta che abbiamo iniettato con successo il nostro script nella pagina.
 
 ```js
 // ...
@@ -272,45 +272,45 @@ hooks: {
       options.injectScript("page", `import '/src/scripts/
     globalLog.js'`);
 
-     // 👀 add a new log
+     // 👀 aggiungi un nuovo log
      console.log("Injected hello integration script");
     },
 },
 ```
 
-Restart the server for a clean slate, and we should have the log printed as shown below:
+Riavvia il server per una lavagna pulita e dovremmo avere il log stampato come mostrato di seguito:
 
 <figure>
-    <img src="images/ch8/CleanShot%202023-04-06%20at%2005.38.59.png" width="70%" alt="The server log from our hello world integration" align="center">
-    <figcaption><em>The server log from our hello world integration.</em></figcaption>
+    <img src="images/ch8/CleanShot%202023-04-06%20at%2005.38.59.png" width="70%" alt="Il log del server dalla nostra integrazione ciao mondo" align="center">
+    <figcaption><em>Il log del server dalla nostra integrazione ciao mondo.</em></figcaption>
     <br><br><br>
 </figure>
 
-Since we’re fancy developers who care about usability, let’s go ahead and make the log feel native to other Astro logs by adding some text formatting and colour via `kleur`.
+Poiché siamo sviluppatori eleganti che si preoccupano dell'usabilità, andiamo avanti e facciamo in modo che il log sembri nativo rispetto agli altri log di Astro aggiungendo un po' di formattazione del testo e colore tramite `kleur`.
 
-Install the `kelur` package:
+Installa il pacchetto `kelur`:
 
 ```js
 npm install kleur
 ```
 
-Once the installation is complete, we should now have a new log in the dev server that reads:
+Una volta completata l'installazione, dovremmo avere un nuovo log nel server di sviluppo che legge:
 
 ```js
 05:41:02 AM [astro] update /package-lock.json
 ```
 
 <figure>
-    <img src="images/ch8/CleanShot%202023-04-06%20at%2005.41.12.png" width="70%" alt="Example native astro server log" align="center">
-    <figcaption><em>Example native astro server log.</em></figcaption>
+    <img src="images/ch8/CleanShot%202023-04-06%20at%2005.41.12.png" width="70%" alt="Esempio di log del server astro nativo" align="center">
+    <figcaption><em>Esempio di log del server astro nativo.</em></figcaption>
     <br><br><br>
 </figure>
 
-`05:41:02` represents my current time.
+`05:41:02` rappresenta l'ora corrente.
 
-Please do not ask me why I’m writing this chapter so early in the morning.
+Per favore, non chiedermi perché sto scrivendo questo capitolo così presto al mattino.
 
-Let’s go ahead and make our log look similar. Instead of just using `console.log`, let’s introduce a `logServerMessage` that does our beautiful bidding as shown below:
+Andiamo avanti e facciamo in modo che il nostro log sembri simile. Invece di usare solo `console.log`, introduciamo un `logServerMessage` che fa il nostro bel lavoro come mostrato di seguito:
 
 ```js
 // 📂 astro.config.mjs
@@ -318,8 +318,8 @@ Let’s go ahead and make our log look similar. Instead of just using `console.l
 import kleur from "kleur";
 import { defineConfig } from "astro/config";
 
-// 👀 The Intl.DateTimeFormat object enables language-sensitive
-// date and time formatting.
+// 👀 L'oggetto Intl.DateTimeFormat consente la formattazione
+// sensibile alla lingua di data e ora.
 const dateTimeFormat = new Intl.DateTimeFormat([], {
   hour: "2-digit",
   minute: "2-digit",
@@ -327,10 +327,10 @@ const dateTimeFormat = new Intl.DateTimeFormat([], {
 });
 
 const logServerMessage = (message) => {
-  // 👀 Get a new date string using the dateTimeFormat object
+  // 👀 Ottieni una nuova stringa di data utilizzando l'oggetto dateTimeFormat
   const date = dateTimeFormat.format(new Date());
 
-  // log to console with kleur colours and formatting
+  // log nella console con colori e formattazione del testo di kleur
   console.log(`${kleur.gray(date)} ${kleur
     .bold()
     .cyan("[astro-hello-integration]")} ${message}
@@ -338,27 +338,27 @@ const logServerMessage = (message) => {
 };
 
 export default defineConfig({
-  // ... same content as before
+  // ... stesso contenuto di prima
 });
 ```
 
-Now we should have a beautiful log message that feels native to Astro, i.e., like the other server console logs.
+Ora dovremmo avere un bel messaggio di log che sembra nativo per Astro, cioè come gli altri log della console del server.
 
 <figure>
-    <img src="images/ch8/CleanShot%202023-04-06%20at%2005.47.14.png" width="70%" alt="The custom integration 'native feeling' server log" align="center">
-    <figcaption><em>The custom integration 'native feeling' server log.</em></figcaption>
+    <img src="images/ch8/CleanShot%202023-04-06%20at%2005.47.14.png" width="70%" alt="Il log del server di integrazione personalizzata 'sensazione nativa'" align="center">
+    <figcaption><em>Il log del server di integrazione personalizzata 'sensazione nativa'.</em></figcaption>
     <br><br><br>
 </figure>
 
-### Custom integrations as factory functions
+### Integrazioni personalizzate come funzioni di fabbrica
 
-Our current implementation is beginning to clog the Astro configuration file.
+La nostra implementazione attuale sta iniziando a intasare il file di configurazione di Astro.
 
-In practice, Instead of inlining our custom Astro integration, it’s likely to live in a separate file as a factory function, i.e., a function that creates and returns the Astro integration object.
+In pratica, invece di inserire la nostra integrazione Astro personalizzata, è probabile che viva in un file separato come funzione di fabbrica, cioè una funzione che crea e restituisce l'oggetto di integrazione Astro.
 
-Let’s do that, i.e., something of a refactor.
+Facciamolo, cioè qualcosa di un refactoring.
 
-Move the entire integration content into a new `src/integrations/astro-hello.ts` file.
+Sposta l'intero contenuto dell'integrazione in un nuovo file `src/integrations/astro-hello.ts`.
 
 ```js
 // 📂 src/integrations/astro-hello.ts
@@ -378,8 +378,7 @@ const logServerMessage = (message) => {
     `);
 };
 
-// 👀 Introduce a default export function that returns the Astro
-// integration object.
+// 👀 Introduci una funzione di esportazione predefinita che restituisce l'oggetto di integrazione Astro.
 export default function helloIntegration() {
   return {
     name: "astro-hello",
@@ -398,7 +397,7 @@ export default function helloIntegration() {
 }
 ```
 
-Now, add in Typescript types:
+Ora, aggiungi i tipi di Typescript:
 
 ```js
 // 📂 src/integrations/astro-hello.ts
@@ -414,11 +413,11 @@ export default function helloIntegration(): AstroIntegration {
 }
 ```
 
-Oh yeah!
+Oh sì!
 
-Our implementation is coming around nicely.
+La nostra implementazione sta venendo bene.
 
-Now, let’s clean up `astro.config.mjs` by importing our integration as shown below:
+Ora, puliamo `astro.config.mjs` importando la nostra integrazione come mostrato di seguito:
 
 ```js
 // 📂 astro.config.mjs
@@ -426,28 +425,28 @@ import { defineConfig } from "astro/config";
 import astroHello from "./src/integrations/astro-hello";
 
 export default defineConfig({
-  // 👀 invoke the imported astroHello function in the list
+  // 👀 invoca la funzione astroHello importata nell'elenco
   integrations: [astroHello()],
 });
 ```
 
-And there we have it! A sparkly clean, custom Astro integration.
+Ecco fatto! Una pulita e scintillante integrazione Astro personalizzata.
 
-## The Astro hooks lifecycle
+## Il ciclo di vita degli hook di Astro
 
-By definition, lifecycle refers to the series of changes in the life of an organism. For example, a butterfly starts as an egg, larva, pupa and then a full-blown adult.
+Per definizione, il ciclo di vita si riferisce alla serie di cambiamenti nella vita di un organismo. Ad esempio, una farfalla inizia come un uovo, larva, pupa e poi un adulto completo.
 
-Until human cloning becomes available, there’s a decent chance you also started as an infant, toddler, puberty then adulthood. At least, I hope so!
+Fino a quando la clonazione umana non sarà disponibile, c'è una buona probabilità che anche tu sia iniziato come un neonato, un bambino, la pubertà e poi l'età adulta. Almeno, lo spero!
 
-In software, the term lifecycle represents a process’s different stages.
+Nel software, il termine ciclo di vita rappresenta le diverse fasi di un processo.
 
-With Astro hooks, we explicitly refer to the stages Astro goes through while building your application pages. This is the process from resolving the Astro configuration setup to spinning up a local server to bundling your pages statically or server-side rendered in production.
+Con gli hook di Astro, ci riferiamo esplicitamente alle fasi che Astro attraversa durante la costruzione delle tue pagine dell'applicazione. Questo è il processo dalla risoluzione della configurazione di Astro alla configurazione di un server locale alla creazione delle tue pagine in modo statico o renderizzato lato server in produzione.
 
-The entire process is what I call the Astro hooks lifecycle.
+L'intero processo è ciò che chiamo il ciclo di vita degli hook di Astro.
 
-To get productive in developing custom integrations, we’ll need to know where in the lifecycle we need to effect a change or react to.
+Per essere produttivi nello sviluppo di integrazioni personalizzate, dobbiamo sapere dove nel ciclo di vita dobbiamo apportare una modifica o reagire.
 
-Hooks are functions which are called at various stages of the build, and to interact with the build process, we leverage the following ten hooks:
+Gli hook sono funzioni che vengono chiamate in varie fasi della build e per interagire con il processo di build, sfruttiamo i seguenti dieci hook:
 
 - `astro:config:setup`
 - `astro:config:done`
@@ -460,87 +459,87 @@ Hooks are functions which are called at various stages of the build, and to inte
 - `astro:build:ssr`
 - `astro:build:done`
 
-Ten seems like a lot to remember. Good thing it isn’t a dozen hooks (twelve). And you don’t have to memorise these. Instead, understand how they work; you can always refer to the official reference[^4] when needed.
+Dieci sembrano molti da ricordare. Buona cosa che non siano una dozzina di hook (dodici). E non devi memorizzarli. Invece, capisci come funzionano; puoi sempre fare riferimento alla documentazione ufficiale[^4] quando necessario.
 
-### The when and why of hooks
+### Il quando e il perché degli hook
 
-One of the first questions I asked myself when I started tinkering with astro integrations was when exactly are these triggered, and is there some order of execution to them?
+Una delle prime domande che mi sono posto quando ho iniziato a sperimentare con le integrazioni di astro è stata quando esattamente vengono attivati e c'è un ordine di esecuzione per loro?
 
-Well, the answer to these lies below, but first, consider the following diagram that depicts the order in which the hooks are executed:
+Bene, la risposta a queste domande si trova di seguito, ma prima considera il seguente diagramma che rappresenta l'ordine in cui gli hook vengono eseguiti:
 
 <figure>
-    <img src="images/ch8/hooks-lifecycle.png" width="70%" alt="Execution order of Astro hooks " align="center">
-    <figcaption><em>Execution order of Astro hooks .</em></figcaption>
+    <img src="images/ch8/hooks-lifecycle.png" width="70%" alt="Ordine di esecuzione degli hook di Astro " align="center">
+    <figcaption><em>Ordine di esecuzione degli hook di Astro .</em></figcaption>
     <br><br><br>
 </figure>
 
-Kicking off the process are two hooks:
+A dare il via al processo ci sono due hook:
 
 1.  `astro:config:setup`
 2.  `astro:config:done`
 
-These hooks are always executed regardless of the Astro build process.
+Questi hook vengono sempre eseguiti indipendentemente dal processo di build di Astro.
 
-Here’s a breakdown of when these are executed and how we could leverage these in our custom integrations:
-
-<br />
+Ecco una panoramica di quando vengono eseguiti e come potremmo sfruttarli nelle nostre integrazioni personalizzate:
 
 <br />
 
-| Hook                  | Executed when …                                                                                                                           | Why use this …                                                                                                                                                                                                                                                                                                                       |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `astro:config: setup` | Astro is initialised. This happens before the Astro project configuration (or Vite config) are resolved.                                  | Consider being the first one at the pub before it opens. You can cause a ruckus before anyone else even shows up! Similarly, this is where you swoop in to extend the project configuration e.g., updating the Astro config, applying Vite plugins, adding component renderers and injecting scripts before Astro knows what hit it. |
-| `astro:config:done`   | The Astro config has been resolved. At this point, every `astro:config:setup` hook has been invoked for every integration in the project. | Like a perfect pint of beer, we patiently wait to grab the glass only after it’s been poured. Similarly, after the Astro config has finally got its act together and all the other integrations have done their thing, this is where we retrieve the final config for use in our integration.                                        |
+<br />
 
-Once `astro:config:done` is fired, there are two branches to consider: development and production mode.
+| Hook                  | Eseguito quando …                                                                                                                               | Perché usare questo …                                                                                                                                                                                                                                                                                                                                                                                          |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `astro:config: setup` | Astro è inizializzato. Questo avviene prima che la configurazione del progetto Astro (o la configurazione di Vite) sia risolta.                 | Considera di essere il primo al pub prima che apra. Puoi causare un trambusto prima che qualcun altro si presenti! Allo stesso modo, questo è il punto in cui puoi intervenire per estendere la configurazione del progetto, ad esempio aggiornando la configurazione di Astro, applicando i plugin di Vite, aggiungendo renderer di componenti e iniettando script prima che Astro sappia cosa lo ha colpito. |
+| `astro:config:done`   | La configurazione di Astro è stata risolta. A questo punto, ogni hook `astro:config:setup` è stato invocato per ogni integrazione nel progetto. | Come una perfetta pinta di birra, aspettiamo pazientemente di prendere il bicchiere solo dopo che è stato versato. Allo stesso modo, dopo che la configurazione di Astro si è finalmente messa in ordine e tutte le altre integrazioni hanno fatto il loro lavoro, questo è il punto in cui recuperiamo la configurazione finale per utilizzarla nella nostra integrazione.                                    |
 
-When developing your apps locally, without initiating a production build typically via `npm run build` or `astro build`, the left side of the chart depicts the order of hooks execution in developer mode, i.e., the following hooks are invoked:
+Una volta che `astro:config:done` è stato attivato, ci sono due rami da considerare: modalità di sviluppo e modalità di produzione.
+
+Quando sviluppi le tue app localmente, senza avviare una build di produzione tipicamente tramite `npm run build` o `astro build`, il lato sinistro del grafico rappresenta l'ordine di esecuzione degli hook in modalità sviluppatore, cioè vengono invocati i seguenti hook:
 
 3. `astro:server:setup`
 4. `astro:server:start`
 5. `astro:server:done`
 
-These hooks are executed when building your app for local development.
+Questi hook vengono eseguiti quando costruisci la tua app per lo sviluppo locale.
 
-Here’s a breakdown of when these are executed and how we could leverage these in our custom integrations:
+Ecco una panoramica di quando vengono eseguiti e come potremmo sfruttarli nelle nostre integrazioni personalizzate:
 
 <br />
 
-| Hook                  | Executed when …                                                                                                                                 | Why use this …                                                                                                                                                                                                                                                                 |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `astro:server: setup` | The Vite server has just been created in development mode. This is before the `listen()`server event is fired i.e., before starting the server. | This is where we may update the Vite server options and middleware. The Vite dev server object is passed as an argument to our hook.                                                                                                                                           |
-| `astro:server:start`  | The Vite `listen()`method has just been fired i.e., the server is running.                                                                      | Like tech-savvy superheroes, we can jump in here to save the day at the last minute - well, if that involves intercepting network requests. This is where we may jump in to intercept network requests at the specified dev server address (passed as an argument to our hook) |
-| `astro:server:done`   | The dev server has just been closed.                                                                                                            | Like cleaners coming in after the party to sweep up the mess, this is where we run cleanups. If you wish to clean up any side effects triggered during `astro:server:setup` or `astro:server:start`, here’s where you do so!                                                   |
+| Hook                  | Eseguito quando …                                                                                                                                                   | Perché usare questo …                                                                                                                                                                                                                                                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `astro:server: setup` | Il server Vite è appena stato creato in modalità sviluppo. Questo avviene prima che l'evento `listen()` del server venga attivato, cioè prima di avviare il server. | Questo è il punto in cui potremmo aggiornare le opzioni del server Vite e il middleware. L'oggetto del server di sviluppo Vite viene passato come argomento al nostro hook.                                                                                                                                                                               |
+| `astro:server:start`  | Il metodo `listen()` di Vite è appena stato attivato, cioè il server è in esecuzione.                                                                               | Come supereroi esperti di tecnologia, possiamo intervenire qui per salvare la situazione all'ultimo minuto - beh, se ciò comporta l'intercettazione delle richieste di rete. Questo è il punto in cui possiamo intervenire per intercettare le richieste di rete all'indirizzo specificato del server di sviluppo (passato come argomento al nostro hook) |
+| `astro:server:done`   | Il server di sviluppo è appena stato chiuso.                                                                                                                        | Come i pulitori che arrivano dopo la festa per spazzare via il disordine, questo è il punto in cui eseguiamo le pulizie. Se desideri pulire eventuali effetti collaterali attivati durante `astro:server:setup` o `astro:server:start`, ecco dove farlo!                                                                                                  |
 
-When we run a production build, two hooks will always be triggered. These are
+Quando eseguiamo una build di produzione, due hook verranno sempre attivati. Questi sono
 
 6. `astro:build:start`
 7. `astro:build:setup`
 
-And here’s a breakdown of when these are executed and how we could leverage these in our custom integrations:
+Ecco una panoramica di quando vengono eseguiti e come potremmo sfruttarli nelle nostre integrazioni personalizzate:
 
-| Hook                 | Executed when …                                                                               | Why use this …                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| -------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `astro:build: start` | The Astro config is completely resolved but before the production build begins.               | The production build is about to start but perhaps you want to set up some global objects or clients needed during the build? Here’s where we do so.                                                                                                                                                                                                                                                                                                                                                                     |
-| `astro:build:setup`  | The build is just about to get started. At this point, the build config is fully constructed. | To steal the perfect phrase from the official Astro documentation: this is our final chance to modify the build. It's like getting ready for a night out - we’ve put on our best outfit and look sharp, but we just need to add that one last accessory to complete the look. This is our chance to do just that - to overwrite some defaults and make sure everything is looking top-notch. I must mention that if you're not sure whether to use this hook or `astro:build:start`, go for `astro:build:start` instead. |
+| Hook                 | Eseguito quando …                                                                                   | Perché usare questo …                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| -------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `astro:build: start` | La configurazione di Astro è completamente risolta ma prima che inizi la build di produzione.       | La build di produzione sta per iniziare, ma forse vuoi configurare alcuni oggetti globali o client necessari durante la build? Ecco dove farlo.                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `astro:build:setup`  | La build sta per iniziare. A questo punto, la configurazione della build è completamente costruita. | Per rubare la frase perfetta dalla documentazione ufficiale di Astro: questa è la nostra ultima possibilità di modificare la build. È come prepararsi per una serata fuori - abbiamo indossato il nostro miglior abito e sembriamo eleganti, ma dobbiamo solo aggiungere quell'ultimo accessorio per completare il look. Questa è la nostra occasione per farlo - per sovrascrivere alcuni valori predefiniti e assicurarci che tutto sia al top. Devo menzionare che se non sei sicuro se utilizzare questo hook o `astro:build:start`, opta per `astro:build:start`. |
 
-Now, depending on whether the page being built is statically generated or to be server-side rendered, either `astro:build:generated` or `astro:build:ssr` will be invoked, and finally, `astro:build:done`.
+Ora, a seconda che la pagina in fase di costruzione sia generata staticamente o debba essere renderizzata lato server, verrà invocato `astro:build:generated` o `astro:build:ssr`, e infine `astro:build:done`.
 
-Yes, you guessed it. Here’s the final breakdown of when these are executed and how we could leverage these in our custom integrations:
+Sì, hai indovinato. Ecco l'ultima panoramica di quando vengono eseguiti e come potremmo sfruttarli nelle nostre integrazioni personalizzate:
 
-| Hook                     | Executed when …                                                         | Why use this …                                                                                                                                                                                                                                               |
-| ------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `astro:build: generated` | The static production build has completely generated routes and assets. | Access generated routes and assets before build artefacts are cleaned up. As per the official docs, this is an uncommon case and we might be better off using `astro:build:done` in many cases., except we really need to access these files before cleanup. |
-| `astro:build:ssr`        | A production SSR build is completed.                                    | To get access to the SSR manifest. This is helpful when creating custom SSR builds.                                                                                                                                                                          |
-| `astro:build:done`       | The production build is complete!                                       | This is where we may access the generated routes and assets e.g., to be copied somewhere. For transforming generated assets, consider using a Vite plugin and configuring `astro:config:setup`.                                                              |
+| Hook                     | Eseguito quando …                                                               | Perché usare questo …                                                                                                                                                                                                                                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `astro:build: generated` | La build di produzione statica ha generato completamente le route e le risorse. | Accedi alle route e alle risorse generate prima che gli artefatti della build vengano puliti. Secondo la documentazione ufficiale, questo è un caso raro e potremmo essere meglio serviti utilizzando `astro:build:done` in molti casi, tranne quando abbiamo davvero bisogno di accedere a questi file prima della pulizia. |
+| `astro:build:ssr`        | Una build SSR di produzione è completata.                                       | Per accedere al manifesto SSR. Questo è utile quando si creano build SSR personalizzate.                                                                                                                                                                                                                                     |
+| `astro:build:done`       | La build di produzione è completa!                                              | Questo è il punto in cui possiamo accedere alle route e alle risorse generate, ad esempio per copiarle da qualche parte. Per trasformare le risorse generate, considera l'utilizzo di un plugin Vite e la configurazione di `astro:config:setup`.                                                                            |
 
-### Examining the hooks evaluation order
+### Esaminare l'ordine di valutazione degli hook
 
-Even though we’ve taken time to explore when the Astro hooks are invoked, there’s no better teacher than practice.
+Anche se abbiamo dedicato del tempo a esplorare quando vengono invocati gli hook di Astro, non c'è miglior insegnante della pratica.
 
-Let’s go ahead and write out a simple integration that spits out a log to the server console when invoked. Then, you can tinker with building several pages for production and inspect the logs.
+Andiamo avanti e scriviamo una semplice integrazione che sputa un log nella console del server quando viene invocata. Poi, puoi sperimentare costruendo diverse pagine per la produzione e ispezionando i log.
 
-Our eventual goal is to have a custom integration that looks something like this:
+Il nostro obiettivo finale è avere una integrazione personalizzata che assomigli a qualcosa del genere:
 
 ```js
 {
@@ -553,11 +552,11 @@ Our eventual goal is to have a custom integration that looks something like this
 }
 ```
 
-Makes sense?
+Ha senso?
 
-Let’s go ahead and build this out.
+Andiamo avanti e costruiamo questo.
 
-If building along, extend the hello world application or create a new Astro application with the following custom integration:
+Se stai costruendo insieme, estendi l'applicazione ciao mondo o crea una nuova applicazione Astro con la seguente integrazione personalizzata:
 
 ```js
 // 📂 src/integrations/lifecycle-logs.ts
@@ -565,7 +564,7 @@ If building along, extend the hello world application or create a new Astro appl
 import kleur from "kleur";
 import type { AstroIntegration } from "astro";
 
-//Create a new dateTimeFormat object
+//Crea un nuovo oggetto dateTimeFormat
 const dateTimeFormat = new Intl.DateTimeFormat([], {
   hour: "2-digit",
   minute: "2-digit",
@@ -586,19 +585,19 @@ export const lifecycleLogs = () => {
     `astro:build:done`,
   ] as const;
 
-  // base integration structure. "hooks" will be updated
+  // struttura di base dell'integrazione. "hooks" verrà aggiornato
   let integration: AstroIntegration = {
     name: "astro-lifecycle-logs",
     hooks: {},
   };
 
-  // loop over the hooks list and add the name and log
+  // ciclo sull'elenco degli hook e aggiungi il nome e il log
   for (const hook of hooks) {
     integration.hooks[hook] = () => {
-      // 👀 Get a new date string
+      // 👀 Ottieni una nuova stringa di data
       const date = dateTimeFormat.format(new Date());
 
-      // log with kleur colours and formatting
+      // log con colori e formattazione del testo di kleur
       console.log(`${kleur.gray(date)} ${kleur
         .bold()
         .yellow("[lifecycle-log]")} ${kleur.green(hook)}
@@ -612,28 +611,28 @@ export const lifecycleLogs = () => {
 export default lifecycleLogs;
 ```
 
-Import `lifecycleLogs` and add it to your project’s integration list, then (re)start your application to see the logs in the console as shown below:
+Importa `lifecycleLogs` e aggiungilo all'elenco delle integrazioni del tuo progetto, quindi (ri)avvia la tua applicazione per vedere i log nella console come mostrato di seguito:
 
 <figure>
-    <img src="images/ch8/CleanShot%202023-04-08%20at%2017.13.02.png" width="70%" alt="The dev lifecycle hooks" align="center">
-    <figcaption><em>The dev lifecycle hooks.</em></figcaption>
+    <img src="images/ch8/CleanShot%202023-04-08%20at%2017.13.02.png" width="70%" alt="Gli hook del ciclo di vita dello sviluppo" align="center">
+    <figcaption><em>Gli hook del ciclo di vita dello sviluppo.</em></figcaption>
     <br><br><br>
 </figure>
 
-As an exercise, I suggest you add a new SSR page and run a production build to see the order of hooks execution logged.
+Come esercizio, ti suggerisco di aggiungere una nuova pagina SSR e di eseguire una build di produzione per vedere l'ordine di esecuzione degli hook registrato.
 
-Here’s an example with two pages:
+Ecco un esempio con due pagine:
 
-- a static `index.astro` page
-- a server-side rendered `ssr.astro` page
+- una pagina statica `index.astro`
+- una pagina renderizzata lato server `ssr.astro`
 
 <figure>
-    <img src="images/ch8/CleanShot%202023-04-08%20at%2018.16.15.png" width="70%" alt="The entire hook lifecycle logged" align="center">
-    <figcaption><em>The entire hook lifecycle logged.</em></figcaption>
+    <img src="images/ch8/CleanShot%202023-04-08%20at%2018.16.15.png" width="70%" alt="L'intero ciclo di vita degli hook registrato" align="center">
+    <figcaption><em>L'intero ciclo di vita degli hook registrato.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Build a default prerender integration
+## Costruire una integrazione di prerender predefinita
 
 <br /> 
 <br />
@@ -647,38 +646,38 @@ Here’s an example with two pages:
 <br />
 <br />
 
-When we enable SSR in our project, we can also opt-in to prerendering, i.e., to statically render some files at build time.
+Quando abilitiamo SSR nel nostro progetto, possiamo anche optare per il prerendering, cioè per il rendering statico di alcuni file al momento della build.
 
-The way to do this is to add an `export const prerender = true` to the desired static page(s).
+Il modo per farlo è aggiungere un `export const prerender = true` alle pagine statiche desiderate.
 
-There was a time Astro didn’t support hybrid rendering, so this is an excellent feature.
+C'era un tempo in cui Astro non supportava il rendering ibrido, quindi questa è una caratteristica eccellente.
 
-However, in practice, we may have multiple static pages and just a few server-side rendered ones; adding `export const prerender = true` to all the static pages gets painfully annoying.
+Tuttavia, in pratica, potremmo avere più pagine statiche e solo poche renderizzate lato server; aggiungere `export const prerender = true` a tutte le pagine statiche diventa fastidiosamente noioso.
 
-The other day I started building an Astro application predominantly statically rendered, and then I realised I needed one server-side rendered route. At this point, I change my `astro.config.mjs` file to include `output: server`. Consequently, I had to go to all the existing static pages to add `export const prerender = true`. This wasn’t pleasant.
+L'altro giorno ho iniziato a costruire un'applicazione Astro prevalentemente renderizzata staticamente, e poi mi sono reso conto che avevo bisogno di una route renderizzata lato server. A questo punto, ho cambiato il mio file `astro.config.mjs` per includere `output: server`. Di conseguenza, ho dovuto andare su tutte le pagine statiche esistenti per aggiungere `export const prerender = true`. Questo non è stato piacevole.
 
-### Project objective
+### Obiettivo del progetto
 
-The goal of our custom integration is to flip the default hybrid rendering behaviour of Astro.
+L'obiettivo della nostra integrazione personalizzata è invertire il comportamento predefinito del rendering ibrido di Astro.
 
-By default, with an `output: server` in our configuration, all pages are assumed to be server-rendered, and we must explicitly add `export const prerender = true` to our static pages.
+Per impostazione predefinita, con un `output: server` nella nostra configurazione, tutte le pagine sono considerate renderizzate lato server e dobbiamo esplicitamente aggiungere `export const prerender = true` alle nostre pagine statiche.
 
-We want to achieve a different behaviour for cases when we have more static pages, i.e.,
+Vogliamo ottenere un comportamento diverso per i casi in cui abbiamo più pagine statiche, cioè
 
-- By default, with `output: server` in our configuration, render all pages statically at build time, i.e., prerender by default.
-- Add `export const prerender = false` to render a page server-side explicitly.
+- Per impostazione predefinita, con `output: server` nella nostra configurazione, rendere tutte le pagine staticamente al momento della build, cioè prerender per impostazione predefinita.
+- Aggiungi `export const prerender = false` per rendere esplicitamente una pagina lato server.
 
-See what we’ve done there?
+Vedi cosa abbiamo fatto lì?
 
-Now, please give it a think. How do we achieve this?
+Ora, per favore, pensaci. Come possiamo ottenere questo?
 
-> At the time of writing, there’s a public roadmap for Astro to [support default pre-rendering](https://github.com/withastro/roadmap/issues/539) internally. Until then, let’s bend Astro to our will.
+> Al momento della scrittura, c'è una roadmap pubblica per Astro per [supportare il prerendering predefinito](https://github.com/withastro/roadmap/issues/539) internamente. Fino ad allora, pieghiamo Astro alla nostra volontà.
 
-### Integration API
+### API di integrazione
 
-We will design our integration as a factory function named `prerenderByDefault`.
+Progetteremo la nostra integrazione come una funzione di fabbrica chiamata `prerenderByDefault`.
 
-Our users will go ahead and invoke this function within their `integrations` list, as shown below:
+I nostri utenti andranno avanti e invocheranno questa funzione all'interno del loro elenco di `integrations`, come mostrato di seguito:
 
 ```js
 export default defineConfig({
@@ -686,25 +685,25 @@ export default defineConfig({
 });
 ```
 
-By default, we will log messages to the server console but expose a `silent` parameter to prevent server console logs.
+Per impostazione predefinita, registreremo messaggi nella console del server ma esporremo un parametro `silent` per evitare i log della console del server.
 
-Astro integrations usually support configurations by passing arguments to the factory function. Below’s our proposed API:
+Le integrazioni Astro di solito supportano le configurazioni passando argomenti alla funzione di fabbrica. Di seguito è riportata la nostra API proposta:
 
 ```js
 export default defineConfig({
   integrations: [
     prerenderByDefault({
-      silent: true, // or false (boolean)
+      silent: true, // o false (booleano)
     }),
   ],
 });
 ```
 
-Finally, we will add some basic validation within our integration. If the user doesn’t have an `output: server` or `adapter` option in their configuration, we will skip pre-rendering by default. This is because we only want our integration to take effect during hybrid rendering, which is only activated with `output: server` in the user’s project configuration.
+Infine, aggiungeremo una semplice convalida all'interno della nostra integrazione. Se l'utente non ha un `output: server` o un'opzione `adapter` nella loro configurazione, salteremo il prerendering per impostazione predefinita. Questo perché vogliamo che la nostra integrazione abbia effetto solo durante il rendering ibrido, che viene attivato solo con `output: server` nella configurazione del progetto dell'utente.
 
-### Technical solution overview
+### Panoramica della soluzione tecnica
 
-At its core, our integration will take advantage of two lifecycle hooks: `astro:config:setup` and `astro:config:done` as shown below:
+Al suo core, la nostra integrazione sfrutterà due hook del ciclo di vita: `astro:config:setup` e `astro:config:done` come mostrato di seguito:
 
 ```js
 export default function prerenderByDefault() {
@@ -718,48 +717,48 @@ export default function prerenderByDefault() {
 }
 ```
 
-In `astro:config:done`, we will retrieve the project’s resolved configuration and perform our validation.
+In `astro:config:done`, recupereremo la configurazione risolta del progetto e eseguiremo la nostra convalida.
 
 ```js
 "astro:config:done"(options) {
 
-   // 1. Get resolved config from options.config
-   // 2. Validate that the config object has the right
-    //   output and adapter values
+   // 1. Ottieni la configurazione risolta dalle opzioni.config
+   // 2. Valida che l'oggetto config abbia i valori corretti
+    //   output e adapter
 
 }
 ```
 
-In `astro:config:setup`, we will swoop in and extend the user’s Astro project configuration by applying a custom Vite plugin.
+In `astro:config:setup`, interverremo e estenderemo la configurazione del progetto dell'utente applicando un plugin Vite personalizzato.
 
 ```js
 "astro:config:setup"(options) {
-    // Apply a custom Vite plugin here
+    // Applica un plugin Vite personalizzato qui
 }
 ```
 
-When Astro builds our project, it does so using Vite. Integrations are to Astro what plugins are to Vite. To extend Vite, we use plugins.
+Quando Astro costruisce il nostro progetto, lo fa utilizzando Vite. Le integrazioni sono per Astro ciò che i plugin sono per Vite. Per estendere Vite, utilizziamo i plugin.
 
-We can tap into the Vite build lifecycle to access the user’s Astro code (particularly their `pages`) during the build process.
+Possiamo sfruttare il ciclo di vita della build di Vite per accedere al codice Astro dell'utente (in particolare alle loro `pages`) durante il processo di build.
 
-Now, here comes the fun part.
+Ora, arriva la parte divertente.
 
-First, we will parse the Astro code into Abstract Syntax Trees (ASTs).
+Per prima cosa, analizzeremo il codice Astro in alberi di sintassi astratta (AST).
 
-Essentially, an AST serves as a means of representing the code’s structure in a programming language. Just as a sentence can be broken down into nouns, verbs, and adjectives, an AST dissects code into its essential components - variables, functions, and operations - and reflects their relationships in a tree-like structure.
+Essenzialmente, un AST serve come mezzo per rappresentare la struttura del codice in un linguaggio di programmazione. Proprio come una frase può essere suddivisa in sostantivi, verbi e aggettivi, un AST scompone il codice nei suoi componenti essenziali - variabili, funzioni e operazioni - e riflette le loro relazioni in una struttura ad albero.
 
-A valid Astro component may take different forms; however, the `frontmatter` must always be the first child node of the root node.
+Un componente Astro valido può assumere diverse forme; tuttavia, il `frontmatter` deve sempre essere il primo nodo figlio del nodo radice.
 
-For example, the following is correct:
+Ad esempio, il seguente è corretto:
 
 ```js
 // frontmatter
 
-// markup goes here
+// il markup va qui
 <h1> Hello world </h1>
 ```
 
-The following is invalid:
+Il seguente è non valido:
 
 ```js
 <h1> Hello world </h1>
@@ -767,19 +766,19 @@ The following is invalid:
 // frontmatter
 ```
 
-With this heuristic, we will grab the first child node in the root of our parsed AST and make some decisions:
+Con questa euristica, possiamo prendere il primo nodo figlio nella radice del nostro AST analizzato e prendere alcune decisioni:
 
-- If the file already has a `prerender` export, do nothing, i.e., leave the file as is.
-- Otherwise, update the code to include `export const prerender = true`, i.e., we will update the code within our integration. It’s important to note that this only transforms the page’s code to be built. It does not update the local file.
-- Finally, if a page has no frontmatter, we will create one and include the `export const prerender = true` code snippet.
+- Se il file ha già un `prerender` export, non fare nulla, cioè lasciare il file così com'è.
+- Altrimenti, aggiornare il codice per includere `export const prerender = true`, cioè aggiorneremo il codice all'interno della nostra integrazione. È importante notare che questo trasforma solo il codice della pagina da costruire. Non aggiorna il file locale.
+- Infine, se una pagina non ha frontmatter, ne creeremo uno e includeremo il frammento di codice `export const prerender = true`.
 
-### Initialising projects via CLI flags
+### Inizializzare i progetti tramite flag CLI
 
-The `create astro` command is robust. However, sometimes you don’t have the patience to select every option via prompts.
+Il comando `create astro` è robusto. Tuttavia, a volte non hai la pazienza di selezionare ogni opzione tramite prompt.
 
-In such cases, use the CLI flags as shown below.
+In questi casi, utilizza i flag CLI come mostrato di seguito.
 
-Initialise a new project with the following command:
+Inizializza un nuovo progetto con il seguente comando:
 
 ```bash
 npm create astro@latest -- --template=minimal
@@ -787,34 +786,34 @@ npm create astro@latest -- --template=minimal
 astro-integration-prerender-by-default
 ```
 
-This will set up a new Astro project in the `prerenderbyDefault`directory with CLI flags passed instead of via prompts, i.e., `--template=minimal` will use the minimal template, `--template=strictest` will use the `strictest` typescript config, `--git` will initialise a git repo and `--install` will install the dependencies.
+Questo configurerà un nuovo progetto Astro nella directory `prerenderbyDefault` con i flag CLI passati invece che tramite prompt, cioè `--template=minimal` utilizzerà il modello minimale, `--template=strictest` utilizzerà la configurazione typescript `strictest`, `--git` inizializzerà un repository git e `--install` installerà le dipendenze.
 
-Here’s a quick table of the available CLI flags:
+Ecco una tabella rapida dei flag CLI disponibili:
 
 <br />
 
-| Name                         | Description                                                                                                                                                                             |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--template <name>`          | Specify the template. Where `name` could be any of the directories in [https://github.com/withastro/astro/tree/main/examples/](https://github.com/withastro/astro/tree/main/examples/). |
-| `--install` / `--no-install` | Install dependencies (or not).                                                                                                                                                          |
-| `--git` / `--no-git`         | Initialize git repo (or not).                                                                                                                                                           |
-| `--yes` (`-y`)               | Skip all prompts and accept the defaults.                                                                                                                                               |
-| `--no` (`-n`)                | Skip all prompts and decline the defaults.                                                                                                                                              |
-| `--dry-run`                  | Walk through the project creation steps without any actual execution. Useful for a “dry run”                                                                                            |
-| `--skip-houston`             | Skip the Houston animation. If in a hurry, this saves some time and starts the prompt directly.                                                                                         |
-| `--typescript <option>`      | Where `option` is `strict` , `strictest` or`relaxed`                                                                                                                                    |
+| Nome                         | Descrizione                                                                                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--template <name>`          | Specifica il modello. Dove `name` potrebbe essere una delle directory in [https://github.com/withastro/astro/tree/main/examples/](https://github.com/withastro/astro/tree/main/examples/). |
+| `--install` / `--no-install` | Installa le dipendenze (o no).                                                                                                                                                             |
+| `--git` / `--no-git`         | Inizializza il repository git (o no).                                                                                                                                                      |
+| `--yes` (`-y`)               | Salta tutti i prompt e accetta i valori predefiniti.                                                                                                                                       |
+| `--no` (`-n`)                | Salta tutti i prompt e rifiuta i valori predefiniti.                                                                                                                                       |
+| `--dry-run`                  | Passa attraverso i passaggi di creazione del progetto senza alcuna esecuzione effettiva. Utile per una "prova generale"                                                                    |
+| `--skip-houston`             | Salta l'animazione di Houston. Se hai fretta, questo ti fa risparmiare tempo e avvia direttamente il prompt.                                                                               |
+| `--typescript <option>`      | Dove `option` è `strict` , `strictest` o`relaxed`                                                                                                                                          |
 
-Now, change the directory and run the new Astro application:
+Ora, cambia la directory ed esegui la nuova applicazione Astro:
 
 ```bash
 cd ./astro-integration-prerender-by-default && npm run start
 ```
 
-By default, this should start the application on an available port, e.g., `localhost:3000`.
+Per impostazione predefinita, questo dovrebbe avviare l'applicazione su una porta disponibile, ad esempio `localhost:3000`.
 
-### Setting up the integration
+### Configurare l'integrazione
 
-Create a new `index` file in `integrations/prerenderByDefault` and create the integration factory function as shown below:
+Crea un nuovo file `index` in `integrations/prerenderByDefault` e crea la funzione di fabbrica dell'integrazione come mostrato di seguito:
 
 ```bash
 export default function prerenderByDefault() {
@@ -829,9 +828,9 @@ export default function prerenderByDefault() {
 
 ```
 
-Let’s add support for configuring the integration by accepting a configuration object.
+Aggiungiamo il supporto per la configurazione dell'integrazione accettando un oggetto di configurazione.
 
-Go ahead and create a `types.ts` file in `integrations/prerenderByDefault` as shown below:
+Vai avanti e crea un file `types.ts` in `integrations/prerenderByDefault` come mostrato di seguito:
 
 ```js
 export type Config =
@@ -841,7 +840,7 @@ export type Config =
   | undefined;
 ```
 
-Now, let’s add a `config` parameter to the `prerenderByDefault` factory function and type its return value as shown below:
+Ora, aggiungiamo un parametro `config` alla funzione di fabbrica `prerenderByDefault` e tipizziamo il suo valore di ritorno come mostrato di seguito:
 
 ```js
 import type { AstroIntegration } from "astro";
@@ -852,7 +851,7 @@ export default function prerenderByDefault(config: Config): AstroIntegration {
 }
 ```
 
-Now go ahead and add the integration in the project’s config file:
+Ora vai avanti e aggiungi l'integrazione nel file di configurazione del progetto:
 
 ```js
 import { defineConfig } from "astro/config";
@@ -863,11 +862,11 @@ export default defineConfig({
 });
 ```
 
-### Validating a resolved Astro configuration
+### Validare una configurazione Astro risolta
 
-Let’s go ahead to handle our integration validation. First, we will create an `isValidAstroConfig` method to receive an Astro configuration and a validation result.
+Andiamo avanti per gestire la nostra convalida dell'integrazione. Per prima cosa, creeremo un metodo `isValidAstroConfig` per ricevere una configurazione Astro e un risultato di convalida.
 
-Here’s the implementation below:
+Ecco l'implementazione di seguito:
 
 ```js
 // 📂 prerenderByDefault/isValidAstroConfig.ts
@@ -875,8 +874,8 @@ Here’s the implementation below:
 import type { AstroConfig } from "astro";
 
 /**
- * @param config: the fully resolved astro project config
- * @returns validation result
+ * @param config: la configurazione del progetto astro completamente risolta
+ * @returns risultato della convalida
  */
 export const isValidAstroConfig = (config: AstroConfig) => {
   if (config.output !== "server") {
@@ -888,21 +887,21 @@ export const isValidAstroConfig = (config: AstroConfig) => {
   }
 
   /**
-   * configuration is valid
+   * la configurazione è valida
    */
   return { type: "success", value: true } as const;
 };
 ```
 
-I’ve decided to return an object instead of simple boolean values to utilise typescript’s [exhaustiveness checking](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#exhaustiveness-checking).
+Ho deciso di restituire un oggetto invece di semplici valori booleani per sfruttare il [controllo di esaustività](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#exhaustiveness-checking) di typescript.
 
-Now, let’s leverage `isValidAstroConfig` in the `astro:config:done` hook by doing the following:
+Ora, sfruttiamo `isValidAstroConfig` nell'hook `astro:config:done` facendo quanto segue:
 
-- Retrieve the final Astro project configuration
-- Validate the configuration
-- Log messages to the server console based on the validation result
+- Recupera la configurazione finale del progetto Astro
+- Valida la configurazione
+- Registra i messaggi nella console del server in base al risultato della convalida
 
-Here’s how:
+Ecco come:
 
 ```js
 export default function prerenderByDefault(config: Config): AstroIntegration {
@@ -910,30 +909,30 @@ export default function prerenderByDefault(config: Config): AstroIntegration {
     name: "astro-prerender-by-default",
     hooks: {
       "astro:config:setup"() {},
-      // 👀 look below
+      // 👀 guarda di seguito
       "astro:config:done"(options) {
-        // get the 'silent' integration config property, default to false.
+        // ottieni la proprietà di configurazione dell'integrazione 'silent', predefinita a false.
         const silent = config?.silent ?? false;
 
-        // validate the resolved project configuration
+        // valida la configurazione risolta del progetto
         const validationResult = isValidAstroConfig(options.config);
 
         /**
-         * Leverage Typescript exhaustive check to handle all
-         * validation types and log messages where appropriate
+         * Sfrutta il controllo di esaustività di Typescript per gestire tutti
+         * i tipi di convalida e registrare i messaggi dove appropriato
          */
         switch (validationResult.type) {
           case "invalid_adapter_config":
             log({
               silent,
-              message: `Adapter not set for hybrid rendering. Skipping`,
+              message: `Adapter non impostato per il rendering ibrido. Saltando`,
             });
             return;
 
           case "invalid_output_config":
             log({
               silent,
-              message: `Config output not set to "server". Skipping`,
+              message: `Config output non impostato su "server". Saltando`,
             });
             return;
 
@@ -950,9 +949,9 @@ export default function prerenderByDefault(config: Config): AstroIntegration {
 }
 ```
 
-We’re calling a `log` function to write messages to the server console depending on the validation result, but this function does not exist.
+Stiamo chiamando una funzione `log` per scrivere messaggi nella console del server in base al risultato della convalida, ma questa funzione non esiste.
 
-We’ve written similar log functions, so here’s the code for this one:
+Abbiamo scritto funzioni di log simili, quindi ecco il codice per questa:
 
 ```js
 // 📂 prerenderByDefault/log.ts
@@ -971,15 +970,15 @@ const dateTimeFormat = new Intl.DateTimeFormat([], {
 });
 
 export const log = (options: LogOptions) => {
-  // do not log if the "silent" argument is passed
+  // non registrare se viene passato l'argomento "silent"
   if (options.silent) {
     return;
   }
 
-  // get new date
+  // ottieni nuova data
   const date = dateTimeFormat.format(new Date());
 
-  // log to the console with colours and text formatting
+  // log nella console con colori e formattazione del testo
   console.log(`${kleur.gray(date)} ${kleur
     .bold()
     .magenta("[astro-prerender-by-default]")} ${options.message}
@@ -987,39 +986,39 @@ export const log = (options: LogOptions) => {
 };
 ```
 
-Now make sure to import the `log` function in `prerenderByDefault/index.ts`:
+Ora assicurati di importare la funzione `log` in `prerenderByDefault/index.ts`:
 
 ```js
 import { log } from "./log";
 ...
 ```
 
-Now if we go ahead and build the project with `npm run build`, we should have our integration validation log displayed as shown below:
+Ora, se andiamo avanti e costruiamo il progetto con `npm run build`, dovremmo avere il nostro log di convalida dell'integrazione visualizzato come mostrato di seguito:
 
 <figure>
-    <img src="images/ch8/CleanShot%202023-04-12%20at%2007.01.41.png" width="70%" alt="Validation server log" align="center">
-    <figcaption><em>Validation server log.</em></figcaption>
+    <img src="images/ch8/CleanShot%202023-04-12%20at%2007.01.41.png" width="70%" alt="Log di convalida del server" align="center">
+    <figcaption><em>Log di convalida del server.</em></figcaption>
     <br><br><br>
 </figure>
 
-This is expected because the project does not have a `server` output configured. In this case, hybrid rendering cannot be utilised.
+Questo è previsto perché il progetto non ha una configurazione `server` output configurata. In questo caso, il rendering ibrido non può essere utilizzato.
 
-### Applying Vite plugins in custom integrations
+### Applicare i plugin Vite nelle integrazioni personalizzate
 
-Astro uses Vite under the hood; as such, it’s possible to pass additional configurations[^5] to Vite in the `astro.config.mjs` file, e.g.,
+Astro utilizza Vite sotto il cofano; pertanto, è possibile passare configurazioni aggiuntive[^5] a Vite nel file `astro.config.mjs`, ad esempio,
 
 ```js
 {
   vite: {
-    //This adds a custom plugin directly to the Astro config
+    //Questo aggiunge un plugin personalizzato direttamente alla configurazione di Astro
     plugins: [myPlugin()];
   }
 }
 ```
 
-Consequently, we can take advantage of this in our integration.
+Di conseguenza, possiamo sfruttare questo nelle nostre integrazioni.
 
-Remember from the lifecycle hooks section that `astro:config:setup` is where we may swoop in to extend the project configuration. Let’s do so now:
+Ricorda dalla sezione degli hook del ciclo di vita che `astro:config:setup` è il punto in cui possiamo intervenire per estendere la configurazione del progetto. Facciamolo ora:
 
 ```js
 import { injectVitePlugin } from "./injectVitePlugin";
@@ -1028,7 +1027,7 @@ import { injectVitePlugin } from "./injectVitePlugin";
   return {
     name: "astro-prerender-by-default",
     hooks: {
-      // 👀 look here
+      // 👀 guarda qui
       "astro:config:setup"(options) {
         options.updateConfig({
           vite: {
@@ -1040,57 +1039,57 @@ import { injectVitePlugin } from "./injectVitePlugin";
 // ...
 ```
 
-In the plugins array, we’re invoking `injectVitePlugin()`, which should return a valid Vite plugin.
+Nell'array dei plugin, stiamo invocando `injectVitePlugin()`, che dovrebbe restituire un plugin Vite valido.
 
-Oh, but what’s a valid Vite plugin, you might ask?
+Oh, ma cos'è un plugin Vite valido, potresti chiedere?
 
-Similar to Astro integrations, a Vite plugin is represented by an object with a name property and specific hooks, which are methods on the object, e.g.,
+Simile alle integrazioni Astro, un plugin Vite è rappresentato da un oggetto con una proprietà name e hook specifici, che sono metodi sull'oggetto, ad esempio,
 
 ```js
 {
   name: "vite-plugin-${name},
   configResolved() {
-   // Called after the Vite config is resolved
+   // Chiamato dopo che la configurazione di Vite è stata risolta
   }
 }
 ```
 
-Let’s go ahead and write out a basic version of `injectVitePlugin`:
+Andiamo avanti e scriviamo una versione di base di `injectVitePlugin`:
 
 ```js
 import type { Plugin } from "vite";
 
 export const injectVitePlugin = (): Plugin => {
-  //Our prerender plugin to be fleshed out
+  //Il nostro plugin di prerender da completare
   const prerenderByDefaultPlugin = { name: "" };
 
   return {
-    // name follows the pattern vite-plugin-${framework}-${feature}
+    // il nome segue il pattern vite-plugin-${framework}-${feature}
     name: "vite-plugin-astro-inject-default-prerender",
     configResolved: (options) => {
-      //Grab the Vite plugins in the resolved config
-	 // and add our plugin as the first in the list
+      //Prendi i plugin Vite nella configurazione risolta
+	 // e aggiungi il nostro plugin come primo nell'elenco
       (options.plugins as Plugin[]).unshift(prerenderByDefaultPlugin);
     },
   };
 };
 ```
 
-We will flesh out this basic structure, but first consider that in the astro hooks lifecycle, `astro:config:setup` runs before `astro:config:done`.
+Dobbiamo completare questa struttura di base, ma prima considera che nel ciclo di vita degli hook di astro, `astro:config:setup` viene eseguito prima di `astro:config:done`.
 
-We're updating the Vite plugins in `astro:config:setup`. However, we're validating the project config in `astro:config:done`.
+Stiamo aggiornando i plugin Vite in `astro:config:setup`. Tuttavia, stiamo convalidando la configurazione del progetto in `astro:config:done`.
 
-We’ll likely run into a race condition here, i.e., updating the Vite plugin list in `astro:config:setup` before `astro:config:done` has wholly validated the project’s config.
+Probabilmente ci imbatteremo in una condizione di gara qui, cioè aggiornando l'elenco dei plugin Vite in `astro:config:setup` prima che `astro:config:done` abbia completamente convalidato la configurazione del progetto.
 
-How may we resolve this?
+Come possiamo risolvere questo?
 
-Let’s leverage a promise.
+Sfruttiamo una promessa.
 
-We will initialise a promise that’s only resolved after validation is complete, and we will await the promise resolution in `injectVitePlugin`. Luckily, `astro:config:setup` can take in async functions. Particularly in the vite plugin function(s).
+Inizializzeremo una promessa che verrà risolta solo dopo che la convalida sarà completata, e attenderemo la risoluzione della promessa in `injectVitePlugin`. Fortunatamente, `astro:config:setup` può accettare funzioni asincrone. In particolare nei metodi del plugin vite.
 
-Let’s walk through the changes required to achieve this.
+Esaminiamo le modifiche necessarie per ottenere questo.
 
-First, let’s introduce a `ValidationResult` type in our `types.ts` file:
+Per prima cosa, introduciamo un tipo `ValidationResult` nel nostro file `types.ts`:
 
 ```js
 // 📂 prerenderByDefault/types.ts
@@ -1102,7 +1101,7 @@ export type ValidationResult = ReturnType<typeof isValidAstroConfig>;
 // ...
 ```
 
-Now, create a new promise in the main `index` file:
+Ora, creiamo una nuova promessa nel file principale `index`:
 
 ```js
 // ...
@@ -1120,7 +1119,7 @@ let validationResultPromise =
 // ...
 ```
 
-Right after validation is done in`astro:config:done`, let’s go ahead and resolve the promise with the result of the validation:
+Subito dopo che la convalida è completata in `astro:config:done`, andiamo avanti e risolviamo la promessa con il risultato della convalida:
 
 ```js
 // ...
@@ -1128,21 +1127,21 @@ Right after validation is done in`astro:config:done`, let’s go ahead and resol
    const silent = config?.silent ?? false;
    const validationResult = isValidAstroConfig(options.config);
 
-   // resolve the validation promise
+   // risolvi la promessa di convalida
    resolveValidationResult(validationResult);
 
    // ...
 }
 ```
 
-Then pass both the integration configuration and validation result promise to `injectVitePlugin`:
+Quindi passa sia la configurazione dell'integrazione che la promessa del risultato della convalida a `injectVitePlugin`:
 
 ```js
 // ...
 plugins: [injectVitePlugin(config, validationResultPromise)],
 ```
 
-We must now update `injectVitePlugin` to await the validation result promise as shown below:
+Dobbiamo ora aggiornare `injectVitePlugin` per attendere la promessa del risultato della convalida come mostrato di seguito:
 
 ```js
 import type { Plugin } from "vite";
@@ -1153,10 +1152,10 @@ export const injectVitePlugin = async (
   validationResultPromise: Promise<ValidationResult>
 ): Promise<Plugin | null> => {
 
-  // await the validation result promise before continuing
+  // attendi la promessa del risultato della convalida prima di continuare
   const validationResult = await validationResultPromise;
 
-  // exit if the validation result value is false
+  // esci se il valore del risultato della convalida è false
   if (!validationResult.value) {
     return null;
   }
@@ -1173,18 +1172,18 @@ export const injectVitePlugin = async (
 };
 ```
 
-Phew! We’ve eradicated the pesky race condition. So our solution is shaping up nicely, eh?
+Phew! Abbiamo eliminato la fastidiosa condizione di gara. Quindi la nostra soluzione sta prendendo forma, eh?
 
-### Writing Vite plugins for Astro
+### Scrivere plugin Vite per Astro
 
-We know what a Vite plugin looks like now. However, the core functionality of our integration hasn’t been written yet. This is currently represented by the `prerenderByDefaultPlugin` variable, i.e.,
+Ora sappiamo come appare un plugin Vite. Tuttavia, la funzionalità core della nostra integrazione non è ancora stata scritta. Questo è attualmente rappresentato dalla variabile `prerenderByDefaultPlugin`, cioè,
 
 ```js
 // TBD...
 const prerenderByDefaultPlugin = { name: "" };
 ```
 
-Let’s change this to be returned from a separate `getVitePlugin` function:
+Cambiamolo per essere restituito da una funzione `getVitePlugin` separata:
 
 ```js
 // ...
@@ -1202,7 +1201,7 @@ export const injectVitePlugin = async (
 };
 ```
 
-Where `getVitePlugin` is the following:
+Dove `getVitePlugin` è il seguente:
 
 ```js
 import type { Config } from "./types";
@@ -1212,11 +1211,11 @@ export const getVitePlugin = (config: Config) => ({
 });
 ```
 
-### Parsing and transforming ASTs
+### Analizzare e trasformare gli AST
 
-We want to transform a user’s Astro code and make updates before it is eventually built.
+Vogliamo trasformare il codice Astro di un utente e apportare aggiornamenti prima che venga eventualmente costruito.
 
-Luckily Vite has a `transform` [^6] hook we can leverage just for this. Let’s play around with this a bit in our `getVitePlugin` function:
+Fortunatamente, Vite ha un hook `transform` [^6] che possiamo sfruttare proprio per questo. Giochiamo un po' con questo nella nostra funzione `getVitePlugin`:
 
 ```js
 import type { Plugin } from "vite";
@@ -1229,7 +1228,7 @@ export const getVitePlugin = (config: Config): Plugin => {
   return {
     name: "vite-plugin-astro-prerender-by-default",
     async transform(code, id) {
-      // 👀 log the value of the id
+      // 👀 registra il valore dell'id
       log({
         silent,
         message: id,
@@ -1239,9 +1238,9 @@ export const getVitePlugin = (config: Config): Plugin => {
 };
 ```
 
-The `transform` hook is ideal for transforming individual modules in the build process, and we receive the `code` in the file as a `string` and an `id` representing the `string` path to the file name.
+L'hook `transform` è ideale per trasformare i singoli moduli nel processo di build e riceviamo il `code` nel file come `string` e un `id` che rappresenta il `string` percorso al nome del file.
 
-To test how this works, update the Astro project config to include a `server` output.
+Per testare come funziona, aggiorna la configurazione del progetto Astro per includere un `server` output.
 
 ```js
 export default defineConfig({
@@ -1250,37 +1249,37 @@ export default defineConfig({
 });
 ```
 
-Then add an adapter to handle server-side rendering with:
+Quindi aggiungi un adapter per gestire il rendering lato server con:
 
 ```bash
 npx astro add netlify
 ```
 
-We may now explore the log from`getVitePlugin` by running `npm run build` from the terminal.
+Ora possiamo esplorare il log da `getVitePlugin` eseguendo `npm run build` dal terminale.
 
-Notice how many more files are transformed than just the user’s `.astro` pages.
+Nota quanti più file vengono trasformati rispetto alle sole pagine `.astro` dell'utente.
 
 <figure>
-    <img src="images/ch8/CleanShot%202023-04-12%20at%2009.18.14.png" width="70%" alt="Exploring the list of transformed files" align="center">
-    <figcaption><em>Exploring the list of transformed files.</em></figcaption>
+    <img src="images/ch8/CleanShot%202023-04-12%20at%2009.18.14.png" width="70%" alt="Esplorare l'elenco dei file trasformati" align="center">
+    <figcaption><em>Esplorare l'elenco dei file trasformati.</em></figcaption>
     <br><br><br>
 </figure>
 
-Most of the files here are related to Astro internals. Therefore, we must only concern ourselves with the user’s `.astro` pages. We want to transform those files while leaving everything else as is.
+La maggior parte dei file qui sono relativi agli interni di Astro. Pertanto, dobbiamo preoccuparci solo delle pagine `.astro` dell'utente. Vogliamo trasformare quei file lasciando tutto il resto così com'è.
 
-Let’s add a simple conditional:
+Aggiungiamo una semplice condizionale:
 
 ```js
 // ...
 return {
   name: "vite-plugin-astro-prerender-by-default",
   async transform(code, id) {
-    // 👀 filter out other file types
+    // 👀 filtra altri tipi di file
     if (!id.endsWith(".astro")) {
       return;
     }
 
-    // log the value of the id
+    // registra il valore dell'id
     log({
       silent,
       message: id,
@@ -1289,17 +1288,17 @@ return {
 };
 ```
 
-Now, rerun the build, and we should have just the user’s `.astro` page files.
+Ora, riesegui la build e dovremmo avere solo i file delle pagine `.astro` dell'utente.
 
 <figure>
-    <img src="images/ch8/CleanShot%202023-04-12%20at%2009.22.30.png" width="70%" alt="Logging the project page files" align="center">
-    <figcaption><em>Logging the project page files.</em></figcaption>
+    <img src="images/ch8/CleanShot%202023-04-12%20at%2009.22.30.png" width="70%" alt="Registrare i file delle pagine del progetto" align="center">
+    <figcaption><em>Registrare i file delle pagine del progetto.</em></figcaption>
     <br><br><br>
 </figure>
 
-This is excellent.
+Questo è eccellente.
 
-Just after the conditional, we can get on with parsing the code. To do this, we will leverage the `parse` utility exported from Astro’s compiler as shown below:
+Subito dopo la condizionale, possiamo procedere con l'analisi del codice. Per fare questo, sfrutteremo l'utilità `parse` esportata dal compilatore di Astro come mostrato di seguito:
 
 ```js
     // ...
@@ -1311,7 +1310,7 @@ Just after the conditional, we can get on with parsing the code. To do this, we 
 	  // 👀
       const { ast } = await parse(code);
 
-      // 👀 logs for debugging
+      // 👀 log per il debug
       log({
         silent,
         message: "Parsed AST",
@@ -1321,9 +1320,9 @@ Just after the conditional, we can get on with parsing the code. To do this, we 
     }
 ```
 
-This project only has a single page in `src/index.astro`. So, essentially, only that page will be transformed.
+Questo progetto ha solo una pagina in `src/index.astro`. Quindi, essenzialmente, solo quella pagina verrà trasformata.
 
-Here’s the content of the page:
+Ecco il contenuto della pagina:
 
 ```js
 <html lang="en">
@@ -1340,7 +1339,7 @@ Here’s the content of the page:
 </html>
 ```
 
-Here’s the corresponding AST logged to the console:
+Ecco l'AST corrispondente registrato nella console:
 
 ```js
 {
@@ -1358,7 +1357,7 @@ Here’s the corresponding AST logged to the console:
 }
 ```
 
-Every parsed AST will have a `root` element. An empty file will have the shape:
+Ogni AST analizzato avrà un elemento `root`. Un file vuoto avrà la forma:
 
 ```js
 {
@@ -1366,9 +1365,9 @@ Every parsed AST will have a `root` element. An empty file will have the shape:
 }
 ```
 
-Knowing this, we can build out our parsing logic. However, we need a way to walk the entire AST. We could write a sophisticated function to loop over every element in the tree. However, we can leverage the `walk` utility from the Astro compiler, which will traverse every node in the tree, and we could perform any actions on a specified node via a callback.
+Sapendo questo, possiamo costruire la nostra logica di analisi. Tuttavia, abbiamo bisogno di un modo per attraversare l'intero AST. Potremmo scrivere una funzione sofisticata per ciclare su ogni elemento nell'albero. Tuttavia, possiamo sfruttare l'utilità `walk` dal compilatore di Astro, che attraverserà ogni nodo nell'albero e potremmo eseguire qualsiasi azione su un nodo specificato tramite un callback.
 
-Let’s take that for a spin by adding the following:
+Proviamo questo aggiungendo quanto segue:
 
 ```js
 const { ast } = await parse(code);
@@ -1379,7 +1378,7 @@ walk(ast, (node) => {
 });
 ```
 
-Inspect the logs, and we should have the different nodes logged to the console, for example:
+Ispeziona i log e dovremmo avere i diversi nodi registrati nella console, ad esempio:
 
 ```js
 ===========
@@ -1406,18 +1405,18 @@ Inspect the logs, and we should have the different nodes logged to the console, 
   }
 }
 ===========
-// ... see logs
+// ... vedi log
 ```
 
-It’s game time. Let’s go ahead and write out the complete code, which involves
+È tempo di gioco. Andiamo avanti e scriviamo il codice completo, che coinvolge
 
-- Walking the AST
-- Checking if the file has a frontmatter
-- Checking if the file already has a `prerender` export in its frontmatter. For this, we will use [es-module-lexer](https://github.com/guybedford/es-module-lexer#readme) , which outputs the list of exports of import specifiers
-- Adding `export const prerender = true` to the code where required
-- After transforming the AST, i.e., adding `export const prerender = true` where needed, we will return the AST to code via the `serialize` utility from the Astro compiler.
+- Attraversare l'AST
+- Verificare se il file ha un frontmatter
+- Verificare se il file ha già un `prerender` export nel suo frontmatter. Per questo, utilizzeremo [es-module-lexer](https://github.com/guybedford/es-module-lexer#readme), che restituisce l'elenco degli export degli specificatori di importazione
+- Aggiungere `export const prerender = true` al codice dove necessario
+- Dopo aver trasformato l'AST, cioè aggiungendo `export const prerender = true` dove necessario, restituiremo l'AST al codice tramite l'utilità `serialize` dal compilatore di Astro.
 
-Here we go:
+Ecco qui:
 
 ```js
 import type { Plugin } from "vite";
@@ -1444,38 +1443,38 @@ export const getVitePlugin = (config: Config): Plugin => {
         if (is.root(node)) {
           const firstChildNode = node.children?.[0];
 
-          //Check that a frontmatter exists as the first child node
+          //Verifica che esista un frontmatter come primo nodo figlio
           if (firstChildNode?.type === "frontmatter") {
-            //Using es-module-lexer, get the list of exports
+            //Utilizzando es-module-lexer, ottieni l'elenco degli export
             const [, exports] = parseESModuleLexer(firstChildNode.value);
 
-            //Check if any export is named "prerender". "n" stands for "name."
+            //Verifica se qualche export è denominato "prerender". "n" sta per "name".
             if (exports.some((e) => e.n === "prerender")) {
               log({
                 silent,
-                message: "'prerender' export found. Skipping",
+                message: "'prerender' export trovato. Saltando",
               });
 
-              // exit - let whatever prerender value is exported take effect
+              // esci - lascia che qualsiasi valore di prerender esportato abbia effetto
               return;
             }
 
-            // add prerender export for the static build, i.e., "export const prerender = true."
-            // note that we concatenate this to whatever the current string value of the node is
+            // aggiungi export di prerender per la build statica, cioè "export const prerender = true."
+            // nota che concatenamo questo a qualsiasi valore stringa corrente del nodo
             firstChildNode.value = `\nexport const prerender = true; \n ${firstChildNode.value}`;
 
             log({
               silent,
-              message: "Added 'prerender' export to frontmatter",
+              message: "Aggiunto export 'prerender' al frontmatter",
             });
           } else {
-            // No frontmatter in this astro component. Add frontmatter node and default export
+            // Nessun frontmatter in questo componente astro. Aggiungi nodo frontmatter e export predefinito
             log({
               silent,
-              message: "No frontmatter, going ahead to add one",
+              message: "Nessun frontmatter, procedendo ad aggiungerne uno",
             });
 
-            // "unshift" to add this to the start of the list, i.e., the first child
+            // "unshift" per aggiungerlo all'inizio dell'elenco, cioè il primo figlio
             node.children.unshift({
               type: "frontmatter",
               value: "\nexport const prerender = true\n",
@@ -1484,10 +1483,10 @@ export const getVitePlugin = (config: Config): Plugin => {
         }
       });
 
-      //serialise the AST and return the result
+      //serializza l'AST e restituisci il risultato
       const result = serialize(ast);
 
-      // added for the reader's debugging
+      // aggiunto per il debug del lettore
       console.log(result);
       return result;
     },
@@ -1495,21 +1494,21 @@ export const getVitePlugin = (config: Config): Plugin => {
 };
 ```
 
-The code block above is annotated. Please take a close look at it. If something is unclear, add some `console.log`. Together with the annotation, I’m sure you’ll understand the explanations even better!
+Il blocco di codice sopra è annotato. Per favore, dai un'occhiata da vicino. Se qualcosa non è chiaro, aggiungi alcuni `console.log`. Insieme all'annotazione, sono sicuro che capirai ancora meglio le spiegazioni!
 
-### Manual testing
+### Test manuale
 
-We have our solution complete. Now, let’s test it. First, build the project with `npm run build`, and even though we have a `server` output in the Astro config, we now have the `index.astro` page statically built by default!
+Abbiamo completato la nostra soluzione. Ora, testiamola. Per prima cosa, costruisci il progetto con `npm run build`, e anche se abbiamo un `server` output nella configurazione di Astro, ora abbiamo la pagina `index.astro` costruita staticamente per impostazione predefinita!
 
 <figure>
-    <img src="images/ch8/CleanShot%202023-04-12%20at%2016.10.58@2x.png" width="70%" alt="Pre-rendering the index.astro static route" align="center">
-    <figcaption><em>Pre-rendering the index.astro static route.</em></figcaption>
+    <img src="images/ch8/CleanShot%202023-04-12%20at%2016.10.58@2x.png" width="70%" alt="Prerendering della route statica index.astro" align="center">
+    <figcaption><em>Prerendering della route statica index.astro.</em></figcaption>
     <br><br><br>
 </figure>
 
-To render a server-side page, we need to manually add `export const prerender = false`.
+Per rendere una pagina lato server, dobbiamo aggiungere manualmente `export const prerender = false`.
 
-Create a new page with identical content as `index.astro` and have the `prerender` export.
+Crea una nuova pagina con contenuto identico a `index.astro` e aggiungi l'export `prerender`.
 
 ```js
 export const prerender = false;
@@ -1528,33 +1527,33 @@ export const prerender = false;
 </html>;
 ```
 
-Now rerun the build and notice how only the `index.astro` page is pre-rendered.
+Ora riesegui la build e nota come solo la pagina `index.astro` viene prerenderizzata.
 
 <figure>
-    <img src="images/ch8/CleanShot%202023-04-12%20at%2016.17.15@2x.png" width="70%" alt="Skipping prerender when export is found" align="center">
-    <figcaption><em>Skipping prerender when export is found.</em></figcaption>
+    <img src="images/ch8/CleanShot%202023-04-12%20at%2016.17.15@2x.png" width="70%" alt="Saltare il prerender quando viene trovato l'export" align="center">
+    <figcaption><em>Saltare il prerender quando viene trovato l'export.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Building renderers and library Integrations
+## Costruire renderers e integrazioni di librerie
 
-As stated earlier in the chapter, the focus here is feature integrations. For building renderers and library integrations, I strongly recommend taking a look at the source code for popular integrations such as:
+Come detto in precedenza nel capitolo, il focus qui è sulle integrazioni di funzionalità. Per costruire renderers e integrazioni di librerie, ti consiglio vivamente di dare un'occhiata al codice sorgente delle integrazioni popolari come:
 
-- The [React ](https://github.com/withastro/astro/tree/main/packages/integrations/react), [Preact](https://github.com/withastro/astro/tree/main/packages/integrations/preact)or [Vue](https://github.com/withastro/astro/tree/main/packages/integrations/vue) renderer integrations.
-- The [tailwind](https://github.com/withastro/astro/tree/main/packages/integrations/tailwind) or [partytown](https://github.com/withastro/astro/tree/main/packages/integrations/partytown) library integrations.
+- Le integrazioni di renderer [React](https://github.com/withastro/astro/tree/main/packages/integrations/react), [Preact](https://github.com/withastro/astro/tree/main/packages/integrations/preact) o [Vue](https://github.com/withastro/astro/tree/main/packages/integrations/vue).
+- Le integrazioni di librerie [tailwind](https://github.com/withastro/astro/tree/main/packages/integrations/tailwind) o [partytown](https://github.com/withastro/astro/tree/main/packages/integrations/partytown).
 
-Most of these integrations are barely 100 lines of code at the core. Dig into them!
+La maggior parte di queste integrazioni sono appena 100 righe di codice nel core. Scava in esse!
 
-## Conclusion
+## Conclusione
 
-Building custom integrations isn’t a practice we should leave to the “smart” ones among us. Heck! Writing compilers isn’t a prerequisite! Building upon the explanations and examples discussed here, we’ve seen how mere mortals like us can reach down into the internals of Astro and bend it to our will. Now, put this knowledge to practice.
+Costruire integrazioni personalizzate non è una pratica che dovremmo lasciare ai "più intelligenti" tra di noi. Accidenti! Scrivere compilatori non è un prerequisito! Basandoci sulle spiegazioni e sugli esempi discussi qui, abbiamo visto come i comuni mortali come noi possono raggiungere gli interni di Astro e piegarlo alla nostra volontà. Ora, metti in pratica questa conoscenza.
 
-[^1]: What is a sitemap? [https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)
-[^2]: The injectSctipt option: [https://docs.astro.build/en/reference/integrations-reference/#injectscript-option](https://docs.astro.build/en/reference/integrations-reference/#injectscript-option)
-[^3]: Colours in Javascript console (SO) [https://stackoverflow.com/questions/7505623/colors-in-javascript-console](https://stackoverflow.com/questions/7505623/colors-in-javascript-console)
-[^4]: Astro integration API: [https://docs.astro.build/en/reference/integrations-reference/](https://docs.astro.build/en/reference/integrations-reference/)
-[^5]: The Vite configuration options [https://vitejs.dev/config/](https://vitejs.dev/config/)
+[^1]: Cos'è una sitemap? [https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)
+[^2]: L'opzione injectSctipt: [https://docs.astro.build/en/reference/integrations-reference/#injectscript-option](https://docs.astro.build/en/reference/integrations-reference/#injectscript-option)
+[^3]: Colori nella console Javascript (SO) [https://stackoverflow.com/questions/7505623/colors-in-javascript-console](https://stackoverflow.com/questions/7505623/colors-in-javascript-console)
+[^4]: API di integrazione Astro: [https://docs.astro.build/en/reference/integrations-reference/](https://docs.astro.build/en/reference/integrations-reference/)
+[^5]: Le opzioni di configurazione di Vite [https://vitejs.dev/config/](https://vitejs.dev/config/)
 [^6]:
-    Transforming custom file types in Vite : [https://vitejs.dev/guide/api-plugin.html#transforming-custom-file-types](https://vitejs.dev/guide/api-plugin.html#transforming-custom-file-types "Transforming custom file types in Vite")
+    Trasformare tipi di file personalizzati in Vite : [https://vitejs.dev/guide/api-plugin.html#transforming-custom-file-types](https://vitejs.dev/guide/api-plugin.html#transforming-custom-file-types "Trasformare tipi di file personalizzati in Vite")
 
-    The transform hook: [https://rollupjs.org/plugin-development/#transform](https://rollupjs.org/plugin-development/#transform "The transform hook")
+    L'hook transform: [https://rollupjs.org/plugin-development/#transform](https://rollupjs.org/plugin-development/#transform "L'hook transform")
