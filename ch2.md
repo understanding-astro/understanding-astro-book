@@ -1,122 +1,122 @@
-# 🚀 Understanding Astro
+# 🚀 Capire Astro
 
-By [Ohans Emmanuel](https://www.ohansemmanuel.com/)
+Di [Ohans Emmanuel](https://www.ohansemmanuel.com/)
 
 <br />
 
-## Chapter 2: Astro Components In-depth
+## Capitolo 2: Componenti Astro Approfonditi
 
-Go beyond the basics and master the essential Astro entity.
+Vai oltre le basi e padroneggia l'entità essenziale di Astro.
 
-## What you’ll learn
+## Cosa imparerai
 
-- What zero Javascript means in practical terms.
-- Why we should consider ditching the Javascript runtime overhead.
-- Truly understand what an Astro component is.
-- Understand the behaviour of Astro component markup, styles and scripts.
-- Learn the powerful Astro template syntax and how it differs from `JSX.`
+- Cosa significa "zero Javascript" in termini pratici.
+- Perché dovremmo considerare di eliminare il sovraccarico del runtime Javascript.
+- Comprendere veramente cosa sia un componente Astro.
+- Capire il comportamento del markup, degli stili e degli script dei componenti Astro.
+- Imparare la potente sintassi dei template di Astro e come differisce da `JSX.`
 
-## Introduction
+## Introduzione
 
-Consider the Pareto principle:
+Considera il principio di Pareto:
 
-> The Pareto principle, also known as the 80/20 rule, states that 20% of the input can significantly impact 80% of the outcome in a particular situation or system.
+> Il principio di Pareto, noto anche come regola dell'80/20, afferma che il 20% dell'input può influenzare significativamente l'80% del risultato in una determinata situazione o sistema.
 
 <figure>
-    <img src="images/ch2/pareto.png" width="50%" alt="The pareto principle illustrated" align="center">
+    <img src="images/ch2/pareto.png" width="50%" alt="Il principio di Pareto illustrato" align="center">
     <figcaption>
-      <em>The pareto principle illustrated</em>
+      <em>Il principio di Pareto illustrato</em>
     </figcaption>
     <br><br><br>
 </figure>
 
-Now, pay attention because this is where things get spicy. When it comes to working with Astro, I've got a sneaky suspicion that the Astro components are that magic 20% that yields a whopping 80% productivity.
+Ora, presta attenzione perché è qui che le cose si fanno interessanti. Quando si lavora con Astro, ho il sospetto che i componenti Astro siano quel magico 20% che produce un enorme 80% di produttività.
 
-So, let's get cracking and master these Astro components, shall we?
+Quindi, iniziamo e padroneggiamo questi componenti Astro, che ne dici?
 
-## The backbone of Astro
+## La spina dorsale di Astro
 
-At the time of writing, consider the definition of Astro components from the official docs:
+Al momento della scrittura, considera la definizione di componenti Astro dai documenti ufficiali:
 
-> Astro components are the basic building blocks of any Astro project. They are HTML-only templating components with no client-side runtime.
+> I componenti Astro sono i blocchi di base di qualsiasi progetto Astro. Sono componenti di templating solo HTML senza runtime lato client.
 
-The first part of the sentence is clear as daylight: _Astro components are the basic building blocks of any Astro project._
+La prima parte della frase è chiara come la luce del giorno: _I componenti Astro sono i blocchi di base di qualsiasi progetto Astro._
 
 <figure>
-    <img src="images/ch2/building-blocks.png" width="70%" alt="Tetris blocks" align="center">
-    <figcaption><em>Like a fun game of Tetris, Astro components are how we build Astro applications.</em></figcaption>
+    <img src="images/ch2/building-blocks.png" width="70%" alt="Blocchi di Tetris" align="center">
+    <figcaption><em>Come un divertente gioco di Tetris, i componenti Astro sono come costruiamo applicazioni Astro.</em></figcaption>
     <br><br><br>
 </figure>
 
-The second part of the sentence leaves room for interpretation or ambiguity: _they are HTML-only templating components with no client-side runtime._
+La seconda parte della frase lascia spazio all'interpretazione o all'ambiguità: _sono componenti di templating solo HTML senza runtime lato client._
 
-However, in this sentence lies the heartbeat of Astro components.
+Tuttavia, in questa frase risiede il cuore pulsante dei componenti Astro.
 
-Let’s explore this in practical terms.
+Esploriamo questo in termini pratici.
 
-### The Javascript runtime fatigue
+### La fatica del runtime Javascript
 
-To truly appreciate Astro components, we must turn to our “standard” user interface framework components, e.g., those provided by `React` or `Vue`.
+Per apprezzare veramente i componenti Astro, dobbiamo rivolgerci ai nostri componenti del framework dell'interfaccia utente "standard", ad esempio quelli forniti da `React` o `Vue`.
 
-Your familiarity with these frameworks doesn’t matter. I’ll explain the following steps as clearly as possible. So trust me and follow along.
+La tua familiarità con questi framework non importa. Spiegherò i seguenti passaggi nel modo più chiaro possibile. Quindi fidati di me e segui.
 
-Firstly, create a new React project called `test-react-app` with the following terminal command:
+Innanzitutto, crea un nuovo progetto React chiamato `test-react-app` con il seguente comando terminale:
 
 ```bash
 npx create-react-app test-react-app
 ```
 
-This utilises the [create-react-app](https://create-react-app.dev/) utility.
+Questo utilizza l'utilità [create-react-app](https://create-react-app.dev/).
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-04-28%20at%2012.28.51@2x.png" width="70%" alt="Creating a new React project from the terminal." align="center">
-    <figcaption><em>Creating a new React project from the terminal.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-04-28%20at%2012.28.51@2x.png" width="70%" alt="Creazione di un nuovo progetto React dal terminale." align="center">
+    <figcaption><em>Creazione di un nuovo progetto React dal terminale.</em></figcaption>
     <br><br><br>
 </figure>
 
-This will create a new React app in the `test-react-app` directory.
+Questo creerà una nuova app React nella directory `test-react-app`.
 
-Now change the current directory, install dependencies and start up the React application with the following command:
+Ora cambia la directory corrente, installa le dipendenze e avvia l'applicazione React con il seguente comando:
 
 ```bash
 cd test-react-app && npm install && npm run start
 ```
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-04-28%20at%2012.30.17@2x.png" width="70%" alt="Starting the test React application." align="center">
-    <figcaption><em>Starting the test React application.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-04-28%20at%2012.30.17@2x.png" width="70%" alt="Avvio dell'applicazione di test React." align="center">
+    <figcaption><em>Avvio dell'applicazione di test React.</em></figcaption>
     <br><br><br>
 </figure>
 
-This will start a trivial React application on `http://localhost:3000/` or any other available local port.
+Questo avvierà un'applicazione React banale su `http://localhost:3000/` o qualsiasi altra porta locale disponibile.
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-04-28%20at%2012.31.38@2x.png" width="70%" alt="The React test application running in the browser." align="center">
-    <figcaption><em>The React test application running in the browser.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-04-28%20at%2012.31.38@2x.png" width="70%" alt="L'applicazione di test React in esecuzione nel browser." align="center">
+    <figcaption><em>L'applicazione di test React in esecuzione nel browser.</em></figcaption>
     <br><br><br>
 </figure>
 
-This is a contrived React application. It renders text paragraphs, and the React logo, and the application has no significant UI state changes or complex logic.
+Questa è un'applicazione React artificiosa. Rende paragrafi di testo, il logo React e l'applicazione non ha cambiamenti significativi dello stato dell'interfaccia utente o logica complessa.
 
-Now, let’s bundle this application for production.
+Ora, impacchettiamo questa applicazione per la produzione.
 
-Stop the local running server and build the application with the following command:
+Ferma il server locale in esecuzione e costruisci l'applicazione con il seguente comando:
 
 ```js
 npm run build
 ```
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-04-28%20at%2012.34.26@2x.png" width="70%" alt="Building the test React application for production." align="center">
-    <figcaption><em>Building the test React application for production.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-04-28%20at%2012.34.26@2x.png" width="70%" alt="Costruzione dell'applicazione di test React per la produzione." align="center">
+    <figcaption><em>Costruzione dell'applicazione di test React per la produzione.</em></figcaption>
     <br><br><br>
 </figure>
 
-Let’s take a look at the build output.
+Diamo un'occhiata all'output della build.
 
-Open the `test-react-app` directory in your code editor of choice and observe the `build/index.html` file. This root file will be served to the browser when the React application is visited.
+Apri la directory `test-react-app` nel tuo editor di codice preferito e osserva il file `build/index.html`. Questo file radice verrà servito al browser quando l'applicazione React verrà visitata.
 
-Unwrap the minified file:
+Srotola il file minificato:
 
 ```html
 <!-- 📂 build/index.html -->
@@ -130,7 +130,7 @@ Unwrap the minified file:
     <meta name="theme-color" content="#000000" />
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="Sito web creato utilizzando create-react-app"
     />
     <link rel="apple-touch-icon" href="/logo192.png" />
     <link rel="manifest" href="/manifest.json" />
@@ -139,13 +139,13 @@ Unwrap the minified file:
     <link href="/static/css/main.073c9b0a.css" rel="stylesheet" />
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>Devi abilitare JavaScript per eseguire questa app.</noscript>
     <div id="root"></div>
   </body>
 </html>
 ```
 
-This is a standard HTML file. However, what’s of note in its content is the following:
+Questo è un file HTML standard. Tuttavia, ciò che è degno di nota nel suo contenuto è il seguente:
 
 ```html
 <!-- 📂 build/index.html -->
@@ -158,120 +158,120 @@ This is a standard HTML file. However, what’s of note in its content is the fo
 ...
 ```
 
-The document renders a `<div id="root"></div>` node, and the bundled `JS` and `CSS` assets are linked in the `<head>`.
+Il documento rende un nodo `<div id="root"></div>` e gli asset `JS` e `CSS` impacchettati sono collegati nell'`<head>`.
 
-Do you see the `defer` attribute on the `<script>`?
+Vedi l'attributo `defer` sul `<script>`?
 
-With the `defer` attribute, the script will be downloaded in parallel as the page is parsed and will be executed after the page is parsed.
+Con l'attributo `defer`, lo script verrà scaricato in parallelo mentre la pagina viene analizzata e verrà eseguito dopo che la pagina è stata analizzata.
 
-By implication, this page renders an empty `<div>` at first until the Javascript is parsed.
+Per implicazione, questa pagina rende un `<div>` vuoto all'inizio fino a quando il Javascript non viene analizzato.
 
-Well, let’s not panic. Instead, let’s explore the Javascript referenced here. First, look at the bundled Javascript asset in `build/static/js/main...js`.
+Bene, non facciamoci prendere dal panico. Invece, esploriamo il Javascript a cui si fa riferimento qui. Innanzitutto, guarda l'asset Javascript impacchettato in `build/static/js/main...js`.
 
-If we unwrap the minified file, we should have a file that’s a little short of `9500` lines of Javascript!
+Se srotoliamo il file minificato, dovremmo avere un file che è poco meno di `9500` righe di Javascript!
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-04-28%20at%2012.46.05@2x.png" width="70%" alt="Unwrapping the minified Javascript asset for the trivial React application." align="center">
-    <figcaption><em>Unwrapping the minified Javascript asset for the trivial React application.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-04-28%20at%2012.46.05@2x.png" width="70%" alt="Srotolamento dell'asset Javascript minificato per l'applicazione React banale." align="center">
+    <figcaption><em>Srotolamento dell'asset Javascript minificato per l'applicazione React banale.</em></figcaption>
     <br><br><br>
 </figure>
 
-Wait … what?! For such a trivial application?! 😱
+Aspetta... cosa?! Per un'applicazione così banale?! 😱
 
-Oh yes!
+Oh sì!
 
-I considered adding a funny meme here, but let’s not stray from the point’s importance.
+Ho considerato di aggiungere un meme divertente qui, ma non allontaniamoci dall'importanza del punto.
 
-Explaining what goes on within these `9000+` lines of Javascript is beyond the scope of this book. However, what we have in the file is an immediately invoked function (IIFE) with its entire content executed.
+Spiegare cosa succede all'interno di queste `9000+` righe di Javascript è al di là dello scopo di questo libro. Tuttavia, ciò che abbiamo nel file è una funzione immediatamente invocata (IIFE) con tutto il suo contenuto eseguito.
 
 ```js
 // 📂 build/static/js/main...js
 !(function () {
-  // ... lines of code go here
+  // ... righe di codice qui
 })();
 ```
 
-We certainly didn’t write the `9000+` lines of code in the `main` bundle. No! Most of that is the React runtime needed to make our React application work in the way React’s built: state, props, hooks, virtual DOM, and all the lovely abstractions React provides.
+Certamente non abbiamo scritto le `9000+` righe di codice nel bundle `main`. No! La maggior parte di ciò è il runtime React necessario per far funzionare la nostra applicazione React nel modo in cui React è costruito: stato, props, hooks, virtual DOM e tutte le belle astrazioni che React fornisce.
 
-### Ditching the runtime
+### Eliminare il runtime
 
-Unlike most Javascript frameworks, Astro advocates for zero Javascript by default. This means no Javascript runtime overhead, e.g., as in the previous React application.
+A differenza della maggior parte dei framework Javascript, Astro promuove zero Javascript per impostazione predefinita. Ciò significa nessun sovraccarico del runtime Javascript, ad esempio, come nell'applicazione React precedente.
 
-So, I’ve done what any competent investigator would — reconstructed the crime scene.
+Quindi, ho fatto ciò che farebbe qualsiasi investigatore competente: ho ricostruito la scena del crimine.
 
-To do this, I built the same React starter application using Astro.
+Per fare ciò, ho costruito la stessa applicazione starter React utilizzando Astro.
 
-Use the following command to create the project:
+Usa il seguente comando per creare il progetto:
 
 ```js
 npm create astro@latest -- --template ohansemmanuel/astrojs-ditch-the-runtime-react --yes
 ```
 
-We use the same `create astro` command to create a new project. The difference here is the `--template` argument that points to `ohansemmanuel/astrojs-ditch-the-runtime-react` and the `--yes` argument to skip all prompts and accept the defaults.
+Utilizziamo lo stesso comando `create astro` per creare un nuovo progetto. La differenza qui è l'argomento `--template` che punta a `ohansemmanuel/astrojs-ditch-the-runtime-react` e l'argomento `--yes` per saltare tutti i prompt e accettare i valori predefiniti.
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-05-09%20at%2007.40.44.png" width="70%" alt="Creating a new Astro project with a template." align="center">
-    <figcaption><em>Creating a new Astro project with a template.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-05-09%20at%2007.40.44.png" width="70%" alt="Creazione di un nuovo progetto Astro con un template." align="center">
+    <figcaption><em>Creazione di un nuovo progetto Astro con un template.</em></figcaption>
     <br><br><br>
 </figure>
 
-Choose the project directory, then start the application via:
+Scegli la directory del progetto, quindi avvia l'applicazione tramite:
 
 ```js
 npm run start
 ```
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-01-14%20at%2009.31.23@2x.png" width="70%" alt="The new Astro project running on localhost." align="center">
-    <figcaption><em>The new Astro project running on localhost.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-01-14%20at%2009.31.23@2x.png" width="70%" alt="Il nuovo progetto Astro in esecuzione su localhost." align="center">
+    <figcaption><em>Il nuovo progetto Astro in esecuzione su localhost.</em></figcaption>
     <br><br><br>
 </figure>
 
-Note that the application is similar to the starter React application we explored earlier.
+Nota che l'applicazione è simile all'applicazione starter React che abbiamo esplorato in precedenza.
 
-Now let’s go ahead and build this application for production with the following command:
+Ora andiamo avanti e costruiamo questa applicazione per la produzione con il seguente comando:
 
 ```js
 npm run build
 ```
 
-This will build the Astro application and generate static in the `dist/` directory.
+Questo costruirà l'applicazione Astro e genererà statici nella directory `dist/`.
 
-Explore the build output and find the main `HTML`, `CSS` and Image files in `dist/assets`.
+Esplora l'output della build e trova i file principali `HTML`, `CSS` e Immagine in `dist/assets`.
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-04-28%20at%2013.04.29@2x.png" width="70%" alt="The Astro project build output." align="center">
-    <figcaption><em>The Astro project build output.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-04-28%20at%2013.04.29@2x.png" width="70%" alt="L'output della build del progetto Astro." align="center">
+    <figcaption><em>L'output della build del progetto Astro.</em></figcaption>
     <br><br><br>
 </figure>
 
-Look closely, and you’ll realise there’s no Javascript build output!! Instead, we have the `index.html` file, associating `CSS` and image assets.
+Guarda da vicino e ti renderai conto che non c'è nessun output di build Javascript!! Invece, abbiamo il file `index.html`, associando asset `CSS` e immagine.
 
-For the same result, we’ve eliminated the 9000+ lines of Javascript the React example required.
+Per lo stesso risultato, abbiamo eliminato le 9000+ righe di Javascript richieste dall'esempio React.
 
-This right here is what’s meant by **zero Javascript by default.** This is the Astro premise!
+Questo è ciò che si intende per **zero Javascript per impostazione predefinita.** Questo è il presupposto di Astro!
 
-I’m not advocating that you don’t use React or your favourite framework. However, this example helps you understand Astro’s premise, i.e., to eliminate the need to have such client-side runtime **if you don’t need it.**
+Non sto sostenendo che tu non debba usare React o il tuo framework preferito. Tuttavia, questo esempio ti aiuta a capire il presupposto di Astro, cioè eliminare la necessità di avere un runtime lato client **se non ne hai bisogno.**
 
-The exciting truth is that we don’t need the Javascript runtime overhead for many applications, such as content-driven websites! So ditch it in favour of Astro.
+La verità entusiasmante è che non abbiamo bisogno del sovraccarico del runtime Javascript per molte applicazioni, come i siti web basati sui contenuti! Quindi eliminalo a favore di Astro.
 
-## What is an Astro component?
+## Cos'è un componente Astro?
 
-Before defining Astro components, let’s consider a more generic question. In straightforward terms, what is a website?
+Prima di definire i componenti Astro, consideriamo una domanda più generica. In termini semplici, cos'è un sito web?
 
-My straightforward answer would be: a website is a set of related `HTML` pages under a single domain.
+La mia risposta semplice sarebbe: un sito web è un insieme di pagine `HTML` correlate sotto un unico dominio.
 
 <figure>
-    <img src="images/ch2/2.png" width="70%" alt="A multi page website." align="center">
-    <figcaption><em>A multi page website.</em></figcaption>
+    <img src="images/ch2/2.png" width="70%" alt="Un sito web multi pagina." align="center">
+    <figcaption><em>Un sito web multi pagina.</em></figcaption>
     <br><br><br>
 </figure>
 
-Now, with a single-page application, my definition would need to be updated. This is because a single-page website now consists of a single `HTML` page with routing handled via client-side Javascript.
+Ora, con un'applicazione a pagina singola, la mia definizione dovrebbe essere aggiornata. Questo perché un sito web a pagina singola ora consiste in una singola pagina `HTML` con il routing gestito tramite Javascript lato client.
 
-Regardless of the type of website, there’s a common denominator: the browser renders one or more `HTML` pages.
+Indipendentemente dal tipo di sito web, c'è un denominatore comune: il browser rende una o più pagine `HTML`.
 
-So, we will start our discussion by exploring the basic `HTML` page shown below:
+Quindi, inizieremo la nostra discussione esplorando la pagina `HTML` di base mostrata di seguito:
 
 ```js
 <!DOCTYPE html>
@@ -297,60 +297,60 @@ So, we will start our discussion by exploring the basic `HTML` page shown below:
 </html>
 ```
 
-We won’t win any design awards with this page, but it suffices for our learning purposes.
+Non vinceremo premi di design con questa pagina, ma è sufficiente per i nostri scopi di apprendimento.
 
-In the `HTML` above, notice how we’ve produced a paragraph with the text `Hello world`, styled it with some `CSS` and logged a message to the console using `Javascript`.
+Nell'`HTML` sopra, nota come abbiamo prodotto un paragrafo con il testo `Hello world`, lo abbiamo stilizzato con del `CSS` e abbiamo registrato un messaggio nella console utilizzando `Javascript`.
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-02-02%20at%2006.19.40.png" width="70%" alt="The basic HTML page." align="center">
-    <figcaption><em>The basic HTML page.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-02-02%20at%2006.19.40.png" width="70%" alt="La pagina HTML di base." align="center">
+    <figcaption><em>La pagina HTML di base.</em></figcaption>
     <br><br><br>
 </figure>
 
-In this seemingly simple file, we’ve combined `style`, `script` and `markup` — the three core components of any web application.
+In questo file apparentemente semplice, abbiamo combinato `style`, `script` e `markup` - i tre componenti principali di qualsiasi applicazione web.
 
-Astro components are identical to HTML files, leading us to our first definition of an Astro component.
+I componenti Astro sono identici ai file HTML, portandoci alla nostra prima definizione di un componente Astro.
 
-### An astro component is a .astro file capable of rendering any valid HTML
+### Un componente astro è un file .astro in grado di rendere qualsiasi HTML valido
 
-An astro component is a document with a `.astro` file ending, e.g., `file.astro` or `anotherFile.astro` capable of rendering valid HTML content.
+Un componente astro è un documento con un'estensione di file `.astro`, ad esempio `file.astro` o `anotherFile.astro`, in grado di rendere contenuti HTML validi.
 
-Let’s start a barebones `hello-astro` project to explore this statement. This time, we will not use the `create astro` utility. Instead, we will manually install Astro.
+Iniziamo un progetto `hello-astro` essenziale per esplorare questa affermazione. Questa volta, non utilizzeremo l'utilità `create astro`. Invece, installeremo manualmente Astro.
 
-Create an empty directory and navigate into it:
+Crea una directory vuota e naviga al suo interno:
 
 ```bash
 mkdir hello-astro
 cd hello-astro
 ```
 
-Run the following command to start the new project:
+Esegui il seguente comando per avviare il nuovo progetto:
 
 ```js
 npm init --yes
 ```
 
-The `--yes` flag will use all the defaults, skipping the prompts.
+Il flag `--yes` utilizzerà tutti i valori predefiniti, saltando i prompt.
 
-Now install `astro`:
+Ora installa `astro`:
 
 ```js
 npm install astro
 ```
 
-Create an empty astro page in the project in `src/pages/index.astro`.
+Crea una pagina astro vuota nel progetto in `src/pages/index.astro`.
 
-This file must be in the `src/pages` directory as `pages` are the entry point to an Astro project.
+Questo file deve trovarsi nella directory `src/pages` poiché le pagine sono il punto di ingresso per un progetto Astro.
 
-Now we should have a project structure similar to the following:
+Ora dovremmo avere una struttura del progetto simile alla seguente:
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-02-02%20at%2007.30.52.png" width="70%" alt="The hello-astro project structure." align="center">
-    <figcaption><em>The hello-astro project structure.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-02-02%20at%2007.30.52.png" width="70%" alt="La struttura del progetto hello-astro." align="center">
+    <figcaption><em>La struttura del progetto hello-astro.</em></figcaption>
     <br><br><br>
 </figure>
 
-At this point, go ahead and paste the starting `HTML` snippet into the `index.astro` component as follows:
+A questo punto, vai avanti e incolla il frammento di `HTML` iniziale nel componente `index.astro` come segue:
 
 ```html
 <!-- 📂 src/pages/index.astro -->
@@ -377,72 +377,72 @@ At this point, go ahead and paste the starting `HTML` snippet into the `index.as
 </html>
 ```
 
-Then start up the application with the command:
+Quindi avvia l'applicazione con il comando:
 
 ```html
 npx astro dev
 ```
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-02-04%20at%2007.09.03.png" width="70%" alt="The hello astro application." align="center">
-    <figcaption><em>The hello astro application.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-02-04%20at%2007.09.03.png" width="70%" alt="L'applicazione hello astro." align="center">
+    <figcaption><em>L'applicazione hello astro.</em></figcaption>
     <br><br><br>
 </figure>
 
-We’ve got `Hello World` in red! `index.astro` successfully renders the `HTML` content to our web application’s `index` page.
+Abbiamo ottenuto `Hello World` in rosso! `index.astro` rende con successo il contenuto `HTML` alla pagina `index` della nostra applicazione web.
 
-Valid HTML is thus valid astro.
+L'HTML valido è quindi astro valido.
 
-If you know HTML, you already know some Astro.
+Se conosci HTML, conosci già un po' di Astro.
 
-The familiarity with HTML makes Astro approachable. However, Astro components would be useless if they were equivalent to `HTML` pages. Building a new library (Astro) identical to HTML would waste resources. Well, apart from the fancy Astro logo, that’s a win.
+La familiarità con HTML rende Astro accessibile. Tuttavia, i componenti Astro sarebbero inutili se fossero equivalenti alle pagine HTML. Costruire una nuova libreria (Astro) identica a HTML sarebbe uno spreco di risorse. Beh, a parte il logo Astro elegante, che è una vittoria.
 
-Luckily, the Astro component syntax provides features expected from a modern frontend library, making it **a superset of HTML**.
+Fortunatamente, la sintassi dei componenti Astro fornisce funzionalità attese da una libreria frontend moderna, rendendola **un superset di HTML**.
 
-This leads to our second definition.
+Questo ci porta alla nostra seconda definizione.
 
-### Astro components can be composed to make complex pages
+### I componenti Astro possono essere composti per creare pagine complesse
 
-Standard HTML files cannot be composed. We cannot import HTML files into another HTML file. That would be invalid. [^1]
+I file HTML standard non possono essere composti. Non possiamo importare file HTML in un altro file HTML. Sarebbe invalido. [^1]
 
-However, composability is vital to structuring complex user interfaces.
+Tuttavia, la composibilità è fondamentale per strutturare interfacce utente complesse.
 
-Astro components are composable, which makes them highly flexible and reusable.
+I componenti Astro sono componibili, il che li rende altamente flessibili e riutilizzabili.
 
 <figure>
-    <img src="images/ch2/c.png" width="70%" alt="The parent child component relationship." align="center">
-    <figcaption><em>The parent child component relationship.</em></figcaption>
+    <img src="images/ch2/c.png" width="70%" alt="La relazione tra componenti genitore e figlio." align="center">
+    <figcaption><em>La relazione tra componenti genitore e figlio.</em></figcaption>
     <br><br><br>
 </figure>
 
-The following pseudocode would be a valid representation of parent-child components:
+Il seguente pseudocodice sarebbe una rappresentazione valida dei componenti genitore-figlio:
 
 ```html
 <AstroComponent>
-  <!-- render children components in here -->
+  <!-- rendi i componenti figli qui -->
   <ChildAstroComponent />
   <ChildAstroComponent />
   <ChildAstroComponent />
 </AstroComponent>
 ```
 
-The simplified mental model for building classic websites involves stringing together a bunch of HTML pages to make up a website.
+Il modello mentale semplificato per costruire siti web classici implica mettere insieme un gruppo di pagine HTML per creare un sito web.
 
-Astro builds upon the same mental model.
+Astro si basa sullo stesso modello mentale.
 
-So, essentially, an Astro website comprises pages that eventually get compiled into `HTML`.
+Quindi, essenzialmente, un sito web Astro è composto da pagine che alla fine vengono compilate in `HTML`.
 
 <figure>
-    <img src="images/ch2/c-1.png" width="70%" alt="A website made of Astro pages." align="center">
-    <figcaption><em>A website made of Astro pages.</em></figcaption>
+    <img src="images/ch2/c-1.png" width="70%" alt="Un sito web composto da pagine Astro." align="center">
+    <figcaption><em>Un sito web composto da pagine Astro.</em></figcaption>
     <br><br><br>
 </figure>
 
-Since Astro pages are just Astro components found in the `src/pages` directory of our Astro project, they can also compose other Astro components.
+Poiché le pagine Astro sono solo componenti Astro trovati nella directory `src/pages` del nostro progetto Astro, possono anche comporre altri componenti Astro.
 
-Let’s give this a shot.
+Proviamo.
 
-Consider the starting `index.astro` page below:
+Considera la pagina iniziale `index.astro` mostrata di seguito:
 
 ```html
 <!-- 📂src/pages/index.astro -->
@@ -470,15 +470,15 @@ Consider the starting `index.astro` page below:
 </html>
 ```
 
-Conceptually, we could compose the `index.astro` component from two smaller components: `Head` and `Body`.
+Concettualmente, potremmo comporre il componente `index.astro` da due componenti più piccoli: `Head` e `Body`.
 
 <figure>
-    <img src="images/ch2/c-2.png" width="70%" alt="Composing the index page from the Head and Body components." align="center">
-    <figcaption><em>Composing the index page from the Head and Body components.</em></figcaption>
+    <img src="images/ch2/c-2.png" width="70%" alt="Composizione della pagina index dai componenti Head e Body." align="center">
+    <figcaption><em>Composizione della pagina index dai componenti Head e Body.</em></figcaption>
     <br><br><br>
 </figure>
 
-Here’s how:
+Ecco come:
 
 ```js
 <!-- 📂 src/pages/index.astro -->
@@ -495,10 +495,10 @@ import Head from "../components/Head.astro";
 
 ```
 
-- The child components are imported within a code fence `---`
-- The child components are rendered within the component template, i.e., `<Head />` and `<Body />` — similar to self-closing `HTML` tags.
+- I componenti figli sono importati all'interno di una recinzione di codice `---`
+- I componenti figli sono resi all'interno del template del componente, cioè `<Head />` e `<Body />` - simile ai tag `HTML` autochiudenti.
 
-Where `Body` and `Head` are as follows:
+Dove `Body` e `Head` sono i seguenti:
 
 ```js
 // 📂 src/components/Body.astro
@@ -526,15 +526,15 @@ Where `Body` and `Head` are as follows:
 </head>
 ```
 
-Note how `Head` and `Body` represent “partial” `HTML` building blocks.
+Nota come `Head` e `Body` rappresentano blocchi di costruzione `HTML` "parziali".
 
-The level of composition we build our pages from is entirely up to us. For example, we could further break down the `Head` component into smaller bits.
+Il livello di composizione da cui costruiamo le nostre pagine dipende interamente da noi. Ad esempio, potremmo ulteriormente suddividere il componente `Head` in parti più piccole.
 
-Let’s consider introducing isolated components for the `meta`, `title`, `style` and script elements.
+Consideriamo l'introduzione di componenti isolati per gli elementi `meta`, `title`, `style` e script.
 
 <figure>
-    <img src="images/ch2/c-3.png" width="70%" alt="Composing the Head component from other smaller components." align="center">
-    <figcaption><em>Composing the Head component from other smaller components.</em></figcaption>
+    <img src="images/ch2/c-3.png" width="70%" alt="Composizione del componente Head da altri componenti più piccoli." align="center">
+    <figcaption><em>Composizione del componente Head da altri componenti più piccoli.</em></figcaption>
     <br><br><br>
 </figure>
 
@@ -555,47 +555,47 @@ import Script from "./Script.astro";
 </head>
 ```
 
-The `index` page still composes the same top-level components, i.e., `Head` and `Body`. However, `Head` now contains even more components.
+La pagina `index` compone ancora gli stessi componenti di alto livello, cioè `Head` e `Body`. Tuttavia, `Head` ora contiene ancora più componenti.
 
-This is the level of composition available to us with many modern frontend libraries. However, to prevent unwanted bugs, there are some essential behaviours to be aware of when composing components in Astro.
+Questo è il livello di composizione disponibile per noi con molte librerie frontend moderne. Tuttavia, per prevenire bug indesiderati, ci sono alcuni comportamenti essenziali da conoscere quando si compongono componenti in Astro.
 
-#### 1. Styles are local by default
+#### 1. Gli stili sono locali per impostazione predefinita
 
-It is vital to distinguish how Astro behaves when composing components with styles.
+È fondamentale distinguere come si comporta Astro quando si compongono componenti con stili.
 
-For example, we had a red paragraph when we started with all the `HTML` content in `index.astro`.
+Ad esempio, avevamo un paragrafo rosso quando abbiamo iniziato con tutto il contenuto `HTML` in `index.astro`.
 
-Now we’ve lost the paragraph style after our composition.
+Ora abbiamo perso lo stile del paragrafo dopo la nostra composizione.
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-02-04%20at%2013.04.36.png" width="70%" alt="The red paragraph style lost after the composition." align="center">
-    <figcaption><em>The red paragraph style lost after the composition.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-02-04%20at%2013.04.36.png" width="70%" alt="Lo stile del paragrafo rosso perso dopo la composizione." align="center">
+    <figcaption><em>Lo stile del paragrafo rosso perso dopo la composizione.</em></figcaption>
     <br><br><br>
 </figure>
 
-What’s gone wrong?
+Cosa è andato storto?
 
-To understand this, we must determine where the style seats in the component composition.
+Per capire questo, dobbiamo determinare dove si trova lo stile nella composizione del componente.
 
 <figure>
-    <img src="images/ch2/c-4.png" width="70%" alt="Styles in Astro components are local by default and do not leak over." align="center">
-    <figcaption><em>Styles in Astro components are local by default and do not leak over.</em></figcaption>
+    <img src="images/ch2/c-4.png" width="70%" alt="Gli stili nei componenti Astro sono locali per impostazione predefinita e non si propagano." align="center">
+    <figcaption><em>Gli stili nei componenti Astro sono locali per impostazione predefinita e non si propagano.</em></figcaption>
     <br><br><br>
 </figure>
 
-We have the `style` defined in the `Head.astro` component and expect it to affect the `<p>` in the `Body.astro` component.
+Abbiamo lo stile definito nel componente `Head.astro` e ci aspettiamo che influenzi il `<p>` nel componente `Body.astro`.
 
-This does not work.
+Questo non funziona.
 
-This is because, with Astro components, styles are local by default. This means the `<style>` in `Head.astro` only affects elements defined in the `Head.astro` component.
+Questo perché, con i componenti Astro, gli stili sono locali per impostazione predefinita. Ciò significa che lo `<style>` in `Head.astro` influisce solo sugli elementi definiti nel componente `Head.astro`.
 
-Since the `<p>Hello world</p>` lives in a separate component, the styles never leak over.
+Poiché il `<p>Hello world</p>` vive in un componente separato, gli stili non si propagano mai.
 
-#### 2. The HTML element will always be present
+#### 2. L'elemento HTML sarà sempre presente
 
-The `<html>` element represents the top-level element of an HTML document. It is often called the root element; other elements must be descendants.
+L'elemento `<html>` rappresenta l'elemento di livello superiore di un documento HTML. È spesso chiamato l'elemento radice; altri elementi devono essere discendenti.
 
-Our current `index.astro` page composition looks like this:
+La nostra attuale composizione della pagina `index.astro` sembra così:
 
 ```js
 // 📂 src/components/index.astro
@@ -611,9 +611,9 @@ import Head from "../components/Head.astro";
 </html>
 ```
 
-Every child component is housed in `Head` and `Body` and rendered within the root `html` element.
+Ogni componente figlio è ospitato in `Head` e `Body` e reso all'interno dell'elemento radice `html`.
 
-However, what happens if we remove this element (and the associated `DOCTYPE` as seen below:
+Tuttavia, cosa succede se rimuoviamo questo elemento (e il `DOCTYPE` associato come visto di seguito:
 
 ```js
 // src/components/index.astro
@@ -626,37 +626,37 @@ import Head from "../components/Head.astro";
 <Body />
 ```
 
-The `HTML` page will be rendered with a reasonable default:
+La pagina `HTML` verrà resa con un valore predefinito ragionevole:
 
 ```html
-<!-- Default HTML wrapper provided -->
+<!-- Wrapper HTML predefinito fornito -->
 <!DOCTYPE html>
 <html>
-  <!-- Every other component rendered here -->
+  <!-- Ogni altro componente reso qui -->
 </html>
 ```
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-01-17%20at%2006.40.58@2x.png" width="70%" alt="The rendered page with a reasonable default." align="center">
-    <figcaption><em>The rendered page with a reasonable default.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-01-17%20at%2006.40.58@2x.png" width="70%" alt="La pagina resa con un valore predefinito ragionevole." align="center">
+    <figcaption><em>La pagina resa con un valore predefinito ragionevole.</em></figcaption>
     <br><br><br>
 </figure>
 
-Did you know that according to HTML standards, the use of `<html>` is optional? This means that even without it, the browser can still render the page with a suitable default. Browsers can even render invalid HTML pages! That being said, Astro’s default setting allows you to template even invalid HTML. So, be careful.
+Sapevi che secondo gli standard HTML, l'uso di `<html>` è facoltativo? Ciò significa che anche senza di esso, il browser può ancora rendere la pagina con un valore predefinito adatto. I browser possono persino rendere pagine HTML non valide! Detto questo, l'impostazione predefinita di Astro ti consente di creare template anche per HTML non valido. Quindi, fai attenzione.
 
-For accessibility reasons, include a `<html>` element. This is relevant to providing the `lang` attribute for the webpage. Again, this is helpful for screen-reading technologies.
+Per motivi di accessibilità, includi un elemento `<html>`. Questo è rilevante per fornire l'attributo `lang` per la pagina web. Ancora una volta, questo è utile per le tecnologie di lettura dello schermo.
 
-#### 3. Styles and Scripts are Hoisted
+#### 3. Gli stili e gli script vengono sollevati
 
-Our page’s `<script>` and `<style>` elements exist in the associated `Script` and `Style` components.
+Gli elementi `<script>` e `<style>` della nostra pagina esistono nei componenti `Script` e `Style` associati.
 
 <figure>
-    <img src="images/ch2/c-5.png" width="70%" alt="The Style and Script child components." align="center">
-    <figcaption><em>The Style and Script child components.</em></figcaption>
+    <img src="images/ch2/c-5.png" width="70%" alt="I componenti figli Style e Script." align="center">
+    <figcaption><em>I componenti figli Style e Script.</em></figcaption>
     <br><br><br>
 </figure>
 
-These child components are also precisely rendered within the `Head` component, and ultimately, we have a markup with `<style>` and `<script>` in `<head>`.
+Questi componenti figli sono anche resi esattamente all'interno del componente `Head`, e alla fine, abbiamo un markup con `<style>` e `<script>` in `<head>`.
 
 ```html
 <head>
@@ -665,11 +665,11 @@ These child components are also precisely rendered within the `Head` component, 
 </head/>
 ```
 
-As previously mentioned, `HTML` is quite lenient and will even attempt to render invalid HTML markup. However, the `<style>` element must be included in the `<head>` of an `HTML` document.
+Come accennato in precedenza, l'`HTML` è piuttosto indulgente e tenterà persino di rendere il markup HTML non valido. Tuttavia, l'elemento `<style>` deve essere incluso nell'`<head>` di un documento `HTML`.
 
-Let’s attempt to break this rule.
+Proviamo a infrangere questa regola.
 
-Change `index.astro` to have `Style` and `Script` as adjacent sibling components to `Head`:
+Cambia `index.astro` per avere `Style` e `Script` come componenti fratelli adiacenti a `Head`:
 
 ```js
 ---
@@ -685,9 +685,9 @@ import Script from "../components/Script.astro";
 <Script />
 ```
 
-Instead of rendering `Style` and `Script` within the `<head>` of the document, we’ve placed them adjacent to the `<head>` and `<body>` elements.
+Invece di rendere `Style` e `Script` all'interno dell'`<head>` del documento, li abbiamo posizionati adiacenti agli elementi `<head>` e `<body>`.
 
-From the composition above, you may expect a render markup similar to the following:
+Dalla composizione sopra, potresti aspettarti un markup di rendering simile al seguente:
 
 ```js
 <head> ... <head>
@@ -696,31 +696,31 @@ From the composition above, you may expect a render markup similar to the follow
 <script> ... </script>
 ```
 
-However, inspect the rendered Astro page, and you’ll find the `style` and `script` elements still placed within the `<head>` of the document.
+Tuttavia, ispeziona la pagina Astro resa e troverai gli elementi `style` e `script` ancora posizionati all'interno dell'`<head>` del documento.
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-02-04%20at%2013.50.39.png" width="70%" alt="The hoisted script and style elements." align="center">
-    <figcaption><em>The hoisted script and style elements.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-02-04%20at%2013.50.39.png" width="70%" alt="Gli elementi script e style sollevati." align="center">
+    <figcaption><em>Gli elementi script e style sollevati.</em></figcaption>
     <br><br><br>
 </figure>
 
-This is because in Astro, we can freely use the `<style>` and `<script>` elements within our components, and they’ll be hoisted to the `<head>` of the rendered document. This is regardless of the component composition.
+Questo perché in Astro, possiamo liberamente utilizzare gli elementi `<style>` e `<script>` all'interno dei nostri componenti, e verranno sollevati all'`<head>` del documento reso. Questo indipendentemente dalla composizione del componente.
 
 <figure>
-    <img src="images/ch2/c-6.png" width="70%" alt="<style> and <script> are hoisted to the <head> of our page." align="center">
-    <figcaption><em>style and script are hoisted to the head of our page.</em></figcaption>
+    <img src="images/ch2/c-6.png" width="70%" alt="<style> e <script> vengono sollevati all'head della nostra pagina." align="center">
+    <figcaption><em>style e script vengono sollevati all'head della nostra pagina.</em></figcaption>
     <br><br><br>
 </figure>
 
-As we’ll learn later, there’s an exception to this behaviour with inline scripts.
+Come impareremo più avanti, c'è un'eccezione a questo comportamento con gli script inline.
 
-#### 4. The \<head\> element and its children will not be hoisted
+#### 4. L'elemento \<head\> e i suoi figli non verranno sollevati
 
-Seeing how `<style>` and `<script>` elements are hoisted may tempt you to use a `<head>` element wrongly in your component composition.
+Vedendo come gli elementi `<style>` e `<script>` vengono sollevati, potresti essere tentato di utilizzare un elemento `<head>` in modo errato nella composizione del tuo componente.
 
-However, note that the `<head>` element and its children will not be hoisted, i.e., it does not get moved to the top of the page or merged with an existing `<head>`.
+Tuttavia, nota che l'elemento `<head>` e i suoi figli non verranno sollevati, cioè non verrà spostato in cima alla pagina o unito a un `<head>` esistente.
 
-Let’s add a new adjacent `<head>` element:
+Aggiungiamo un nuovo elemento `<head>` adiacente:
 
 ```js
 // 📂 src/components/index.astro
@@ -740,83 +740,83 @@ import Script from "../components/Script.astro";
 </head>
 ```
 
-Adding a new `<head>` element to the bottom of the page is a silly composition. However, browsers are forgiving of bad `HTML` markup, so in this case, the extra `<head>` element is ignored, and its content is rendered within the `<body>` element of the page.
+Aggiungere un nuovo elemento `<head>` in fondo alla pagina è una composizione sciocca. Tuttavia, i browser sono indulgenti con il markup `HTML` errato, quindi in questo caso, l'elemento `<head>` extra viene ignorato e il suo contenuto viene reso all'interno dell'elemento `<body>` della pagina.
 
 <figure>
-    <img src="images/ch2/CleanShot%202023-01-17%20at%2007.50.01@2x.png" width="70%" alt="The browser trying to make sense of the wrong composition." align="center">
-    <figcaption><em>The browser trying to make sense of the wrong composition.</em></figcaption>
+    <img src="images/ch2/CleanShot%202023-01-17%20at%2007.50.01@2x.png" width="70%" alt="Il browser cerca di dare un senso alla composizione errata." align="center">
+    <figcaption><em>Il browser cerca di dare un senso alla composizione errata.</em></figcaption>
     <br><br><br>
 </figure>
 
-Always have the `<head>` page elements in a layout component to prevent unwanted behaviours. This is a recommended best practice.
+Tieni sempre gli elementi della pagina `<head>` in un componente layout per prevenire comportamenti indesiderati. Questo è una pratica consigliata.
 
-### Astro components can leverage a powerful templating syntax
+### I componenti Astro possono sfruttare una potente sintassi di templating
 
-Templating[^2] is at the heart of most beloved frontend libraries. Think React and JSX or Vue and Vue templates.
+Il templating[^2] è al cuore della maggior parte delle librerie frontend amate. Pensa a React e JSX o Vue e i template di Vue.
 
-Astro isn’t different.
+Astro non è diverso.
 
-Astro provides powerful templating by splitting a component into two main parts: the component script and the component template sections.
+Astro fornisce un potente templating dividendo un componente in due parti principali: lo script del componente e le sezioni del template del componente.
 
-![The make-up of an Astro component](images/ch2/c-7.png width=230)
+![La composizione di un componente Astro](images/ch2/c-7.png width=230)
 
-It is important to note that technically, an Astro component is still valid with one or none of the sections present, i.e., an empty (yet valid) Astro component will have none of these sections.
+È importante notare che tecnicamente, un componente Astro è ancora valido con una o nessuna delle sezioni presenti, cioè un componente Astro vuoto (ma valido) non avrà nessuna di queste sezioni.
 
-#### Component script
+#### Script del componente
 
-The component script section is identified with a code fence `(---)`.
+La sezione dello script del componente è identificata con una recinzione di codice `(---)`.
 
 ```js
 ---
-  // This is the component script section
+  // Questa è la sezione dello script del componente
 ---
 ```
 
-Typically, the component script section is where we write the Javascript code we need to reference within our template.
+Tipicamente, la sezione dello script del componente è dove scriviamo il codice Javascript che dobbiamo fare riferimento all'interno del nostro template.
 
 <figure>
-    <img src="images/ch2/c-8.png" width="70%" alt="Leverage values from the component script section in the component template." align="center">
-    <figcaption><em>Leverage values from the component script section in the component template.</em></figcaption>
+    <img src="images/ch2/c-8.png" width="70%" alt="Sfruttare i valori dalla sezione dello script del componente nel template del componente." align="center">
+    <figcaption><em>Sfruttare i valori dalla sezione dello script del componente nel template del componente.</em></figcaption>
     <br><br><br>
 </figure>
 
-Remember that when our Astro component is eventually compiled, the Javascript expressions in the script section are evaluated at build time. Therefore, the Javascript values are used to generate the eventual `HTML` pages once.
+Ricorda che quando il nostro componente Astro viene eventualmente compilato, le espressioni Javascript nella sezione dello script vengono valutate al momento della build. Pertanto, i valori Javascript vengono utilizzati per generare le pagine `HTML` finali una volta.
 
-The component script section is not the place for dynamic interactive Javascript code.
+La sezione dello script del componente non è il posto per il codice Javascript dinamico e interattivo.
 
-That being said, there are three main actions we’ll be performing in the component script section.
+Detto questo, ci sono tre azioni principali che eseguiremo nella sezione dello script del componente.
 
-Let’s take a look at these.
+Diamo un'occhiata a queste.
 
-##### 1. Creating or referencing variables
+##### 1. Creare o fare riferimento a variabili
 
-We may need to create variables for various reasons, e.g., to keep our markup DRY (don’t repeat yourself). In addition, the component script section supports standard Javascript and Typescript code. Hence, creating or referencing variables works as we would expect.
+Potremmo dover creare variabili per vari motivi, ad esempio, per mantenere il nostro markup DRY (don't repeat yourself). Inoltre, la sezione dello script del componente supporta il codice Javascript e Typescript standard. Pertanto, creare o fare riferimento a variabili funziona come ci aspetteremmo.
 
 ```js
 ---
 // Javascript
-const newVariable = "This is a new variable"
+const newVariable = "Questa è una nuova variabile"
 // Typescript
-let newVar: string = "This is a new var";
+let newVar: string = "Questa è una nuova var";
 newVar = 9;
 ---
 ```
 
-If the IDE is setup for Typescript, we’ll get a warning within the editor when we try the reassign the `newVar` variable to a number:
+Se l'IDE è configurato per Typescript, otterremo un avviso all'interno dell'editor quando proviamo a riassegnare la variabile `newVar` a un numero:
 
 ```js
 Type 'number' is not assignable to type 'string'.
 ```
 
-Typescript is supported in the component script section by default.
+Typescript è supportato nella sezione dello script del componente per impostazione predefinita.
 
-Components are also capable of receiving props. Props are HTML-like attributes passed when we render a component; for example, here is a name prop passed to a `MyAstroComponent` component:
+I componenti sono anche in grado di ricevere props. I props sono attributi simili a HTML passati quando rendiamo un componente; ad esempio, ecco un prop name passato a un componente `MyAstroComponent`:
 
 ```js
 <MyAstroComponent name="Emmanuel" />
 ```
 
-Within the component script section, props passed to a component may be referenced on the `Astro.props` global as shown below:
+All'interno della sezione dello script del componente, i props passati a un componente possono essere referenziati sul globale `Astro.props` come mostrato di seguito:
 
 ```js
 <!-- 📂 MyAstroComponent.astro -->
@@ -825,13 +825,13 @@ const { name } = Astro.props
 ---
 ```
 
-Since Typescript is valid within the component script section, we can also type a component’s prop.
+Poiché Typescript è valido all'interno della sezione dello script del componente, possiamo anche digitare un prop del componente.
 
-To provide prop types, go ahead and define a `Props` interface or type alias in the component script section:
+Per fornire i tipi di prop, vai avanti e definisci un'interfaccia `Props` o un alias di tipo nella sezione dello script del componente:
 
 ```js
 ---
-// ✅ This is valid
+// ✅ Questo è valido
 type Props = {
   name: string
 }
@@ -840,35 +840,35 @@ type Props = {
 
 ```js
 ---
-// ✅ This is equally valid
+// ✅ Questo è altrettanto valido
 interface Props {
   name: string
 }
 ---
 ```
 
-Astro will automatically pick up the defined `Props` type and give relevant type warnings/errors related to wrong component props usage.
+Astro rileverà automaticamente il tipo `Props` definito e fornirà avvisi/errori di tipo relativi all'uso errato dei props del componente.
 
-##### 2. Handling imports
+##### 2. Gestire le importazioni
 
-At the start of most Javascript modules lie imports. Astro components are not any different.
+All'inizio della maggior parte dei moduli Javascript ci sono le importazioni. I componenti Astro non sono diversi.
 
-Composing multiple Astro components to build complex pages typically means importing other components or leveraging modules required to get our page working as expected.
+Comporre più componenti Astro per costruire pagine complesse significa tipicamente importare altri componenti o sfruttare i moduli necessari per far funzionare la nostra pagina come previsto.
 
-Out of the box, Astro supports a wide range of file types, namely:
+Out of the box, Astro supporta una vasta gamma di tipi di file, ovvero:
 
-- Astro Components (`.astro`)
-- Markdown (`.md`, `.markdown`, etc.)
+- Componenti Astro (`.astro`)
+- Markdown (`.md`, `.markdown`, ecc.)
 - JavaScript (`.js`, `.mjs`)
 - TypeScript (`.ts`, `.tsx`)
-- NPM Packages
+- Pacchetti NPM
 - JSON (`.json`)
 - JSX (`.jsx`, `.tsx`)
 - CSS (`.css`)
-- CSS Modules (`.module.css`)
-- Images & Assets (`.svg`, `.jpg`, `.png`, etc.)
+- Moduli CSS (`.module.css`)
+- Immagini e asset (`.svg`, `.jpg`, `.png`, ecc.)
 
-That’s a lot of file types supported natively! Here are some examples of import statements:
+Sono molti i tipi di file supportati nativamente! Ecco alcuni esempi di dichiarazioni di importazione:
 
 ```js
 // Astro
@@ -881,110 +881,110 @@ import { getUnderstandingAstro } from "./book.js";
 import { getUser } from "./book";
 import type { UserType } from "./book";
 
-// NPM package
+// Pacchetto NPM
 import { v4 as uuidv4 } from "uuid";
 
-// load JSON via default export
+// carica JSON tramite esportazione predefinita
 import json from "./data.json";
 
-// load and inject style onto the page
+// carica e inietta lo stile nella pagina
 import "./style.css";
 
-// css modules
+// moduli css
 import styles from "./style.module.css";
 
-// other assets
+// altri asset
 import imgReference from "./image.png";
 import svgReference from "./image.svg";
 import txtReference from "./words.txt";
 ```
 
-The important point to note here is apart from Typescript files and NPM packages; we typically need to add the file ending to the Astro import statement, e.g.:
+Il punto importante da notare qui è che, a parte i file Typescript e i pacchetti NPM, dobbiamo tipicamente aggiungere l'estensione del file alla dichiarazione di importazione Astro, ad esempio:
 
 ```js
-// ✅ do this
+// ✅ fai così
 import Book from "./book.astro";
 
-// ❌ not this
+// ❌ non così
 import Book from "./book";
 ```
 
-Astro also supports importing components from other UI frameworks such as React, Vue, Svelte etc. An example import for a React component would look like this:
+Astro supporta anche l'importazione di componenti da altri framework UI come React, Vue, Svelte, ecc. Un esempio di importazione per un componente React sarebbe simile a questo:
 
 ```js
 import { Header } from "./Header.jsx";
-// if file ending is .tsx
+// se l'estensione del file è .tsx
 import { Header } from "./Header";
 ```
 
-We will explore these in a later chapter.
+Esploreremo questi in un capitolo successivo.
 
-It’s equally important to note that we can import any asset from the `public` directory. However, note that assets in the `public` directory will remain untouched by Astro, i.e., they will be copied as is into the final build without processing, e.g., minification.
+È altrettanto importante notare che possiamo importare qualsiasi asset dalla directory `public`. Tuttavia, nota che gli asset nella directory `public` rimarranno intatti da Astro, cioè verranno copiati così come sono nella build finale senza elaborazione, ad esempio, minificazione.
 
 ```js
-// image in public/img-public.png
+// immagine in public/img-public.png
 import imageRef from "/img-public.png";
 ```
 
-As a matter of best practices, favour placing images within the `src` directory so Astro can transform, optimise and bundle them where possible. The exception is images in markdown (`.md`) files.
+Come pratica migliore, preferisci posizionare le immagini all'interno della directory `src` in modo che Astro possa trasformarle, ottimizzarle e impacchettarle dove possibile. L'eccezione sono le immagini nei file markdown (`.md`).
 
-Images within `src` won’t work in markdown files, so use the `public` directory or a remote `src` URL as shown below:
+Le immagini all'interno di `src` non funzioneranno nei file markdown, quindi usa la directory `public` o un URL `src` remoto come mostrato di seguito:
 
 ```md
 // my-nice-blog.md
 
-![A wonderful photo of a cat](/photo-in-public-dir.png)
-![Another cat photo](https://www.photos.com/this-is-a-cat.png)
+![Una meravigliosa foto di un gatto](/photo-in-public-dir.png)
+![Un'altra foto di un gatto](https://www.photos.com/this-is-a-cat.png)
 ```
 
-##### 3. Fetching data
+##### 3. Recuperare dati
 
-Astro components can utilise the global `fetch` function to establish HTTP requests to remote APIs from the component script section. The fetched data can subsequently be accessed within the component template.
+I componenti Astro possono utilizzare la funzione globale `fetch` per stabilire richieste HTTP a API remote dalla sezione dello script del componente. I dati recuperati possono successivamente essere accessibili all'interno del template del componente.
 
 ```js
 ---
-{/** Random user generator **/}
+{/** Generatore di utenti casuali **/}
 const URL = "https://random-data-api.com/api/users/random_user?size=1"
 const response = await fetch(URL)
 const data = await response.json()
 ---
 
-// Use data in the template
+// Usa i dati nel template
 <pre>{JSON.stringify(data, null, 2)}</pre>
 
 ```
 
-The API call will only be made once for statically generated Astro sites to build the `HTML` page.
+La chiamata API verrà effettuata solo una volta per i siti Astro generati staticamente per costruire la pagina `HTML`.
 
-However, while developing locally, the API requests in the component script section are fetched every time on page refresh. This is only a development behaviour. In our example, we will get a new random user on every page refresh.
+Tuttavia, durante lo sviluppo locale, le richieste API nella sezione dello script del componente vengono recuperate ogni volta che si aggiorna la pagina. Questo è solo un comportamento di sviluppo. Nel nostro esempio, otterremo un nuovo utente casuale a ogni aggiornamento della pagina.
 
-Run the production build with `npm run build` and preview the production application with `npm run preview` to see the standard behaviour in action. We will have a single user on every page refresh, i.e., the user fetched at build time.
+Esegui la build di produzione con `npm run build` e visualizza in anteprima l'applicazione di produzione con `npm run preview` per vedere il comportamento standard in azione. Avremo un singolo utente a ogni aggiornamento della pagina, cioè l'utente recuperato al momento della build.
 
-#### Component template
+#### Template del componente
 
-The variables created, imports made, and data fetched in the component script section exist primarily for one reason: to be consumed in the component template section the component[^3].
+Le variabili create, le importazioni effettuate e i dati recuperati nella sezione dello script del componente esistono principalmente per un motivo: essere consumati nel template del componente[^3].
 
-![Consuming variables in the component template section](images/ch2/d.png width=300)
+![Consumare variabili nella sezione del template del componente](images/ch2/d.png width=300)
 
-If Astro components are eventually built to `HTML`, the template section defines the markup of the said `HTML` page. However, the component template section lets us do this dynamically, i.e., leveraging the power of Javascript expressions.
+Se i componenti Astro vengono eventualmente costruiti in `HTML`, la sezione del template definisce il markup della pagina `HTML` detta. Tuttavia, la sezione del template del componente ci consente di farlo in modo dinamico, cioè sfruttando la potenza delle espressioni Javascript.
 
-Let’s explore some of the actions we’re likely to perform within the component template of an Astro component.
+Esploriamo alcune delle azioni che probabilmente eseguiremo all'interno del template del componente di un componente Astro.
 
-##### Consuming variables
+##### Consumare variabili
 
-To consume a variable, wrap the name of the variable in curly braces as shown below:
+Per consumare una variabile, avvolgi il nome della variabile tra parentesi graffe come mostrato di seguito:
 
 ```js
 ---
 const book = "Understanding AstroJS";
 ---
 
-<h1>{book}</h1> // Outputs <h1>Understanding AstroJS</h1>
+<h1>{book}</h1> // Rende <h1>Understanding AstroJS</h1>
 ```
 
-##### Create dynamic attributes
+##### Creare attributi dinamici
 
-Creating a dynamic attribute is similar to consuming a variable. Use the variable in curly braces to pass attributes to both HTML elements and components:
+Creare un attributo dinamico è simile a consumare una variabile. Usa la variabile tra parentesi graffe per passare attributi sia agli elementi HTML che ai componenti:
 
 ```js
 ---
@@ -992,54 +992,54 @@ const { author } = Astro.props;
 const book = "Understanding AstroJS";
 ---
 
-<h1 data-name={book}>A new book</h1>
-// Outputs <h1 data-name="Understanding AstroJS">A new book</h1>
+<h1 data-name={book}>Un nuovo libro</h1>
+// Rende <h1 data-name="Understanding AstroJS">Un nuovo libro</h1>
 ```
 
-##### Dynamic HTML
+##### HTML dinamico
 
-Dynamic HTML is quite the lifesaver as we’ll occasionally not want to repeat ourselves. For example, consider how we may create dynamic lists as shown below:
+L'HTML dinamico è piuttosto utile poiché occasionalmente non vorremo ripeterci. Ad esempio, considera come potremmo creare elenchi dinamici come mostrato di seguito:
 
 ```js
 ---
 const technologies = ['Javascript', 'Typescript', 'NodeJS']
 ---
-// Dynamically create a list of elements from technologies
+// Crea dinamicamente un elenco di elementi da technologies
 <ul>
   {items.map((item) => <li>{item}</li>)}
 </ul>
 ```
 
-Or we may find ourselves in need of conditional rendering. To do this, leverage logical operators and ternary expressions as shown below:
+Oppure potremmo trovarci nella necessità di rendering condizionale. Per farlo, sfrutta gli operatori logici e le espressioni ternarie come mostrato di seguito:
 
 ```js
 ---
 const showCallToAction = true;
 ---
 
-// This will render <button>Buy now</button>
+// Questo renderà <button>Buy now</button>
 {showCallToAction && <button>Buy now</button>}
 
-// Alternatively, represent this with a ternary to provide a fallback
+// In alternativa, rappresenta questo con un ternario per fornire un fallback
 {showCallToAction ?  <button>Buy now</button> : <p>Continue
  shopping</p>}
 ```
 
-This will render `<button>Buy now</button>` when `showCallToAction` is truthy and `<p>Continue shopping</p>` otherwise.
+Questo renderà `<button>Buy now</button>` quando `showCallToAction` è vero e `<p>Continue shopping</p>` altrimenti.
 
-##### Dynamic Tags
+##### Tag dinamici
 
-Less commonly used, dynamic tags can still be useful in certain situations, such as building polymorphic components. Depending on the consumer’s prop input, these components can render to various element nodes. An example is the `Text.astro` component that can render any element passed to it:
+Meno comunemente usati, i tag dinamici possono comunque essere utili in determinate situazioni, come la costruzione di componenti polimorfici. A seconda dell'input del prop del consumatore, questi componenti possono rendere vari nodi di elementi. Un esempio è il componente `Text.astro` che può rendere qualsiasi elemento passato ad esso:
 
 ```js
-// usage
+// utilizzo
 <Text as="h1" />
 <Text as="div" />
 ```
 
-In both cases, we want to render the same component with different underlying HTML element nodes, i.e., `h1` and `div` text nodes.
+In entrambi i casi, vogliamo rendere lo stesso componente con diversi nodi di elementi HTML sottostanti, cioè `h1` e `div`.
 
-We can handle this dynamically, as shown below:
+Possiamo gestirlo in modo dinamico, come mostrato di seguito:
 
 ```js
 <!-- 📂 Text.astro -->
@@ -1047,32 +1047,32 @@ We can handle this dynamically, as shown below:
 const { as: As = "h1" } = Astro.props;
 ---
 
-<As>Text content</As>
+<As>Contenuto del testo</As>
 ```
 
-Within the component script section, we deconstruct the `as` prop and rename it to a capitalised variable `As`. This is important as the variable names for a dynamically rendered component must be capitalised, i.e.:
+All'interno della sezione dello script del componente, deconstruiamo il prop `as` e lo rinominiamo in una variabile con la prima lettera maiuscola `As`. Questo è importante poiché i nomi delle variabili per un componente reso dinamicamente devono essere con la prima lettera maiuscola, cioè:
 
 ```js
-// ✅ Do this
-<As>Text content</As>
+// ✅ Fai così
+<As>Contenuto del testo</As>
 
-// ❌ not this
-<as>Text content</as>
+// ❌ non così
+<as>Contenuto del testo</as>
 ```
 
-If we pass a lower cased variable, Astro will try to render the variable name as a literal `HTML` tag. In our example, `<as>Text content</as>` and not the dynamic `<h1>Text content</h1>` or `<div>Text content</div>` element.
+Se passiamo una variabile con la prima lettera minuscola, Astro tenterà di rendere il nome della variabile come un tag `HTML` letterale. Nel nostro esempio, `<as>Contenuto del testo</as>` e non l'elemento dinamico `<h1>Contenuto del testo</h1>` o `<div>Contenuto del testo</div>`.
 
-##### Revisiting Slots
+##### Rivisitare gli Slot
 
-If you want to easily add external HTML content to your component template, the `<slot />` element is your friend! Any child elements you include will be automatically rendered in a component’s `<slot />`.
+Se vuoi aggiungere facilmente contenuti HTML esterni al tuo template del componente, l'elemento `<slot />` è il tuo amico! Qualsiasi elemento figlio che includi verrà automaticamente reso in uno `<slot />` del componente.
 
 <figure>
-    <img src="images/ch2/slot.png" width="70%" alt="Extra white spaces in coloured text backgrounds." align="center">
-    <figcaption><em>Using the <slot/> element.</em></figcaption>
+    <img src="images/ch2/slot.png" width="70%" alt="Spazi bianchi extra negli sfondi di testo colorati." align="center">
+    <figcaption><em>Utilizzo dell'elemento <slot/>.</em></figcaption>
     <br><br><br>
 </figure>
 
-If we had a basic `Main` component with a slot as shown below:
+Se avessimo un componente `Main` di base con uno slot come mostrato di seguito:
 
 ```js
 // 📂 src/components/main.astro
@@ -1084,18 +1084,18 @@ If we had a basic `Main` component with a slot as shown below:
 </main>
 ```
 
-The child elements of `Main` will be rendered in the `<slot />` as shown below:
+Gli elementi figli di `Main` verranno resi nello `<slot />` come mostrato di seguito:
 
 ```js
 // 📂 src/pages/index.astro
 ---
 ---
 <Main>
-  <p>This will be rendered in the slot </p>
+  <p>Questo verrà reso nello slot </p>
 </Main>
 ```
 
-We can also provide fallback `<slot>` content when no child elements are passed to the component. To do this, provide the `<slot />` its own children as shown below:
+Possiamo anche fornire contenuti di fallback per lo `<slot>` quando non vengono passati elementi figli al componente. Per farlo, fornisci allo `<slot />` i suoi figli come mostrato di seguito:
 
 ```js
 // 📂 src/components/main.astro
@@ -1104,12 +1104,12 @@ We can also provide fallback `<slot>` content when no child elements are passed 
 
 <main>
   <slot>
-    <p>This paragraph will be rendered if no child elements are passed to Main</p>
+    <p>Questo paragrafo verrà reso se non vengono passati elementi figli a Main</p>
   </slot>
 </main>
 ```
 
-It is possible to provide more than one slot via named slots! Consider the following example:
+È possibile fornire più di uno slot tramite slot nominati! Considera il seguente esempio:
 
 ```js
 // 📂 src/components/main.astro
@@ -1117,34 +1117,34 @@ It is possible to provide more than one slot via named slots! Consider the follo
 ---
 
 <main>
-  <h1> This is header </h1>
+  <h1> Questo è l'intestazione </h1>
   <slot />
-  <p>This is an INTRO paragraph </p>
+  <p>Questo è un paragrafo INTRO </p>
   <slot name="after-intro" />
   <footer> &copy; 2023 </footer>
   <slot name="after-footer" />
 </main>
 ```
 
-In this case, we can render specific child elements to the specific slots `after-intro` and `after-footer` as shown below:
+In questo caso, possiamo rendere specifici elementi figli agli slot specifici `after-intro` e `after-footer` come mostrato di seguito:
 
 ```js
 // 📂 src/pages/index.astro
 ---
 ---
 <Main>
-  <p slot="after-intro">Hello after Intro</p>
-  <p>This will be rendered in the default (nameless) slot </p>
-  {/** This will be rendered in the after-footer slot **/}
-  <p slot="after-footer">Download my new book </>
+  <p slot="after-intro">Ciao dopo l'introduzione</p>
+  <p>Questo verrà reso nello slot predefinito (senza nome) </p>
+  {/** Questo verrà reso nello slot after-footer **/}
+  <p slot="after-footer">Scarica il mio nuovo libro </>
 </Main>
 ```
 
-##### Not quite JSX
+##### Non proprio JSX
 
-Astro’s syntax will feel very familiar to React developers because it is designed to feel similar to HTML and JSX. However, there are significant differences to be aware of so we don’t shoot ourselves in the foot.
+La sintassi di Astro sarà molto familiare agli sviluppatori React perché è progettata per sembrare simile a HTML e JSX. Tuttavia, ci sono differenze significative da conoscere per non spararci sui piedi.
 
-All `HTML` attributes in `JSX` use `camelCase` formats. In Astro, stick to the standard `kebab-case` format:
+Tutti gli attributi `HTML` in `JSX` utilizzano formati `camelCase`. In Astro, attenersi al formato standard `kebab-case`:
 
 ```js
 
@@ -1155,23 +1155,23 @@ All `HTML` attributes in `JSX` use `camelCase` formats. In Astro, stick to the s
 <div class="foo" data-value="bar" />
 ```
 
-Unlike `JSX`, use `class`, not `className`.
+A differenza di `JSX`, usa `class`, non `className`.
 
-In Astro, we can also use standard Javascript or HTML comments:
+In Astro, possiamo anche utilizzare commenti standard Javascript o HTML:
 
 ```js
 ---
-//This is a comment
+//Questo è un commento
 ---
-<!-- HTML-style comment -->
-{/* JS style comment also valid */}
+<!-- Commento in stile HTML -->
+{/* Commento in stile JS anche valido */}
 ```
 
-Both are valid in Astro components. However, in JSX, only Javascript-style comments are supported.
+Entrambi sono validi nei componenti Astro. Tuttavia, in JSX, sono supportati solo i commenti in stile Javascript.
 
-With Astro, it is essential to note that HTML-style comments will be included in the browser DOM upon building the page. However, Javascript-style comments will be skipped. As such, for development-only comments, prefer the use of Javascript-style comments.
+Con Astro, è importante notare che i commenti in stile HTML verranno inclusi nel DOM del browser al momento della build della pagina. Tuttavia, i commenti in stile Javascript verranno saltati. Pertanto, per i commenti solo per lo sviluppo, preferisci l'uso dei commenti in stile Javascript.
 
-My favourite difference is we can use the attribute shorthand for identically named variables in Astro, for example:
+La mia differenza preferita è che possiamo utilizzare la scorciatoia degli attributi per variabili con lo stesso nome in Astro, ad esempio:
 
 ```js
 ---
@@ -1180,26 +1180,26 @@ const name = "Understanding astro"
 
 <MyComponent {name} />
 
-// This is identical to writing <MyComponent name={name}>
+// Questo è identico a scrivere <MyComponent name={name}>
 ```
 
-This shorthand is not supported in JSX.
+Questa scorciatoia non è supportata in JSX.
 
-Astro and JSX also differ in how whitespaces are treated. Astro follows the HTML rules as closely as possible. However, unlike JSX, whitespaces are not escaped.
+Astro e JSX differiscono anche nel modo in cui vengono trattati gli spazi bianchi. Astro segue le regole HTML il più fedelmente possibile. Tuttavia, a differenza di JSX, gli spazi bianchi non vengono sfuggiti.
 
 ```js
-// ❌ will render span (string) with extra whitespace(s)
+// ❌ renderà span (stringa) con spazi bianchi extra
 <span>
   <slot />
 </span>
 
-// ✅ will add no extra character spaces
+// ✅ non aggiungerà caratteri di spazio extra
 <span><slot /></span>
 ```
 
-In most cases, this isn’t very important except when you don’t want that space there! e.g., with coloured text backgrounds.
+Nella maggior parte dei casi, questo non è molto importante tranne quando non vuoi che quello spazio sia lì! ad esempio, con sfondi di testo colorati.
 
-Consider the `Code.astro` component shown below:
+Considera il componente `Code.astro` mostrato di seguito:
 
 ```js
 // 📂 src/components/Code.astro
@@ -1218,11 +1218,11 @@ Consider the `Code.astro` component shown below:
 </style>
 ```
 
-Including the `Code` component within a paragraph will result in highlighted white spaces.
+Includere il componente `Code` all'interno di un paragrafo risulterà in spazi bianchi evidenziati.
 
 <figure>
-    <img src="images/ch2/white-space.png" width="70%" alt="Extra white spaces in coloured text backgrounds." align="center">
-    <figcaption><em>Extra white spaces in coloured text backgrounds.</em></figcaption>
+    <img src="images/ch2/white-space.png" width="70%" alt="Spazi bianchi extra negli sfondi di testo colorati." align="center">
+    <figcaption><em>Spazi bianchi extra negli sfondi di testo colorati.</em></figcaption>
     <br><br><br>
 </figure>
 
@@ -1232,26 +1232,26 @@ Including the `Code` component within a paragraph will result in highlighted whi
 import Code from "../components/Code.astro";
 ---
 
-<p>Use an <Code>if</Code> statement. Displaying a list? Try array <Code>map()</Code>.</p>
+<p>Usa un <Code>if</Code> statement. Visualizzare un elenco? Prova array <Code>map()</Code>.</p>
 ```
 
-To prevent this, change the `Code` component render to ignore white spaces:
+Per prevenire questo, cambia il render del componente `Code` per ignorare gli spazi bianchi:
 
 ```js
-// ✅ will add no extra character spaces
+// ✅ non aggiungerà caratteri di spazio extra
 <span>
   <slot />
 </span>
 ```
 
-And that’s it!
+E questo è tutto!
 
-## Conclusion
+## Conclusione
 
-Put these together, and we now have a solid definition for an Astro component: a document with a .`astro` file ending representing a composable superset of HTML. It also provides a powerful templating syntax and renders to HTML with no Javascript runtime overhead.
+Metti insieme tutto questo e ora abbiamo una solida definizione per un componente Astro: un documento con un'estensione di file .`astro` che rappresenta un superset di HTML componibile. Fornisce anche una potente sintassi di templating e rende in HTML senza sovraccarico del runtime Javascript.
 
-Wow, if I were to ask a candidate about an Astro component definition in an interview and they gave me this answer, I would knight them on the spot! The job is theirs.
+Wow, se dovessi chiedere a un candidato una definizione di componente Astro in un'intervista e mi dessero questa risposta, li nominerei cavaliere sul posto! Il lavoro è loro.
 
-[^1]: HTML imports are deprecated. See [https://web.dev/imports/](https://web.dev/imports/)
-[^2]: Javascript templating: [https://en.wikipedia.org/wiki/JavaScript_templating](https://en.wikipedia.org/wiki/JavaScript_templating "Javascript templating")
-[^3]: As we’ll see In server-side rendered applications, it’s also possible to talk to a backend service here.
+[^1]: Gli import HTML sono deprecati. Vedi [https://web.dev/imports/](https://web.dev/imports/)
+[^2]: Templating Javascript: [https://en.wikipedia.org/wiki/JavaScript_templating](https://en.wikipedia.org/wiki/JavaScript_templating "Templating Javascript")
+[^3]: Come vedremo nelle applicazioni renderizzate lato server, è anche possibile parlare con un servizio backend qui.
