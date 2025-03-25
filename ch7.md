@@ -1,15 +1,15 @@
-# 🚀 Understanding Astro
+# 🚀 Capire Astro
 
-By [Ohans Emmanuel](https://www.ohansemmanuel.com/)
+Di [Ohans Emmanuel](https://www.ohansemmanuel.com/)
 
 <br />
 
-## Chapter 7: Be Audible! (Fullstack Astro Project)
+## Capitolo 7: Sii udibile! (Progetto Fullstack Astro)
 
-> … People will believe what they see. Let them see.  
+> … Le persone crederanno a ciò che vedono. Lascia che vedano.  
 >  ― Henry David Thoreau
 
-In this chapter, I’ll employ you to see beyond static apps and build fullstack applications with Astro.
+In questo capitolo, ti invito a guardare oltre le app statiche e a costruire applicazioni fullstack con Astro.
 
 <br /> 
 <br /> 
@@ -23,257 +23,257 @@ In this chapter, I’ll employ you to see beyond static apps and build fullstack
 
 [![](/images/ch7/view-project.png)]([https://github.com/understanding-astro/fullstack-astro])
 
-## What you’ll learn
+## Cosa imparerai
 
-- The ability to add authentication to an Astro application.
-- An understanding of setting up a backend for an Astro application.
-- A working knowledge of handling form submissions without dedicated API routes.
-- Hands-on experience uploading and retrieving data in an Astro application.
-- An understanding of the kind of apps you can build with Astro.
+- La capacità di aggiungere l'autenticazione a un'applicazione Astro.
+- Una comprensione di come configurare un backend per un'applicazione Astro.
+- Una conoscenza pratica della gestione delle sottomissioni di moduli senza percorsi API dedicati.
+- Esperienza pratica nel caricare e recuperare dati in un'applicazione Astro.
+- Una comprensione del tipo di app che puoi costruire con Astro.
 
-## Project setup
+## Configurazione del progetto
 
-We’ve seen how to build static sites with Astro. So, to make this section laser-focused on scripting and Astro features, I’ve set up a static site for us to work on in this chapter.
+Abbiamo visto come costruire siti statici con Astro. Quindi, per rendere questa sezione focalizzata sulle funzionalità di scripting e Astro, ho configurato un sito statico su cui lavoreremo in questo capitolo.
 
-The site has been stripped of any relevant functionality. We will build those step-by-step together.
+Il sito è stato privato di qualsiasi funzionalità rilevante. Costruiremo quelle passo dopo passo insieme.
 
-Start by cloning the project:
+Inizia clonando il progetto:
 
 ```bash
 git clone https://github.com/understanding-astro/fullstack-astro
 ```
 
-Change directories:
+Cambia directory:
 
 ```bash
 cd fullstack-astro
 ```
 
-You should be on the `clean-slate` branch by default. Otherwise, check out to `clean-slate`.
+Dovresti essere sul branch `clean-slate` per impostazione predefinita. Altrimenti, passa al branch `clean-slate`.
 
-Next, install dependencies and start the application:
+Successivamente, installa le dipendenze e avvia l'applicazione:
 
 ```bash
 npm install && npm run start
 ```
 
-The application should successfully run on one of the local server ports.
+L'applicazione dovrebbe avviarsi con successo su una delle porte del server locale.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-29%20at%2011.59.17@2x.png" width="70%" alt="The BeAudible app initialised" align="center">
-    <figcaption><em>The BeAudible app initialised.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-29%20at%2011.59.17@2x.png" width="70%" alt="L'app BeAudible inizializzata" align="center">
+    <figcaption><em>L'app BeAudible inizializzata.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Project overview
+## Panoramica del progetto
 
-Our application is for a hypothetical startup, BeAudible, whose mission is to discover the voices of the world.
+La nostra applicazione è per una startup ipotetica, BeAudible, la cui missione è scoprire le voci del mondo.
 
-In technical terms, BeAudible lets authorised users create audio recordings, upload them to their servers, and have a timeline where people can listen to everyone’s recordings.
+In termini tecnici, BeAudible consente agli utenti autorizzati di creare registrazioni audio, caricarle sui loro server e avere una timeline in cui le persone possono ascoltare le registrazioni di tutti.
 
 <figure>
-    <img src="images/ch7/beaudible-overview.png" width="70%" alt="An overview of the BeAudible application" align="center">
-    <figcaption><em>An overview of the BeAudible application.</em></figcaption>
+    <img src="images/ch7/beaudible-overview.png" width="70%" alt="Una panoramica dell'applicazione BeAudible" align="center">
+    <figcaption><em>Una panoramica dell'applicazione BeAudible.</em></figcaption>
     <br><br><br>
 </figure>
 
-The project we just cloned will receive and upload a user’s recording and eventually display every recording on a shared timeline.
+Il progetto che abbiamo appena clonato riceverà e caricherà la registrazione di un utente e alla fine mostrerà ogni registrazione su una timeline condivisa.
 
-Let’s explore the pages in the project.
+Esploriamo le pagine del progetto.
 
-#### The homepage
+#### La homepage
 
-Firstly, consider the homepage, i.e., the base route `/`.
+Innanzitutto, considera la homepage, ovvero la route base `/`.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-29%20at%2011.59.17@2x-1.png" width="70%" alt="The sections of the BeAudible application" align="center">
-    <figcaption><em>The sections of the BeAudible application.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-29%20at%2011.59.17@2x-1.png" width="70%" alt="Le sezioni dell'applicazione BeAudible" align="center">
+    <figcaption><em>Le sezioni dell'applicazione BeAudible.</em></figcaption>
     <br><br><br>
 </figure>
 
-1. The navigation bar holds a feedback form for users to send their thoughts.
-2. The navigation bar includes a record link to navigate to a dedicated page for recording a user’s audio.
-3. The navigation bar contains a sign-out button. By implication, the homepage should be protected, i.e., only authenticated users should land here.
-4. Finally, in the centre of the page lies the timeline that should list all users’ recordings.
+1. La barra di navigazione contiene un modulo di feedback per gli utenti per inviare i loro pensieri.
+2. La barra di navigazione include un link per la registrazione per navigare a una pagina dedicata alla registrazione dell'audio di un utente.
+3. La barra di navigazione contiene un pulsante di disconnessione. Per implicazione, la homepage dovrebbe essere protetta, ovvero solo gli utenti autenticati dovrebbero atterrare qui.
+4. Infine, al centro della pagina si trova la timeline che dovrebbe elencare tutte le registrazioni degli utenti.
 
-#### The record page
+#### La pagina di registrazione
 
-If you click “Record” from the navigation bar, you will be navigated to the `/record` route where a user can record their audio.
+Se clicchi su "Record" dalla barra di navigazione, verrai reindirizzato alla route `/record` dove un utente può registrare il proprio audio.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-29%20at%2012.24.30.png" width="70%" alt="The record page" align="center">
-    <figcaption><em>The record page.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-29%20at%2012.24.30.png" width="70%" alt="La pagina di registrazione" align="center">
+    <figcaption><em>La pagina di registrazione.</em></figcaption>
     <br><br><br>
 </figure>
 
-A React component hydrated in the Astro application powers the recording user interface element.
+Un componente React idratato nell'applicazione Astro alimenta l'elemento dell'interfaccia utente di registrazione.
 
-#### The signup page
+#### La pagina di iscrizione
 
-Now, go to the `/signup` route.
+Ora, vai alla route `/signup`.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-29%20at%2012.22.45.png" width="70%" alt="The sign up page" align="center">
-    <figcaption><em>The sign up page.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-29%20at%2012.22.45.png" width="70%" alt="La pagina di iscrizione" align="center">
+    <figcaption><em>La pagina di iscrizione.</em></figcaption>
     <br><br><br>
 </figure>
 
-This is the page to sign up users to BeAudible!
+Questa è la pagina per iscrivere gli utenti a BeAudible!
 
-#### The sign-in page
+#### La pagina di accesso
 
-Finally, visit the `/signin` route.
+Infine, visita la route `/signin`.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-29%20at%2012.21.59.png" width="70%" alt="The signin page" align="center">
-    <figcaption><em>The signin page.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-29%20at%2012.21.59.png" width="70%" alt="La pagina di accesso" align="center">
+    <figcaption><em>La pagina di accesso.</em></figcaption>
     <br><br><br>
 </figure>
 
-This is the page for previously authenticated users to log in to the application.
+Questa è la pagina per gli utenti precedentemente autenticati per accedere all'applicazione.
 
-Go ahead and kill the running application from the terminal. Then, we’ll continue with some setup.
+Vai avanti e termina l'applicazione in esecuzione dal terminale. Poi, continueremo con alcune configurazioni.
 
-#### Helper components and utilities
+#### Componenti e utilità di supporto
 
-To ensure our focus remains on Astro, I created UI components and stored them in the `src/components` folder.
-We will import and use these components to develop our solution as we proceed.
+Per garantire che il nostro focus rimanga su Astro, ho creato componenti dell'interfaccia utente e li ho memorizzati nella cartella `src/components`.
+Importeremo e utilizzeremo questi componenti per sviluppare la nostra soluzione man mano che procediamo.
 
-Similarly, constants have been stored in `src/constants` and utility scripts in `src/scripts`. We aim to concentrate on the critical objective of this chapter, which is to build a fullstack application with Astro.
+Allo stesso modo, le costanti sono state memorizzate in `src/constants` e gli script di utilità in `src/scripts`. Il nostro obiettivo è concentrarci sull'obiettivo critico di questo capitolo, ovvero costruire un'applicazione fullstack con Astro.
 
-## Technology choices
+## Scelte tecnologiche
 
-1. Firebase as a backend service: we can choose any backend service with Astro, but we’ll use Firebase for simplicity. The principles we’ll discuss work with any other preferred service. We will leverage Firebase’s authentication and cloud storage services.
-2. Tailwind for styling: Tailwind is famous for styling applications. Instead of writing the styles manually, the project uses Tailwind.
-3. Astro as the primary web framework: Of course, the web framework of choice for our application is Astro. No questions asked! However, we will also leverage React components for islands of interactivity.
+1. Firebase come servizio backend: possiamo scegliere qualsiasi servizio backend con Astro, ma useremo Firebase per semplicità. I principi di cui discuteremo funzionano con qualsiasi altro servizio preferito. Sfrutteremo i servizi di autenticazione e archiviazione cloud di Firebase.
+2. Tailwind per lo stile: Tailwind è famoso per lo stile delle applicazioni. Invece di scrivere manualmente gli stili, il progetto utilizza Tailwind.
+3. Astro come framework web principale: ovviamente, il framework web scelto per la nostra applicazione è Astro. Nessuna domanda! Tuttavia, sfrutteremo anche i componenti React per isole di interattività.
 
-## Backend setup
+## Configurazione del backend
 
-Let’s point our attention to setting up our backend server. Remember, we will use Firebase as our backend service.
+Rivolgiamo la nostra attenzione alla configurazione del nostro server backend. Ricorda, useremo Firebase come servizio backend.
 
-Go to the [Firebase homepage]([https://firebase.google.com/]) and visit the Firebase console.
+Vai alla [homepage di Firebase]([https://firebase.google.com/]) e visita la console di Firebase.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2012.35.06@2x.png" width="70%" alt="The Firebase homepage" align="center">
-    <figcaption><em>The Firebase homepage.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2012.35.06@2x.png" width="70%" alt="La homepage di Firebase" align="center">
+    <figcaption><em>La homepage di Firebase.</em></figcaption>
     <br><br><br>
 </figure>
 
-The process is much smoother if you have (and are signed in to) a Google account (e.g., Gmail).
+Il processo è molto più fluido se hai (e sei connesso a) un account Google (ad esempio, Gmail).
 
-Next, create a new Firebase project.
+Successivamente, crea un nuovo progetto Firebase.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2012.36.54@2x.png" width="70%" alt="Creating a new Firebase project" align="center">
-    <figcaption><em>Creating a new Firebase project.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2012.36.54@2x.png" width="70%" alt="Creazione di un nuovo progetto Firebase" align="center">
+    <figcaption><em>Creazione di un nuovo progetto Firebase.</em></figcaption>
     <br><br><br>
 </figure>
 
-Name the project `BeAudible` and choose whether to use Google Analytics in the project.
+Assegna un nome al progetto `BeAudible` e scegli se utilizzare Google Analytics nel progetto.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2012.41.10@2x.png" width="70%" alt="Choosing Google analytics and creating the project" align="center">
-    <figcaption><em>Choosing Google analytics and creating the project.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2012.41.10@2x.png" width="70%" alt="Scelta di Google Analytics e creazione del progetto" align="center">
+    <figcaption><em>Scelta di Google Analytics e creazione del progetto.</em></figcaption>
     <br><br><br>
 </figure>
 
-After successfully creating the project, add a web application to the Firebase project.
+Dopo aver creato con successo il progetto, aggiungi un'applicazione web al progetto Firebase.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2012.51.18@2x.png" width="70%" alt="Adding a web application to the Firebase project" align="center">
-    <figcaption><em>Adding a web application to the Firebase project.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2012.51.18@2x.png" width="70%" alt="Aggiunta di un'applicazione web al progetto Firebase" align="center">
+    <figcaption><em>Aggiunta di un'applicazione web al progetto Firebase.</em></figcaption>
     <br><br><br>
 </figure>
 
-Now, continue the web app set-up process by choosing a name (preferably the same as before), setup Firebase hosting and registering the web application.
+Ora, continua il processo di configurazione dell'app web scegliendo un nome (preferibilmente lo stesso di prima), configurando l'hosting di Firebase e registrando l'applicazione web.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2012.53.46@2x.png" width="70%" alt="Continuing the application set-up" align="center">
-    <figcaption><em>Continuing the application set-up.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2012.53.46@2x.png" width="70%" alt="Continuazione del processo di configurazione dell'applicazione" align="center">
+    <figcaption><em>Continuazione del processo di configurazione dell'applicazione.</em></figcaption>
     <br><br><br>
 </figure>
 
-The next step is critical.
+Il passaggio successivo è fondamentale.
 
-**Copy your web app’s Firebase configuration**. We’ll use that to initialise the Firebase application client side.
+**Copia la configurazione di Firebase della tua app web**. La useremo per inizializzare l'applicazione Firebase lato client.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2012.59.41@2x.png" width="70%" alt="Copying the Firebase configuration for the client SDK" align="center">
-    <figcaption><em>Copying the Firebase configuration for the client SDK.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2012.59.41@2x.png" width="70%" alt="Copia della configurazione di Firebase per l'SDK client" align="center">
+    <figcaption><em>Copia della configurazione di Firebase per l'SDK client.</em></figcaption>
     <br><br><br>
 </figure>
 
-The next steps are optional. Follow the guided prompt from Firebase and continue to the Firebase console.
+I passaggi successivi sono facoltativi. Segui il prompt guidato di Firebase e continua alla console di Firebase.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2013.02.36@2x.png" width="70%" alt="Following the guided prompt from Firebase" align="center">
-    <figcaption><em>Following the guided prompt from Firebase.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2013.02.36@2x.png" width="70%" alt="Seguendo il prompt guidato di Firebase" align="center">
+    <figcaption><em>Seguendo il prompt guidato di Firebase.</em></figcaption>
     <br><br><br>
 </figure>
 
-Upon completion, we’ll be redirected to the Firebase application dashboard.
+Al termine, verremo reindirizzati alla dashboard dell'applicazione Firebase.
 
-Go to the project settings, find the service account section and generate a new private key we’ll leverage in our server application.
+Vai alle impostazioni del progetto, trova la sezione dell'account di servizio e genera una nuova chiave privata che sfrutteremo nella nostra applicazione server.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-27%20at%2011.26.30.png" width="70%" alt="Project overview > Project settings" align="center">
-    <figcaption><em>Project overview > Project settings.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-27%20at%2011.26.30.png" width="70%" alt="Panoramica del progetto > Impostazioni del progetto" align="center">
+    <figcaption><em>Panoramica del progetto > Impostazioni del progetto.</em></figcaption>
     <br><br><br>
 </figure>
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-27%20at%2011.28.49.png" width="70%" alt="Generating a new private key" align="center">
-    <figcaption><em>Generating a new private key.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-27%20at%2011.28.49.png" width="70%" alt="Generazione di una nuova chiave privata" align="center">
+    <figcaption><em>Generazione di una nuova chiave privata.</em></figcaption>
     <br><br><br>
 </figure>
 
-This will download a JSON file to your machine. Keep it secure as it provides access to Firebase’s service. We will leverage this to access Firebase’s server resources from our application server.
+Questo scaricherà un file JSON sul tuo computer. Tienilo al sicuro poiché fornisce l'accesso ai servizi di Firebase. Lo sfrutteremo per accedere alle risorse del server di Firebase dalla nostra applicazione server.
 
-## Handling authentication
+## Gestione dell'autenticazione
 
-Generally speaking, authentication is serious business and can take different forms.
+In generale, l'autenticazione è una questione seria e può assumere diverse forme.
 
-Firebase provides an authentication service, so we will leverage its client libraries to authenticate the user client-side.
+Firebase fornisce un servizio di autenticazione, quindi sfrutteremo le sue librerie client per autenticare l'utente lato client.
 
 <figure>
-    <img src="images/ch7/simple-auth-flow.png" width="70%" alt="Simplified authentication process" align="center">
-    <figcaption><em>Simplified authentication process.</em></figcaption>
+    <img src="images/ch7/simple-auth-flow.png" width="70%" alt="Processo di autenticazione semplificato" align="center">
+    <figcaption><em>Processo di autenticazione semplificato.</em></figcaption>
     <br><br><br>
 </figure>
 
-The client authentication will communicate with Firebase’s servers, but later on, we will look at verifying a user’s authentication token (JWT) on our server.
+L'autenticazione client comunicherà con i server di Firebase, ma successivamente esamineremo la verifica del token di autenticazione dell'utente (JWT) sul nostro server.
 
-First, set up the Firebase application to receive client authentication requests.
+Innanzitutto, configura l'applicazione Firebase per ricevere richieste di autenticazione client.
 
-Return to the Firebase console and set up authentication.
+Torna alla console di Firebase e configura l'autenticazione.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.13.50@2x.png" width="70%" alt="Select authentication from the list of provided services" align="center">
-    <figcaption><em>Select authentication from the list of provided services.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.13.50@2x.png" width="70%" alt="Seleziona l'autenticazione dall'elenco dei servizi forniti" align="center">
+    <figcaption><em>Seleziona l'autenticazione dall'elenco dei servizi forniti.</em></figcaption>
     <br><br><br>
 </figure>
 
-Firebase provides different sign-in methods. Let’s keep this simple. Enable the Email and password method from the Firebase console.
+Firebase fornisce diversi metodi di accesso. Manteniamo questo semplice. Abilita il metodo Email e password dalla console di Firebase.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.15.36@2x.png" width="70%" alt="Selecting the email / password sign-in method" align="center">
-    <figcaption><em>Selecting the email / password sign-in method.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.15.36@2x.png" width="70%" alt="Selezione del metodo di accesso email / password" align="center">
+    <figcaption><em>Selezione del metodo di accesso email / password.</em></figcaption>
     <br><br><br>
 </figure>
 
-Make sure to enable the option and hit save.
+Assicurati di abilitare l'opzione e premi salva.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.16.33@2x.png" width="70%" alt="Enabling and saving the Email / Password sign-in method" align="center">
-    <figcaption><em>Enabling and saving the Email / Password sign-in method.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.16.33@2x.png" width="70%" alt="Abilitazione e salvataggio del metodo di accesso Email / Password" align="center">
+    <figcaption><em>Abilitazione e salvataggio del metodo di accesso Email / Password.</em></figcaption>
     <br><br><br>
 </figure>
 
-### Initialising firebase on the client
+### Inizializzazione di Firebase sul client
 
-`src/scripts/firebase/init.ts` contains the initialisation script for our client application.
+`src/scripts/firebase/init.ts` contiene lo script di inizializzazione per la nostra applicazione client.
 
-The code responsible for initialising the application is shown below:
+Il codice responsabile dell'inizializzazione dell'applicazione è mostrato di seguito:
 
 ```js
 // ...
@@ -282,84 +282,84 @@ export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 ```
 
-The script exports the initialised application via `app` and the authentication client module via `auth` where `initializeApp` and `getAuth` are methods imported from the Firebase SDK.
+Lo script esporta l'applicazione inizializzata tramite `app` e il modulo client di autenticazione tramite `auth` dove `initializeApp` e `getAuth` sono metodi importati dall'SDK di Firebase.
 
-We must now replace the `firebaseConfig` variable with the object copied while initialising the firebase application.
+Ora dobbiamo sostituire la variabile `firebaseConfig` con l'oggetto copiato durante l'inizializzazione dell'applicazione firebase.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2012.59.41@2x-1.png" width="70%" alt="The firebase client configuration" align="center">
-    <figcaption><em>The firebase client configuration.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2012.59.41@2x-1.png" width="70%" alt="La configurazione del client firebase" align="center">
+    <figcaption><em>La configurazione del client firebase.</em></figcaption>
     <br><br><br>
 </figure>
 
-Once this is done, we should have the Firebase client rightly initialised.
+Una volta fatto ciò, dovremmo avere il client Firebase correttamente inizializzato.
 
-### Using the Firebase emulators
+### Utilizzo degli emulatori Firebase
 
-Talking to the production firebase services while testing and developing locally is rather silly.
+Parlare ai servizi di produzione di firebase durante il test e lo sviluppo locale è piuttosto sciocco.
 
 <figure>
-    <img src="images/ch7/talk-to-prod-firebase.png" width="70%" alt="Sending requests to the production Firebase servers while developing locally" align="center">
-    <figcaption><em>Sending requests to the production Firebase servers while developing locally.</em></figcaption>
+    <img src="images/ch7/talk-to-prod-firebase.png" width="70%" alt="Invio di richieste ai server di produzione di Firebase durante lo sviluppo locale" align="center">
+    <figcaption><em>Invio di richieste ai server di produzione di Firebase durante lo sviluppo locale.</em></figcaption>
     <br><br><br>
 </figure>
 
-Instead, we can use the Firebase Emulator Suite while developing locally. The emulator suite will intercept our Firebase service requests and provide a testing ground locally without hitting the production services.
+Invece, possiamo utilizzare la Firebase Emulator Suite durante lo sviluppo locale. La suite di emulatori intercetterà le nostre richieste di servizio Firebase e fornirà un terreno di prova locale senza colpire i servizi di produzione.
 
-I’ve set up the project to use the Firebase emulators. So let’s get it running.
+Ho configurato il progetto per utilizzare gli emulatori Firebase. Quindi, avviamoli.
 
-Make sure you have the Firebase CLI tools installed. If you don’t, install the CLI via the following command:
+Assicurati di avere installati gli strumenti della CLI di Firebase. Se non li hai, installa la CLI tramite il seguente comando:
 
 ```bash
 npm install -g firebase-tools
 ```
 
-Assuming you have the application running in one tab of your terminal, open another tab and run the firebase `emulators` script to start the firebase emulators:
+Supponendo che tu abbia l'applicazione in esecuzione in una scheda del tuo terminale, apri un'altra scheda ed esegui lo script `emulators` di firebase per avviare gli emulatori firebase:
 
 ```bash
 npm run emulators
 ```
 
-This will start the authentication and storage emulators with a user interface running on `localhost:4001`. We can view the development data in the emulator user interface, e.g., application user signups and uploaded recordings.
+Questo avvierà gli emulatori di autenticazione e archiviazione con un'interfaccia utente in esecuzione su `localhost:4001`. Possiamo visualizzare i dati di sviluppo nell'interfaccia utente dell'emulatore, ad esempio le iscrizioni degli utenti dell'applicazione e le registrazioni caricate.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-29%20at%2015.06.19.png" width="70%" alt="Starting the Firebase emulators" align="center">
-    <figcaption><em>Starting the Firebase emulators.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-29%20at%2015.06.19.png" width="70%" alt="Avvio degli emulatori Firebase" align="center">
+    <figcaption><em>Avvio degli emulatori Firebase.</em></figcaption>
     <br><br><br>
 </figure>
 
-### Handling user signups
+### Gestione delle iscrizioni degli utenti
 
-So, how are we going to handle user signups?
+Quindi, come gestiremo le iscrizioni degli utenti?
 
-Please consider the overall flow diagram below:
+Considera il diagramma di flusso complessivo di seguito:
 
 <figure>
-    <img src="images/ch7/sign-up-flow.png" width="70%" alt="The signup flow" align="center">
-    <figcaption><em>The signup flow.</em></figcaption>
+    <img src="images/ch7/sign-up-flow.png" width="70%" alt="Il flusso di iscrizione" align="center">
+    <figcaption><em>Il flusso di iscrizione.</em></figcaption>
     <br><br><br>
 </figure>
 
-- The flow kicks off with the user submitting the signup form.
-- Then check if the submitted email and password are valid.
-- If the form values are invalid, display an error.
-- Create a new user via the `createUserWithEmailAndPassword` method of the Firebase auth module.
-- If the new user creation fails, display an error.
-- Otherwise, our new user is now in a signed-in state.
-- Grab the user auth token (this is called ID token in Firebase lingo and represents a JSON Web Token (JWT))[^1].
-- Redirect the user to the homepage with the token as a URL parameter, i.e., `/?token=${USER_AUTH_TOKEN}`.
+- Il flusso inizia con l'utente che invia il modulo di iscrizione.
+- Quindi verifica se l'email e la password inviate sono valide.
+- Se i valori del modulo non sono validi, visualizza un errore.
+- Crea un nuovo utente tramite il metodo `createUserWithEmailAndPassword` del modulo di autenticazione di Firebase.
+- Se la creazione del nuovo utente fallisce, visualizza un errore.
+- Altrimenti, il nostro nuovo utente è ora in uno stato di accesso.
+- Prendi il token di autenticazione dell'utente (questo è chiamato ID token nel linguaggio di Firebase e rappresenta un JSON Web Token (JWT))[^1].
+- Reindirizza l'utente alla homepage con il token come parametro URL, ovvero `/?token=${USER_AUTH_TOKEN}`.
 
-Before delving into the code for how to do this, I’d like to point out that the project has module aliasing set up to prevent pesky relative imports. e.g.,
+Prima di approfondire il codice per come farlo, vorrei sottolineare che il progetto ha configurato l'aliasing dei moduli per prevenire importazioni relative fastidiose. ad esempio,
 
 ```js
-// This ...
+// Questo ...
 import { auth } from "../../firebase/init";
 
-// Becomes this ...
+// Diventa questo ...
 import { auth } from "@scripts/firebase/init";
 ```
 
-This is achieved by updating the `tsconfig.json` file to include the alias:
+Questo viene ottenuto aggiornando il file `tsconfig.json` per includere l'alias:
 
 ```js
 // 📂 tsconfig.json
@@ -377,51 +377,51 @@ This is achieved by updating the `tsconfig.json` file to include the alias:
 }
 ```
 
-We will reference existing modules in the project via the relevant module alias.
-Now, here is the annotated code for handling the user sign-up:
+Faremo riferimento ai moduli esistenti nel progetto tramite l'alias del modulo pertinente.
+Ora, ecco il codice annotato per gestire l'iscrizione dell'utente:
 
 ```html
 <!-- 📂 src/pages/signup.astro -->
 <script>
-   // import the Validator from the tiny "validator.tool" library
+   // importa il Validator dalla piccola libreria "validator.tool"
    import Validator from "validator.tool";
    import { createUserWithEmailAndPassword } from "firebase/auth";
-   // Import the auth module from `src/scripts`
+   // Importa il modulo di autenticazione da `src/scripts`
    import { auth } from "@scripts/firebase/init";
-   // Import basic form validation rules
+   // Importa le regole di convalida del modulo di base
    import { authClientValidationRules } from "@scripts/authClientValidationRules";
 
-  // Type alias for the form values
+  // Alias di tipo per i valori del modulo
    type FormValues = {
      email?: string;
      password?: string;
    };
 
-   // Grab the submit button element
+   // Prendi l'elemento del pulsante di invio
    const submitButton = document.getElementById(
      "submit-signup-form"
    ) as HTMLButtonElement | null;
 
-   // Grab the form element
+   // Prendi l'elemento del modulo
    const form = document.getElementById("signup-form") as HTMLFormElement | null;
 
-    // Initialise the validator
+    // Inizializza il validator
    const validator = new Validator({
      form,
-     // Pass in basic rules already existing in the project
+     // Passa le regole di base già esistenti nel progetto
      rules: authClientValidationRules,
    });
 
 
    if (validator.form) {
-     // Attach a submit event handler on the form
+     // Aggiungi un gestore di eventi di invio al modulo
      validator.form.onsubmit = async (evt) => {
        evt.preventDefault();
 
        const errors = validator.errorMessages;
        const values = validator.getValues() as FormValues;
 
-       //Check for errors
+       //Verifica la presenza di errori
        if (Object.keys(errors).length > 0) {
          const errorMessages = Object.values(errors).join("...and...");
          return alert(errorMessages);
@@ -430,26 +430,26 @@ Now, here is the annotated code for handling the user sign-up:
        const { email, password } = values as Required<FormValues>;
 
        if (!submitButton) {
-         return alert("Missing form button");
+         return alert("Pulsante del modulo mancante");
        }
 
        try {
-         // Show submitting state
-         submitButton.innerText = "Submitting";
+         // Mostra lo stato di invio
+         submitButton.innerText = "Invio in corso";
          submitButton.disabled = true;
 
-         // Create the new user
+         // Crea il nuovo utente
          const { user } = await createUserWithEmailAndPassword(
            auth,
            email,
            password
          );
 
-  		// redirect the user to the homepage with their token
+  		// reindirizza l'utente alla homepage con il loro token
          const token = await user.getIdToken();
          window.location.href = `/?token=${token}`;
        } catch (error) {
-         submitButton.innerText = "Signup";
+         submitButton.innerText = "Iscriviti";
          submitButton.disabled = false;
 
          alert(error);
@@ -459,13 +459,13 @@ Now, here is the annotated code for handling the user sign-up:
 </script>
 ```
 
-In the solution above, we’re handling form validation via [validator.js](https://github.com/jaywcjlove/validator.js) but could have used any other library. Another minimal framework agnostic library that makes a good choice is [Felte](https://github.com/pablo-abc/felte).
+Nella soluzione sopra, stiamo gestendo la convalida del modulo tramite [validator.js](https://github.com/jaywcjlove/validator.js) ma avremmo potuto utilizzare qualsiasi altra libreria. Un'altra libreria minimalista agnostica del framework che fa una buona scelta è [Felte](https://github.com/pablo-abc/felte).
 
-### Handling user sign in
+### Gestione dell'accesso degli utenti
 
-With user signup handled, the process for user signup is the same except for one change. Instead of calling the `createUserWithEmailAndPassword` method, we’ll use the `signInWithEmailAndPassword` firebase auth method.
+Con l'iscrizione degli utenti gestita, il processo per l'accesso degli utenti è lo stesso tranne per un cambiamento. Invece di chiamare il metodo `createUserWithEmailAndPassword`, useremo il metodo `signInWithEmailAndPassword` di Firebase auth.
 
-Notice how the flow is identical in the code below:
+Nota come il flusso è identico nel codice seguente:
 
 ```html
 <!-- 📂 src/pages/signin.astro -->
@@ -507,11 +507,11 @@ Notice how the flow is identical in the code below:
       const { email, password } = values as Required<FormValues>;
 
       if (!submitButton) {
-        return alert("Missing form button");
+        return alert("Pulsante del modulo mancante");
       }
 
       try {
-        submitButton.innerText = "Submitting";
+        submitButton.innerText = "Invio in corso";
         submitButton.disabled = true;
 
         const { user } = await signInWithEmailAndPassword(
@@ -523,7 +523,7 @@ Notice how the flow is identical in the code below:
         const token = await user.getIdToken();
         window.location.href = `/?token=${token}`;
       } catch (error) {
-        submitButton.innerText = "Signin";
+        submitButton.innerText = "Accedi";
         submitButton.disabled = false;
 
         alert(error);
@@ -533,31 +533,31 @@ Notice how the flow is identical in the code below:
 </script>
 ```
 
-With these in place, we’ve got authentication handled!
+Con questi in atto, abbiamo gestito l'autenticazione!
 
-However, a question that may remain in your heart is, why exactly are we sending the user token in the homepage redirect URL?
+Tuttavia, una domanda che potrebbe rimanere nel tuo cuore è, perché esattamente stiamo inviando il token dell'utente nell'URL di reindirizzamento della homepage?
 
-## Implementing protected pages
+## Implementazione delle pagine protette
 
-Every page in our application is statically generated except for `index.astro` I.e., the homepage.
+Ogni pagina della nostra applicazione è generata staticamente tranne `index.astro`, ovvero la homepage.
 
-The homepage is server-side rendered because we want to ensure it’s protected, i.e., only authenticated users ever land here.
+La homepage è renderizzata lato server perché vogliamo assicurarci che sia protetta, ovvero solo gli utenti autenticati atterrano qui.
 
-We will discuss how we’ll achieve this, but first, we need to write some code that runs on the server here.
+Discuteremo di come lo faremo, ma prima dobbiamo scrivere del codice che viene eseguito sul server qui.
 
-### Initialising Firebase on the server
+### Inizializzazione di Firebase sul server
 
-During the project initialisation, we downloaded a private key for server access. This is a JSON file in the form:
+Durante l'inizializzazione del progetto, abbiamo scaricato una chiave privata per l'accesso al server. Questo è un file JSON nella forma:
 
 ```js
 {
   type: "...",
   project_id: "..."
-   // more properties
+   // altre proprietà
 }
 ```
 
-We need these values to initialise our server application. So, create a `.env` file to store these secrets. Then, we’ll break up the JSON keys into individual environment variables as shown below:
+Abbiamo bisogno di questi valori per inizializzare la nostra applicazione server. Quindi, crea un file `.env` per memorizzare questi segreti. Quindi, divideremo le chiavi JSON in variabili di ambiente individuali come mostrato di seguito:
 
 ```js
 FIREBASE_PRIVATE_KEY_ID = "...";
@@ -571,36 +571,36 @@ FIREBASE_AUTH_PROVIDER_CERT_URL = "...";
 FIREBASE_CLIENT_CERT_URL = "...";
 ```
 
-Save the `env` file. Without this, we won’t be able to access the application resources from our server.
+Salva il file `env`. Senza questo, non saremo in grado di accedere alle risorse dell'applicazione dal nostro server.
 
-> ✨ Fun fact: As discussed in Chapter 5, we’re providing Typescript support for these environment values in `.env.d.ts`.
+> ✨ Curiosità: come discusso nel Capitolo 5, stiamo fornendo il supporto di Typescript per questi valori di ambiente in `.env.d.ts`.
 
-### Protecting the home page route
+### Protezione della route della homepage
 
-Once a user has successfully signed in, Firebase generates a unique ID token that serves as their unique identifier and provides access to various resources, such as Firebase Cloud Storage.
+Una volta che un utente ha effettuato correttamente l'accesso, Firebase genera un ID token univoco che funge da identificatore univoco e fornisce l'accesso a varie risorse, come Firebase Cloud Storage.
 
-I have loosely referred to this as auth tokens. We will use this ID token to recognise the user on our server.
+Ho fatto riferimento a questo come token di autenticazione. Useremo questo ID token per riconoscere l'utente sul nostro server.
 
-> ✨ Fun fact: Firebase ID tokens are short-lived and last for an hour.
+> ✨ Curiosità: i token ID di Firebase sono di breve durata e durano un'ora.
 
-Consider the flow below:
+Considera il flusso di seguito:
 
 <figure>
-    <img src="images/ch7/protected-route-flow.png" width="70%" alt="The protected route flow" align="center">
-    <figcaption><em>The protected route flow.</em></figcaption>
+    <img src="images/ch7/protected-route-flow.png" width="70%" alt="Il flusso della route protetta" align="center">
+    <figcaption><em>Il flusso della route protetta.</em></figcaption>
     <br><br><br>
 </figure>
 
-- The flow kicks off with the user landing on the homepage.
-  > Note that the following steps are performed on the server, i.e., within the frontmatter section of our server-side rendered page.
-- Then, retrieve the user ID token from the URL (first-time user) or the request cookies (returning user).
-- Verify the validity of the token. We will use the Firebase server SDK (Firebase admin) to check this.
-- If the token is invalid or doesn’t exist, the user is unauthorised. Redirect them to the `/signin` page.
-- If the token is valid, set the `token` as a cookie.
+- Il flusso inizia con l'utente che atterra sulla homepage.
+  > Nota che i seguenti passaggi vengono eseguiti sul server, ovvero all'interno della sezione frontmatter della nostra pagina renderizzata lato server.
+- Quindi, recupera l'ID token dell'utente dall'URL (utente per la prima volta) o dai cookie della richiesta (utente di ritorno).
+- Verifica la validità del token. Useremo l'SDK server di Firebase (Firebase admin) per verificarlo.
+- Se il token non è valido o non esiste, l'utente non è autorizzato. Reindirizzali alla pagina `/signin`.
+- Se il token è valido, imposta il `token` come cookie.
 
-> ✨Fun fact: by setting the token via cookies, we can remove the token from the URL and refresh without losing the user signed-in state. Every request will send back the cookie to the server, where we can recheck its validity.
+> ✨Curiosità: impostando il token tramite cookie, possiamo rimuovere il token dall'URL e aggiornare senza perdere lo stato di accesso dell'utente. Ogni richiesta invierà indietro il cookie al server, dove possiamo ricontrollare la sua validità.
 
-Now, here’s the implementation:
+Ora, ecco l'implementazione:
 
 ```js
 // 📂 src/pages/index.astro
@@ -610,109 +610,109 @@ import { serverApp } from "@scripts/firebase/initServer";
 import { getAuth } from "firebase-admin/auth";
 import { TOKEN } from "@constants/cookies";
 
-// Get client token from the URL param
+// Ottieni il token client dal parametro URL
 const url = new URL(Astro.request.url);
 const urlTokenParam = url.searchParams.get("token");
 
-// Get token from cookies
+// Ottieni il token dai cookie
 const cookieToken = Astro.cookies.get(TOKEN);
 const token = urlTokenParam || cookieToken.value;
 
 if (!token) {
-  // Unauthorised user. Redirect to sign in
+  // Utente non autorizzato. Reindirizza all'accesso
   return Astro.redirect("/signin");
 }
 
 const auth = getAuth(serverApp);
 
 try {
-  // verify the auth token
+  // verifica il token di autenticazione
   await auth.verifyIdToken(token);
 
-  // set token cookie
-  // Note that the "TOKEN" constant refers to the string "X-Token."
+  // imposta il cookie del token
+  // Nota che la costante "TOKEN" si riferisce alla stringa "X-Token."
   Astro.cookies.set(TOKEN, token, {
     path: "/",
     httpOnly: true,
     secure: true,
   });
 } catch (error) {
-  console.error("Could not decode token", {
+  console.error("Impossibile decodificare il token", {
     fromCookie: !!cookieToken.value,
     fromUrl: !!urlTokenParam,
   });
 
-  // Error occurred, e.g., invalid token. Redirect to sign in
+  // Si è verificato un errore, ad esempio token non valido. Reindirizza all'accesso
   return Astro.redirect("/signin");
 }
 ```
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-29%20at%2015.41.52.png" width="70%" alt="The token cookie set in the browser response" align="center">
-    <figcaption><em>The token cookie set in the browser response.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-29%20at%2015.41.52.png" width="70%" alt="Il cookie del token impostato nella risposta del browser" align="center">
+    <figcaption><em>Il cookie del token impostato nella risposta del browser.</em></figcaption>
     <br><br><br>
 </figure>
 
-### Updating the redirect URL
+### Aggiornamento dell'URL di reindirizzamento
 
-When a user successfully signs in, the user looks something like `localhost:3000/?token=${some-long-string}`.
+Quando un utente accede correttamente, l'utente sembra qualcosa come `localhost:3000/?token=${some-long-string}`.
 
-After performing our token validation on the server and returning the protected `HTML` page, we may update the URL to remove the `token` parameter.
+Dopo aver eseguito la nostra convalida del token sul server e restituito la pagina HTML protetta, possiamo aggiornare l'URL per rimuovere il parametro `token`.
 
 ```js
-// Before
+// Prima
 localhost:3000/?token=${some-long-string}
 
-// After
+// Dopo
 localhost:3000
 ```
 
-This is not necessary, but a nice UX touch.
+Questo non è necessario, ma un bel tocco di UX.
 
-Since we want to do this on the client, our go-to solution is to add a client `<script>` to the page!
+Poiché vogliamo farlo sul client, la nostra soluzione di riferimento è aggiungere uno script client alla pagina!
 
-Consider the solution below:
+Considera la soluzione di seguito:
 
 ```html
 <!-- 📂 src/pages/index.astro -->
 <!-- ... -->
 
 <script>
-  // Enhancement: remove the token from the URL after the page's parsed.
+  // Miglioramento: rimuovi il token dall'URL dopo che la pagina è stata analizzata.
   const url = new URL(window.location.href);
   const urlTokenParam = url.searchParams.get("token");
 
   if (urlTokenParam) {
-    // delete the token param from the URL
+    // elimina il parametro token dall'URL
     url.searchParams.delete("token");
 
-    // update history without a refresh with the new URL
+    // aggiorna la cronologia senza un aggiornamento con il nuovo URL
     window.history.pushState({}, "", url.href);
   }
 </script>
 ```
 
-The solution is arguably easy to reason about, with the crux after getting the search parameter being `window.history.pushState(...).` [^2]
+La soluzione è probabilmente facile da ragionare, con il fulcro dopo aver ottenuto il parametro di ricerca che è `window.history.pushState(...)`. [^2]
 
-### Log out a user from the protected page
+### Disconnessione di un utente dalla pagina protetta
 
-The top left section of the application’s navigation bar includes a sign-out button. When a user clicks this, we will sign them out of the application.
+La sezione in alto a sinistra della barra di navigazione dell'applicazione include un pulsante di disconnessione. Quando un utente fa clic su questo, lo disconnetteremo dall'applicazione.
 
-To sign out a user, we will use the Firebase client SDK to log a user out of the device.
+Per disconnettere un utente, useremo l'SDK client di Firebase per disconnettere un utente dal dispositivo.
 
-However, remember that the protected index page checks the `token` request cookie value.
+Tuttavia, ricorda che la pagina index protetta controlla il valore del cookie di richiesta `token`.
 
-When we sign out a user using the Firebase client SDK, the issued client `token` remains valid for up to an hour (depending on when it was issued).
+Quando disconnettiamo un utente utilizzando l'SDK client di Firebase, il token client emesso rimane valido per un massimo di un'ora (a seconda di quando è stato emesso).
 
-So, consider the flow for our solution below:
+Quindi, considera il flusso per la nostra soluzione di seguito:
 
 <figure>
-    <img src="images/ch7/sign-out-flow.png" width="50%" alt="The user sign out flow." align="center">
-    <figcaption><em>The user sign out flow..</em></figcaption>
+    <img src="images/ch7/sign-out-flow.png" width="50%" alt="Il flusso di disconnessione dell'utente." align="center">
+    <figcaption><em>Il flusso di disconnessione dell'utente..</em></figcaption>
     <br><br><br>
 </figure>
 
-Let’s start our implementation by updating the client application to handle the click event on the sign-out button and initiate our flow as shown below:
+Iniziamo la nostra implementazione aggiornando l'applicazione client per gestire l'evento di clic sul pulsante di disconnessione e avviare il nostro flusso come mostrato di seguito:
 
 ```html
 <!-- 📂 src/pages/layouts/BaseLayout.astro -->
@@ -720,33 +720,33 @@ Let’s start our implementation by updating the client application to handle th
 <script>
   import { auth } from "@scripts/firebase/init";
 
-   // Grab the sign-out button
+   // Prendi il pulsante di disconnessione
   const signoutButton = document.getElementById("sign-out-button") as
     | HTMLButtonElement
     | undefined;
 
   if (signoutButton) {
-    // Add a click event listener on the button
+    // Aggiungi un listener di eventi di clic al pulsante
     signoutButton.addEventListener("click", async () => {
       try {
-        // Disable the button while we log the user out
+        // Disabilita il pulsante mentre disconnettiamo l'utente
         signoutButton.disabled = true;
-        // Change button text to read "Signing out ..."
-        signoutButton.innerText = "Signing out ...";
-        // Invalidate server http cookie
+        // Cambia il testo del pulsante per leggere "Disconnessione in corso ..."
+        signoutButton.innerText = "Disconnessione in corso ...";
+        // Invalida il cookie http del server
         const response = await fetch("/api/auth/signout", {
           method: "POST",
         });
 
         if (!response.ok) {
-          throw new Error("server signout failed");
+          throw new Error("disconnessione del server fallita");
         }
   /**
-  	* sign the user out via the signOut method
-  * on the Firebase auth module
+  	* disconnetti l'utente tramite il metodo signOut
+  * sul modulo di autenticazione di Firebase
   */
         await auth.signOut ();
-  // Redirect to the signin page
+  // Reindirizza alla pagina di accesso
         window.location.href = "/signin";
       } catch (error) {
         signoutButton.disabled = false;
@@ -757,9 +757,9 @@ Let’s start our implementation by updating the client application to handle th
 </script>
 ```
 
-We’re making a request to `/api/auth/signout`, but the API route does not exist.
+Stiamo facendo una richiesta a `/api/auth/signout`, ma la route API non esiste.
 
-Let’s change that with the following code:
+Cambiamolo con il seguente codice:
 
 ```js
 // 📂 src/pages/api/auth/signout.ts
@@ -773,123 +773,123 @@ export const post: APIRoute = (ctx) => {
   });
 
   return {
-    body: JSON.stringify({ message: "successfully signed out" }),
+    body: JSON.stringify({ message: "disconnessione avvenuta con successo" }),
   };
 };
 ```
 
-After successful sign-out, attempt to visit the protected page `localhost:3000`, and you’ll be automatically redirected to `/sign`.
+Dopo una disconnessione riuscita, prova a visitare la pagina protetta `localhost:3000` e verrai automaticamente reindirizzato a `/sign`.
 
-We’re now cooking with gas! 🔥
+Ora stiamo cucinando con il gas! 🔥
 
-## Cloud storage setup
+## Configurazione dell'archiviazione cloud
 
-We’ve got a big part of our application functioning — largely the authentication and keeping the index page protected. However, we’re protecting an empty page at the moment. So users cannot record or view other users’ recordings.
+Abbiamo una grande parte della nostra applicazione funzionante, in gran parte l'autenticazione e la protezione della pagina index. Tuttavia, stiamo proteggendo una pagina vuota al momento. Quindi gli utenti non possono registrare o visualizzare le registrazioni di altri utenti.
 
-Let’s fix this by setting up cloud storage to save user recordings on the server.
+Risolvamolo configurando l'archiviazione cloud per salvare le registrazioni degli utenti sul server.
 
-Go to the Firebase console and click “See all build features” to find the cloud storage service.
+Vai alla console di Firebase e fai clic su "Visualizza tutte le funzionalità di build" per trovare il servizio di archiviazione cloud.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.33.40@2x.png" width="70%" alt="Viewing all build features on the Firebase console" align="center">
-    <figcaption><em>Viewing all build features on the Firebase console.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.33.40@2x.png" width="70%" alt="Visualizzazione di tutte le funzionalità di build nella console di Firebase" align="center">
+    <figcaption><em>Visualizzazione di tutte le funzionalità di build nella console di Firebase.</em></figcaption>
     <br><br><br>
 </figure>
 
-Next, select the Storage service.
+Successivamente, seleziona il servizio di archiviazione.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.33.58@2x.png" width="70%" alt="Selecting the storage service" align="center">
-    <figcaption><em>Selecting the storage service.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.33.58@2x.png" width="70%" alt="Selezione del servizio di archiviazione" align="center">
+    <figcaption><em>Selezione del servizio di archiviazione.</em></figcaption>
     <br><br><br>
 </figure>
 
-Then begin the setup.
+Quindi inizia la configurazione.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.34.29@2x.png" width="70%" alt="Clicking get started on the Storage service page" align="center">
-    <figcaption><em>Clicking get started on the Storage service page.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.34.29@2x.png" width="70%" alt="Cliccando su inizia nella pagina del servizio di archiviazione" align="center">
+    <figcaption><em>Cliccando su inizia nella pagina del servizio di archiviazione.</em></figcaption>
     <br><br><br>
 </figure>
 
-Keep the storage rules as-is:
+Mantieni le regole di archiviazione così come sono:
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.34.40@2x.png" width="70%" alt="The default storage rule" align="center">
-    <figcaption><em>The default storage rule.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.34.40@2x.png" width="70%" alt="La regola di archiviazione predefinita" align="center">
+    <figcaption><em>La regola di archiviazione predefinita.</em></figcaption>
     <br><br><br>
 </figure>
 
-Then select a server location.
+Quindi seleziona una posizione del server.
 
-BeAudible is a hypothetical US startup, so I’ll choose a US location here.
+BeAudible è una startup ipotetica degli Stati Uniti, quindi sceglierò una posizione negli Stati Uniti qui.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.35.33@2x.png" width="70%" alt="Selecting a Storage location" align="center">
-    <figcaption><em>Selecting a Storage location.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-26%20at%2015.35.33@2x.png" width="70%" alt="Selezione di una posizione di archiviazione" align="center">
+    <figcaption><em>Selezione di una posizione di archiviazione.</em></figcaption>
     <br><br><br>
 </figure>
 
-Once the setup is complete, visit the Storage page and copy the bucket name in the form `gs://{name-of-project}.appspot.com.`
+Una volta completata la configurazione, visita la pagina di archiviazione e copia il nome del bucket nella forma `gs://{name-of-project}.appspot.com.`
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-27%20at%2016.43.07.png" width="70%" alt="The Storage bucket name" align="center">
-    <figcaption><em>The Storage bucket name.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-27%20at%2016.43.07.png" width="70%" alt="Il nome del bucket di archiviazione" align="center">
+    <figcaption><em>Il nome del bucket di archiviazione.</em></figcaption>
     <br><br><br>
 </figure>
 
-Excellent!
+Eccellente!
 
-When we upload and get the user recordings, we’ll need this to connect to the storage servers.
+Quando caricheremo e otterremo le registrazioni degli utenti, avremo bisogno di questo per connetterci ai server di archiviazione.
 
-## Uploading audio recordings
+## Caricamento delle registrazioni audio
 
-The recorder user interface is powered by a React Recorder component hydrated via the `client:load` directive.
+L'interfaccia utente del registratore è alimentata da un componente React Recorder idratato tramite la direttiva `client:load`.
 
 ```js
 <Recorder client:load>...</Recorder>
 ```
 
-Open the `Recorder` component and consider the `onAudioDownload` callback.
+Apri il componente `Recorder` e considera il callback `onAudioDownload`.
 
 ```js
 // src/components/AudioRecorder.tsx
 // ...
 <VoiceRecorder
   onAudioDownload={(blob: Blob) => {
-    // 👀 upload recording
+    // 👀 carica la registrazione
   }}
 />
 ```
 
-After a user completes the recording, this callback will be invoked. Our first task is to go ahead and upload the audio blob to the server.
+Dopo che un utente ha completato la registrazione, questo callback verrà invocato. Il nostro primo compito è andare avanti e caricare il blob audio sul server.
 
 <figure>
-    <img src="images/ch7/upload-flow.png" width="70%" alt="Sending audio blob to a server endpoint" align="center">
-    <figcaption><em>Sending audio blob to a server endpoint.</em></figcaption>
+    <img src="images/ch7/upload-flow.png" width="70%" alt="Invio del blob audio a un endpoint del server" align="center">
+    <figcaption><em>Invio del blob audio a un endpoint del server.</em></figcaption>
     <br><br><br>
 </figure>
 
-### Handling uploads via an API route
+### Gestione dei caricamenti tramite una route API
 
-Let’s go ahead and create the API endpoint that’ll receive the audio blob from the client.
+Creiamo l'endpoint API che riceverà il blob audio dal client.
 
-Consider the flow for our solution below:
+Considera il flusso per la nostra soluzione di seguito:
 
 <figure>
-    <img src="images/ch7/save-audio-recording-flow.png" width="70%" alt="The save recording endpoint flow diagram" align="center">
-    <figcaption><em>The save recording endpoint flow diagram.</em></figcaption>
+    <img src="images/ch7/save-audio-recording-flow.png" width="70%" alt="Il diagramma di flusso dell'endpoint di salvataggio della registrazione" align="center">
+    <figcaption><em>Il diagramma di flusso dell'endpoint di salvataggio della registrazione.</em></figcaption>
     <br><br><br>
 </figure>
 
-Now, here’s the annotated code:
+Ora, ecco il codice annotato:
 
 ```js
 // 📂 src/pages/api/recording.ts
 // ...
 import type { APIRoute } from "astro";
 
-// nanoid will be used to generate unique IDs
+// nanoid verrà utilizzato per generare ID univoci
 import { nanoid } from "nanoid";
 import { TOKEN } from "@constants/cookies";
 import { getAuth } from "firebase-admin/auth";
@@ -897,81 +897,83 @@ import { BUCKET_NAME } from "@constants/firebase";
 import { getStorage } from "firebase-admin/storage";
 import { serverApp } from "@scripts/firebase/initServer";
 
-// get firebase server auth module
+// ottieni il modulo di autenticazione del server firebase
 const auth = getAuth(serverApp);
 
 export const post: APIRoute = async (ctx) => {
-  // Create an error response
-  const authUserError = new Response("Unauthenticated user", { status: 401 });
+  // Crea una risposta di errore
+  const authUserError = new Response("Utente non autenticato", { status: 401 });
 
   try {
-    // Get token cookie
+    // Ottieni il cookie del token
     const authToken = ctx.cookies.get(TOKEN).value;
 
-    // not present, return error response
+    // non presente, restituisci la risposta di errore
     if (!authToken) {
       return authUserError;
     }
 
-    // verify the user token
+    // verifica il token dell'utente
     await auth.verifyIdToken(authToken);
   } catch (error) {
     /**
-     * Return error response, e.g.,
-     * if the token verification fails
+     * Restituisci la risposta di errore, ad esempio,
+     * se la verifica del token fallisce
      */
     return authUserError;
   }
 
   try {
-    // Get the audio blob from the client request
+    // Ottieni il blob audio dalla richiesta del client
     const blob = await ctx.request.blob();
 
-    // Get access to the firebase storage
+    // Ottieni l'accesso all'archiviazione firebase
     const storage = getStorage(serverApp);
     const bucket = storage.bucket(BUCKET_NAME);
 
-    // convert Blob to native Node Buffer for server storage
+    // converti il Blob in un Buffer nativo di Node per l'archiviazione sul server
     const buffer = Buffer.from(await blob.arrayBuffer());
     const file = bucket.file(`recording-${nanoid()}.wav`);
 
-    // save to firebase storage
+    // salva nell'archiviazione firebase
     await file.save(buffer);
 
-    // return a successful response
+    // restituisci una risposta di successo
     return {
       body: JSON.stringify({
-        message: "Recording uploaded",
+        message: "Registrazione caricata",
       }),
     };
   } catch (error) {
     console.error(error);
-    return new Response("Something went horribly wrong", { status: 500 });
+    return new Response("Qualcosa è andato terribilmente storto", {
+      status: 500,
+    });
   }
 };
 // ...
 ```
 
-### Uploading recordings from the client
+### Caricamento delle registrazioni dal client
 
-Now that we’ve got the API endpoint ready to receive client requests let’s go ahead and upload the user recordings from the client.
+Ora che abbiamo l'endpoint API pronto a ricevere le richieste del client, andiamo avanti e carichiamo le registrazioni degli utenti dal client.
 
-Instead of clogging our user interface components with the upload logic, I find it more maintainable to move such business logic away from the UI components and, in our case, have this collocated with the application state managed via `nanastores`.
+Invece di intasare i nostri componenti dell'interfaccia utente con la logica di caricamento, trovo più gestibile spostare tale logica aziendale lontano dai componenti dell'interfaccia utente e, nel nostro caso, avere questo collocato con lo stato dell'applicazione gestito tramite `nanastores`.
 
-Remember `nanostores`?
+Ricorda `nanostores`?
 
-We’ll use [nanostores](https://github.com/nanostores/nanostores) for state management. The `~1kb` library is simple and efficient for our use case.
+Useremo [nanostores](https://github.com/nanostores/nanostores) per la gestione dello stato. La libreria `~1kb` è semplice ed efficiente per il nostro caso d'uso.
 
-Create a new `audioRecording.ts` file to handle our recording state and also be responsible for exposing a `uploadRecording` method.
+Crea un nuovo file `audioRecording.ts` per gestire lo stato della registrazione e anche per essere responsabile dell'esposizione di un metodo `uploadRecording`.
 
-Consider the implementation below:
+Considera l'implementazione di seguito:
 
 ```js
 // 📂 src/stores/audioRecording.ts
 import { atom } from "nanostores";
 
 /**
- * Deterministic state representation
+ * Rappresentazione dello stato deterministica
  */
 type Store =
   | {
@@ -984,44 +986,44 @@ type Store =
     };
 
 /**
- * Optional naming convention: $[name_of_store]
- * instead of [name_of_store]Store
- *, i.e., $audioRecording instead of audioRecordingStore
+ * Convenzione di denominazione opzionale: $[name_of_store]
+ * invece di [name_of_store]Store
+ *, ovvero $audioRecording invece di audioRecordingStore
  */
 export const $audioRecording =
   atom <
   Store >
   {
-    // Initialise the atom with the default state
+    // Inizializza l'atomo con lo stato predefinito
     blob: null,
     status: "idle",
   };
 
 /**
- * upload audio recording action
+ * azione di caricamento della registrazione audio
  */
 export const uploadRecording = async (blob: Blob) => {
-  // Update $audioRecording state to "uploading."
+  // Aggiorna lo stato di $audioRecording a "uploading."
   $audioRecording.set({
     status: "uploading",
     blob,
   });
 
   try {
-    // POST request to our recording endpoint
+    // Richiesta POST al nostro endpoint di registrazione
     const response = await fetch("/api/recording", {
       method: "POST",
-      body: blob, // pass blob as the request body
+      body: blob, // passa il blob come corpo della richiesta
     });
 
     if (response.ok) {
-      // Successful? Update state to "completed."
+      // Successo? Aggiorna lo stato a "completed."
       $audioRecording.set({
         status: "completed",
         blob,
       });
     } else {
-      // Request failed. Update state to "failed."
+      // Richiesta fallita. Aggiorna lo stato a "failed."
       $audioRecording.set({
         status: "failed",
         blob,
@@ -1033,7 +1035,7 @@ export const uploadRecording = async (blob: Blob) => {
       blob,
     });
   } finally {
-    // after 't' revert state to idle again
+    // dopo 't' ripristina lo stato a idle
     const timeout = 3000;
     setTimeout(() => {
       $audioRecording.set({
@@ -1045,23 +1047,22 @@ export const uploadRecording = async (blob: Blob) => {
 };
 ```
 
-Our UI state is well-represented, and the upload action is defined. However, this will only take effect when used in the UI component.
+Il nostro stato dell'interfaccia utente è ben rappresentato e l'azione di caricamento è definita. Tuttavia, questo avrà effetto solo quando utilizzato nel componente dell'interfaccia utente.
 
-### Reacting to UI changes in framework components
+### Reagire ai cambiamenti dell'interfaccia utente nei componenti del framework
 
-We will now update the `AudioRecorder` UI component to react to the state in the `$audioRecording` store as shown below:
+Ora aggiorneremo il componente dell'interfaccia utente `AudioRecorder` per reagire allo stato nel negozio `$audioRecording` come mostrato di seguito:
 
 ```js
 // 📂 src/components/AudioRecorder.tsx
 
 /**
- * The useStore hook will help with the React
- * component rerenders. In simple terms, it'll hook into the
- * store and react upon any change.
+ * Il hook useStore aiuterà con i rerender dei componenti React.
+ * In termini semplici, si collegherà al negozio e reagirà a qualsiasi cambiamento.
  */
 import { useStore } from "@nanostores/react";
 import { VoiceRecorder } from "react-voice-recorder-player";
-// Import the store and the upload recording action
+// Importa il negozio e l'azione di caricamento della registrazione
 import { $audioRecording, uploadRecording } from "@stores/audioRecording";
 
 type Props = {
@@ -1069,16 +1070,16 @@ type Props = {
 };
 
 export const Recorder = (props: Props) => {
-  // Get the current application state from the store
+  // Ottieni lo stato attuale dell'applicazione dal negozio
   const state = useStore($audioRecording);
 
-  // React deterministically based on the status of the store
+  // Reagisci in modo deterministico in base allo stato del negozio
   switch (state.status) {
     case "idle":
       return (
         <div>
           <VoiceRecorder
-            // 👀 Invoke uploadRecording after a user completes the recording
+            // 👀 Invoca uploadRecording dopo che un utente ha completato la registrazione
             onAudioDownload={(blob: Blob) => uploadRecording(blob)}
           />
 
@@ -1086,36 +1087,37 @@ export const Recorder = (props: Props) => {
         </div>
       );
     /** 
- Show relevant UI during the uploading state. 
+ Mostra l'interfaccia utente rilevante durante lo stato di caricamento. 
 **/
     case "uploading":
       return (
         <div className="flex items-center justify-center w-56 h-56 border border-gray-200 rounded-lg bg-gray-50 dark:bg-gray-800 dark:border-gray-700">
           <div className="px-3 py-1 text-xs font-medium leading-none text-center text-blue-800 bg-blue-200 rounded-full animate-pulse dark:bg-blue-900 dark:text-blue-200">
-            Uploading ...
+            Caricamento in corso ...
           </div>
         </div>
       );
     /** 
- Show relevant UI during the failed state. 
+ Mostra l'interfaccia utente rilevante durante lo stato di errore. 
 **/
     case "failed":
       return (
         <div className="bg-red-400 rounded-md py-6 px-3 text-slate-100 motion-safe:animate-bounce">
-          An error occurred uploading your recording
+          Si è verificato un errore durante il caricamento della tua
+          registrazione
         </div>
       );
     /** 
- Show relevant UI during the completed state. 
+ Mostra l'interfaccia utente rilevante durante lo stato completato. 
 **/
     case "completed":
       return (
         <div className="bg-green-400 rounded-md py-6 px-3 text-slate-100 motion-safe:animate-bounce">
-          Successfully published your recording!
+          Registrazione pubblicata con successo!
         </div>
       );
     /** 
- Typescript exhaustive checking
+ Controllo esaustivo di Typescript
  @see https://www.typescriptlang.org/docs/handbook/2/narrowing.html#exhaustiveness-checking
 **/
 
@@ -1126,23 +1128,23 @@ export const Recorder = (props: Props) => {
 };
 ```
 
-Now, a user should be able to record in the browser, and we will go ahead and save the recording on our backend!
+Ora, un utente dovrebbe essere in grado di registrare nel browser e andremo avanti e salveremo la registrazione sul nostro backend!
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-29%20at%2019.15.22@2x.png" width="70%" alt="Viewing saved recordings in the Firebase emulator" align="center">
-    <figcaption><em>Viewing saved recordings in the Firebase emulator.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-29%20at%2019.15.22@2x.png" width="70%" alt="Visualizzazione delle registrazioni salvate nell'emulatore di Firebase" align="center">
+    <figcaption><em>Visualizzazione delle registrazioni salvate nell'emulatore di Firebase.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Fetching data from the server
+## Recupero dei dati dal server
 
-We’re rightly saving user recordings, but at the moment, they can’t be viewed on the homepage.
+Stiamo salvando correttamente le registrazioni degli utenti, ma al momento non possono essere visualizzate sulla homepage.
 
-Let’s resolve that.
+Risolvamolo.
 
-Our solution is to fetch the recordings on the server and send the rendered HTML page to the client.
+La nostra soluzione è recuperare le registrazioni sul server e inviare la pagina HTML renderizzata al client.
 
-Here’s the code solution:
+Ecco la soluzione del codice:
 
 ```js
 // 📂 src/pages/index.astro
@@ -1153,21 +1155,21 @@ import LinkCTA from "@components/LinkCTA.astro";
 import AudioPlayer from "@components/AudioPlayer.astro";
 // ...
 
-// Represent the recordings with the "Audible" type alias
+// Rappresenta le registrazioni con l'alias di tipo "Audible"
 type Audible = { url: string; timeCreated: string };
 
-// audibles will hold the list of "Audibles."
+// audibles conterrà l'elenco degli "Audible"
 let audibles: Audible[] = [];
 const storage = getStorage(serverApp);
 
 
 try {
    /**
-	 *  After verifying the user auth token
-  	 * and setting the token cookie ...
+	 *  Dopo aver verificato il token di autenticazione dell'utente
+  	 * e aver impostato il cookie del token ...
 	*/
     try {
-    // get all recordings in the storage bucket
+    // ottieni tutte le registrazioni nel bucket di archiviazione
     const bucket = storage.bucket(BUCKET_NAME);
     const [files] = await bucket.getFiles();
 
@@ -1175,7 +1177,7 @@ try {
       files.map(async (file) => {
         const [metadata] = await file.getMetadata();
 
-        // return the url and timeCreated metadata
+        // restituisci l'url e i metadati timeCreated
         return {
           url: file.publicUrl(),
           timeCreated: metadata.timeCreated,
@@ -1184,7 +1186,7 @@ try {
     );
   } catch (error) {
     console.error(error);
-    console.error("Error fetching audibles");
+    console.error("Errore durante il recupero degli audibles");
     return Astro.redirect("/signin");
   }
 }
@@ -1193,7 +1195,7 @@ try {
 
 ```
 
-Now update the component template section to render the “audibles”. We’ll leverage the `AudioPlayer` component, passing it the audible `url` and the `timeCreated` metadata.
+Ora aggiorna la sezione del modello del componente per renderizzare gli "audibles". Sfrutteremo il componente `AudioPlayer`, passandogli l'`url` udibile e i metadati `timeCreated`.
 
 ```html
 <div class="flex flex-col items-center">
@@ -1201,7 +1203,7 @@ Now update the component template section to render the “audibles”. We’ll 
       audibles.length === 0 ? (
         <>
           <Empty />
-          <LinkCTA href="/record">Record</LinkCTA>
+          <LinkCTA href="/record">Registra</LinkCTA>
         </>
       ) : (
         audibles
@@ -1216,21 +1218,21 @@ Now update the component template section to render the “audibles”. We’ll 
 </div>
 ```
 
-In the code above, we display an `Empty` user interface empty if there are no audibles. Otherwise, we render a sorted list of audibles.
+Nel codice sopra, visualizziamo un'interfaccia utente `Empty` se non ci sono audibles. Altrimenti, renderizziamo un elenco ordinato di audibles.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-29%20at%2019.06.31@2x.png" width="70%" alt="Rendering the sorted list of audio recordings" align="center">
-    <figcaption><em>Rendering the sorted list of audio recordings.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-29%20at%2019.06.31@2x.png" width="70%" alt="Rendering dell'elenco ordinato delle registrazioni audio" align="center">
+    <figcaption><em>Rendering dell'elenco ordinato delle registrazioni audio.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Submitting HTML forms
+## Invio di moduli HTML
 
-The final puzzle in our application is handling the submission of the feedback form.
+L'ultimo pezzo del puzzle nella nostra applicazione è la gestione dell'invio del modulo di feedback.
 
-I’ve included this feature to show an example of handling a form within the same server-side rendered page, i.e., without creating an API endpoint to handle the form request.
+Ho incluso questa funzionalità per mostrare un esempio di gestione di un modulo all'interno della stessa pagina renderizzata lato server, ovvero senza creare un endpoint API per gestire la richiesta del modulo.
 
-Take a look at the form element and notice how its method attribute is set to `POST`:
+Dai un'occhiata all'elemento del modulo e nota come il suo attributo method sia impostato su `POST`:
 
 ```js
 // 📂 src/layouts/BaseLayout.astro
@@ -1240,26 +1242,26 @@ Take a look at the form element and notice how its method attribute is set to `P
 </form>
 ```
 
-By default, the browser will send a POST request to the server when this form is submitted, which we can capture and react upon.
+Per impostazione predefinita, il browser invierà una richiesta POST al server quando questo modulo viene inviato, che possiamo catturare e reagire.
 
-In the frontmatter section of the `index.astro` page, we can add a condition to handle the feedback form requests as shown below:
+Nella sezione frontmatter della pagina `index.astro`, possiamo aggiungere una condizione per gestire le richieste del modulo di feedback come mostrato di seguito:
 
 ```js
 // ...
 if (Astro.request.method === "POST") {
   try {
-    // Get the form data
+    // Ottieni i dati del modulo
     const data = await Astro.request.formData();
     /**
-     * Get the feedback value.
-     * Corresponds to the form input element value of the name, "feedback".
+     * Ottieni il valore del feedback.
+     * Corrisponde al valore dell'elemento di input del modulo con il nome "feedback".
      */
     const feedback = data.get("feedback");
 
-    // Do something with the data
+    // Fai qualcosa con i dati
     console.log({ feedback });
 
-    // Do something with the data
+    // Fai qualcosa con i dati
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message);
@@ -1269,19 +1271,19 @@ if (Astro.request.method === "POST") {
 // ...
 ```
 
-I’m keeping this simple by just logging the feedback on the server. However, we could save this value to a database in the real world. The crux here is receiving the form values, as shown above.
+Sto mantenendo questo semplice registrando solo il feedback sul server. Tuttavia, nel mondo reale, potremmo salvare questo valore in un database. Il fulcro qui è ricevere i valori del modulo, come mostrato sopra.
 
 <figure>
-    <img src="images/ch7/CleanShot%202023-05-29%20at%2019.14.07@2x.png" width="70%" alt="The logged feedback data" align="center">
-    <figcaption><em>The logged feedback data.</em></figcaption>
+    <img src="images/ch7/CleanShot%202023-05-29%20at%2019.14.07@2x.png" width="70%" alt="I dati del feedback registrati" align="center">
+    <figcaption><em>I dati del feedback registrati.</em></figcaption>
     <br><br><br>
 </figure>
 
-## Conclusion
+## Conclusione
 
-Astro is great for building content-focused websites such as blogs, landing pages etc. However, we can do much more with Astro!
+Astro è ottimo per costruire siti web incentrati sui contenuti come blog, landing page, ecc. Tuttavia, possiamo fare molto di più con Astro!
 
-Suppose you can build the application as a multi-page application (MPA), i.e., not a single-page application, and can leverage islands of interactivity (component islands). In that case, you can build it with Astro.
+Supponiamo che tu possa costruire l'applicazione come un'applicazione multi-pagina (MPA), ovvero non un'applicazione a pagina singola, e puoi sfruttare le isole di interattività (component islands). In tal caso, puoi costruirla con Astro.
 
-[^1]: What is a JWT? [https://jwt.io/introduction](https://jwt.io/introduction)
-[^2]: The pushState method: [https://developer.mozilla.org/en-US/docs/Web/API/History/pushState](https://developer.mozilla.org/en-US/docs/Web/API/History/pushState)
+[^1]: Cos'è un JWT? [https://jwt.io/introduction](https://jwt.io/introduction)
+[^2]: Il metodo pushState: [https://developer.mozilla.org/en-US/docs/Web/API/History/pushState](https://developer.mozilla.org/en-US/docs/Web/API/History/pushState)
