@@ -199,13 +199,13 @@ The content of our `tsconfig.json` file is the following:
 
 ```js
 {
-  "extends": "astro/tsconfigs/strictest"
+  "extends": "astro/tsconfigs/strict"
 }
 ```
 
-The `extends` property points to the base configuration file path to inherit from, i.e., inherit the typescript configuration from the file in `astro/tsconfigs/strictest`.
+The `extends` property points to the base configuration file path to inherit from, i.e., inherit the typescript configuration from the file in `astro/tsconfigs/strict`.
 
-Using your editor, we may navigate to the referenced path, e.g., in `vscode` by clicking on the link while holding `CMD`. This will navigate us to `node_modules/astro/tsconfigs/strictest.json`, where we’ll find a well-annotated file:
+Using your editor, we may navigate to the referenced path, e.g., in `vscode` by clicking on the link while holding `CMD`. This will navigate us to `node_modules/astro/tsconfigs/strict.json`, where we’ll find a well-annotated file:
 
 ```js
 {
