@@ -280,8 +280,8 @@ By default, when you render a framework component, Astro automatically renders i
 Essentially, you get no interactivity from framework components by default.
 
 <figure>
-    <img src="images/ch4/no-js-by-default.png" width="50%" alt="#NoJavscriptByDefault" align="center">
-    <figcaption><em>If Astro launched a Twitter campaign, #NoJavscriptByDefault would make an excellent hashtag.</em></figcaption>
+    <img src="images/ch4/no-js-by-default.png" width="50%" alt="#NoJavascriptByDefault" align="center">
+    <figcaption><em>If Astro launched a Twitter campaign, #NoJavascriptByDefault would make an excellent hashtag.</em></figcaption>
     <br><br><br>
 </figure>
 
